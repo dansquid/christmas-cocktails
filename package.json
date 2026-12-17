@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "node scripts/check.mjs",
-    "test": "node --test scripts/",
+    "test": "node --test scripts/logic.test.mjs",
     "start": "python3 -m http.server 8321 --directory site"
   }
 }
