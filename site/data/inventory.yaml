@@ -93,7 +93,7 @@
 
 - category: "Garnishes and jars"
   items:
-    - {name: "Maraschino cherries", use: "cocktail-cherry", kind: "cocktail cherries", level: "unknown", colour: "#b3122a", image: maraschino-cherries}
+    - {name: "Luxardo Maraschino Cherries", use: "cocktail-cherry", kind: "cocktail cherries", level: "unknown", colour: "#b3122a", image: maraschino-cherries}
     - {name: "Baxters Silverskin Onions", use: "pickled-onion", kind: "pickled onions", level: "most", colour: "#efe9d2", image: silverskin-onions}
     - {name: "Morrisons gherkins", kind: "gherkins", level: "unknown", colour: "#7f9440", image: gherkins}
     - {name: "Baxters Baby Beetroot", kind: "pickled beetroot", level: "half", colour: "#6d1238", image: baby-beetroot}

@@ -26,4 +26,4 @@ There is no build step and nothing to install.
 
 ## Credits
 
-Most bottle photos are our own, and some are shop pictures. The Wikimedia Commons one is listed in `site/data/credits.yaml` with its licence. Recipe sources are linked from each recipe.
+Bottle pictures are mostly from shop websites; the pastis and the cherries are our own. Any photo that needs a credit goes in `site/data/credits.yaml`. Recipe sources are linked from each recipe.

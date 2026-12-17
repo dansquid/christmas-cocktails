@@ -96,9 +96,9 @@ function bar() {
 function credits() {
   return `<a class="back" href="#/">All cocktails</a><h1>Credits</h1>
     <p>Recipes are adapted from the IBA and Difford's Guide, and each one links to its source.</p>
-    <h2>Bottle photos</h2><p class="muted">Most are our own bottles, photographed in December 2026. The rest are shop pictures, and this one is from Wikimedia Commons:</p>
-    <ul class="credits">${data.credits.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>
-      by ${esc(c.author)}, ${c.licence_url ? `<a href="${esc(c.licence_url)}" target="_blank" rel="noopener">${esc(c.licence)}</a>` : esc(c.licence)}</li>`).join('')}</ul>
+    <h2>Bottle photos</h2><p class="muted">Mostly product pictures from shop websites. The pastis and the cherries are our own.</p>
+    ${data.credits.length ? `<ul class="credits">${data.credits.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>
+      by ${esc(c.author)}, ${c.licence_url ? `<a href="${esc(c.licence_url)}" target="_blank" rel="noopener">${esc(c.licence)}</a>` : esc(c.licence)}</li>`).join('')}</ul>` : ''}
     <h2>Software</h2><p>js-yaml (MIT licence) and the Fraunces typeface (SIL Open Font Licence).</p>`;
 }
 
