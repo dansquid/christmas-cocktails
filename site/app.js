@@ -69,7 +69,7 @@ function shopping() {
   const list = shoppingList(data.recipes, stock, data.ingredients);
   const row = (i) => `<li><label><input type="checkbox" data-tick="${i.id}" ${ticks.has(i.id) ? 'checked' : ''}>
       <span><span class="item">${esc(i.name)}</span>
-      <small>${i.essential ? 'For' : 'Garnish for'} ${esc(join(i.drinks))}${i.note ? `. ${esc(i.note)}` : ''}</small></span></label></li>`;
+      <small>${i.low.length ? `Top up: ${esc(join(i.low))} running low. ` : ''}${i.essential ? 'For' : 'Garnish for'} ${esc(join(i.drinks))}${i.note ? `. ${esc(i.note)}` : ''}</small></span></label></li>`;
   const group = (title, shop) => {
     const items = list.filter((i) => i.shop === shop);
     return items.length ? `<h2>${title}</h2><ul class="shopping">${items.map(row).join('')}</ul>` : '';
@@ -96,7 +96,7 @@ function bar() {
 function credits() {
   return `<a class="back" href="#/">All cocktails</a><h1>Credits</h1>
     <p>Recipes are adapted from the IBA and Difford's Guide, and each one links to its source.</p>
-    <h2>Bottle photos</h2><p class="muted">From Wikimedia Commons, cropped and resized. Labels may differ from the bottles we have.</p>
+    <h2>Bottle photos</h2><p class="muted">Most are our own bottles, photographed in December 2026. The rest are shop pictures, and this one is from Wikimedia Commons:</p>
     <ul class="credits">${data.credits.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>
       by ${esc(c.author)}, ${c.licence_url ? `<a href="${esc(c.licence_url)}" target="_blank" rel="noopener">${esc(c.licence)}</a>` : esc(c.licence)}</li>`).join('')}</ul>
     <h2>Software</h2><p>js-yaml (MIT licence) and the Fraunces typeface (SIL Open Font Licence).</p>`;

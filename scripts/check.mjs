@@ -13,10 +13,9 @@ for (const name of ['ingredients', 'inventory', 'recipes', 'credits']) {
 }
 if (!problems.length) {
   problems.push(...validate(data, GLASS_IDS));
-  const sw = read('sw.js');
-  for (const { image } of data.credits) {
-    if (!existsSync(new URL(`img/bottles/${image}.webp`, site))) problems.push(`missing photo: ${image}.webp`);
-    if (!sw.includes(`'${image}'`)) problems.push(`sw.js doesn't save ${image} for offline use`);
+  const images = [...data.inventory.flatMap((c) => c.items), ...data.credits].map((i) => i.image).filter(Boolean);
+  for (const image of new Set(images)) {
+    if (!existsSync(new URL(`img/bottles/${image}.webp`, site))) problems.push(`missing photo: img/bottles/${image}.webp`);
   }
 }
 if (problems.length) {

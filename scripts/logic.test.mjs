@@ -21,6 +21,11 @@ test('low only when every bottle is low', () => {
   assert.equal(assess(r, bar({ gin: 'low' })).ingredients[0].low, true);
   assert.equal(assess(r, bar({ gin: 'half' })).ingredients[0].low, false);
 });
+test('a drink we can make still goes on the list when every bottle is running low', () => {
+  const stock = bar({ gin: 'nearly_empty', maple: 'full', lime: 'half' });
+  assert.equal(assess(r, stock).canMake, true);
+  assert.deepEqual(shoppingList([r], stock, ingredients).map((i) => [i.id, i.low]), [['gin', ['gin']]]);
+});
 test('measures scale and pluralise', () => {
   assert.equal(measure(7.5, 'ml', 4), '30ml');
   assert.equal(measure(1, 'dash'), '1 dash');

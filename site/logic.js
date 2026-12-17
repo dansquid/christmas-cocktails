@@ -40,12 +40,16 @@ export function assess(recipe, stock) {
 }
 
 // Ingredients the recipes need that we don't have, with the drinks each one is for.
+// Running low counts too: we want enough for three or four of each drink.
 export function shoppingList(recipes, stock, ingredients) {
   const list = new Map();
   const add = (entry, recipe, essential) => {
-    if (!entry || bottlesFor(entry, stock).length) return;
+    if (!entry) return;
+    const bottles = bottlesFor(entry, stock);
+    if (bottles.length && !bottles.every((b) => LOW.has(b.level))) return;
     const id = uses(entry)[0];
-    const row = list.get(id) ?? { id, ...ingredients[id], drinks: [], essential: false };
+    const row = list.get(id) ?? { id, ...ingredients[id], drinks: [], essential: false,
+      low: bottles.map((b) => b.name) };
     if (!row.drinks.includes(recipe.name)) row.drinks.push(recipe.name);
     row.essential ||= essential;
     list.set(id, row);
@@ -65,7 +69,7 @@ export function measure(amount, unit, servings = 1) {
 }
 
 // Returns a list of problems in the data files; empty means all good.
-export function validate({ ingredients, inventory, recipes, credits }, glasses) {
+export function validate({ ingredients, inventory, recipes }, glasses) {
   const problems = [];
   const check = (ok, message) => { if (!ok) problems.push(message); };
   const known = (entry, where) =>
@@ -74,14 +78,13 @@ export function validate({ ingredients, inventory, recipes, credits }, glasses) 
     check(i?.name, `ingredients: "${id}" has no name`);
     check(['buy', 'cupboard'].includes(i?.shop), `ingredients: "${id}" needs shop: buy or cupboard`);
   }
-  const images = new Set(credits.map((c) => c.image));
   for (const c of inventory) {
     check(c.category && Array.isArray(c.items), `inventory: a category is missing its name or items`);
     for (const item of c.items ?? []) {
       const where = `inventory: ${item.name ?? 'an item with no name'}`;
       check(item.name, where);
       check(item.level in LEVELS, `${where}: unknown level "${item.level}"`);
-      check(!item.image || images.has(item.image), `${where}: image "${item.image}" is not in credits.yaml`);
+      check(!item.image || /^[a-z0-9-]+$/.test(item.image), `${where}: image should be a file name like "goat-vodka"`);
       known(item, where);
     }
   }

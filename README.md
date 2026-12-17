@@ -12,7 +12,9 @@ Everything lives in `site/data/`. Edit a file on GitHub and commit. The site upd
 - `recipes.yaml`: the cocktails.
 - `ingredients.yaml`: the list of ingredients that the other two refer to.
 
-The shopping list is worked out from the recipes and the inventory, so there's nothing to edit.
+The shopping list is worked out from the recipes and the inventory, so there's nothing to edit. Anything a drink needs where every bottle is `low` or `nearly_empty` goes on it as a top-up, so there's enough for three or four drinks.
+
+Bottle photos go in `site/img/bottles/` as `.webp`, about 480 pixels tall. Point at one with `image: name` (without `.webp`) in `inventory.yaml`. Remove the location data from your own photos before adding them.
 
 ## Running it locally
 
@@ -24,4 +26,4 @@ There is no build step and nothing to install.
 
 ## Credits
 
-Bottle photos are from Wikimedia Commons under the licences listed in `site/data/credits.yaml`. Recipe sources are linked from each recipe.
+Most bottle photos are our own, and some are shop pictures. The Wikimedia Commons one is listed in `site/data/credits.yaml` with its licence. Recipe sources are linked from each recipe.
