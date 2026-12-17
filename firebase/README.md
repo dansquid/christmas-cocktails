@@ -1,13 +1,12 @@
 # Firebase
 
 Stock levels and shopping ticks are shared through a Firebase Realtime Database
-(project `christmas-cocktails-b4dc1`). Anyone can read them; only the Google accounts
-listed in the rules can change them.
+(project `christmas-cocktails-b4dc1`). Anyone can read them, and anyone signed in with
+a Google account can change them. The rules only allow a known level for a bottle and a
+tick for an ingredient, so the worst a stranger could do is change those.
 
-The real rules contain those email addresses, so they are not kept here. To change who
-can edit, take `database.rules.template.json`, replace `EDITORS` with a list like
-`auth.token.email === 'someone@gmail.com' || auth.token.email === 'someone.else@gmail.com'`,
-and paste it into Firebase console → Realtime Database → Rules → Publish.
+The rules are in `database.rules.json`. To change them, paste the file into Firebase
+console → Realtime Database → Rules, then Publish.
 
 Levels set in the app win over the levels in `site/data/inventory.yaml`. Each bottle is
 keyed by its name, so renaming a bottle in the stock file loses its level from the app.

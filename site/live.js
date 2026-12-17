@@ -109,7 +109,7 @@ async function save(path, value, undo) {
   } catch (err) {
     undo();
     live.error = err.message === 'not-allowed'
-      ? `${live.user?.email ?? 'That account'} isn't on the list of people who can make changes. Ask Dan to add it.`
+      ? `${live.user?.email ?? 'That account'} can't make changes. Try signing in again.`
       : err.message === 'signed-out' ? 'Sign in to make changes.' : "Couldn't save that. Check your connection and try again.";
     remember();
     changed();
