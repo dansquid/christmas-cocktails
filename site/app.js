@@ -80,11 +80,19 @@ function shopping() {
     <p class="foot">Got it home? <a href="${STOCK_EDIT}" target="_blank" rel="noopener">Update the stock</a> (needs Dan's GitHub login).</p>`;
 }
 
+// Ten bars beside the picture, filled from the bottom.
+const levelClass = (level) => ({ low: 'lvl-low', nearly_empty: 'lvl-low', unknown: 'lvl-unchecked', unopened: 'lvl-sealed' })[level] ?? '';
+function levelBars(level) {
+  const { fill } = LEVELS[level];
+  const on = Math.max(Math.round(fill * 10), fill > 0 ? 1 : 0);
+  return `<span class="bars" aria-hidden="true">${[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((k) => `<b${k <= on ? ' class="on"' : ''}></b>`).join('')}</span>`;
+}
+
 function bar() {
   const sections = data.inventory.map((c) => {
     const items = c.items.filter((i) => i.level !== 'out');
-    return items.length ? `<h2>${esc(c.category)}</h2><ul class="bottles">${items.map((i) => `<li>
-      <div class="bottle-art">${stockPicture(i, c.category)}</div>
+    return items.length ? `<h2>${esc(c.category)}</h2><ul class="bottles">${items.map((i) => `<li class="${levelClass(i.level)}">
+      <div class="bottle-art">${stockPicture(i, c.category)}${levelBars(i.level)}</div>
       <span class="item">${esc(i.name)}${i.quantity ? ` × ${i.quantity}` : ''}</span>
       <small class="${['low', 'nearly_empty'].includes(i.level) ? 'low' : ''}">${LEVELS[i.level].text}</small>
       ${i.note ? `<small>${esc(i.note)}</small>` : ''}</li>`).join('')}</ul>` : '';
