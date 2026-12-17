@@ -1,16 +1,14 @@
 import { load } from './vendor/js-yaml.mjs';
-import { LEVELS, assess, measure, shoppingList, stockByIngredient, uses, validate } from './logic.js';
+import { LEVELS, assess, itemId, measure, shoppingList, stockByIngredient, uses, validate, withLevels } from './logic.js';
 import { GLASS_IDS, glass, glassName, stockPicture } from './art.js';
-import { loadTicks, saveTicks } from './store.js';
+import { connect, live, setLevel, setTick, signIn, signOut } from './live.js';
 
-const STOCK_EDIT = 'https://github.com/dansquid/christmas-cocktails/edit/main/site/data/inventory.yaml';
 const main = document.querySelector('main');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const join = (names) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 
-let data, stock;
+let data, stock, inventory;
 let servings = 1;
-const ticks = loadTicks();
 
 // Name for use mid-sentence: lower-case first letter, unless it's a brand or place.
 const inSentence = (entry) => {
@@ -67,7 +65,7 @@ function drink(recipe) {
 
 function shopping() {
   const list = shoppingList(data.recipes, stock, data.ingredients);
-  const row = (i) => `<li><label><input type="checkbox" data-tick="${i.id}" ${ticks.has(i.id) ? 'checked' : ''}>
+  const row = (i) => `<li><label><input type="checkbox" data-tick="${i.id}" ${live.ticks[i.id] ? 'checked' : ''} ${live.user ? '' : 'disabled'}>
       <span><span class="item">${esc(i.name)}</span>
       <small>${i.low.length ? `Top up: ${esc(join(i.low))} running low. ` : ''}${i.essential ? 'For' : 'Garnish for'} ${esc(join(i.drinks))}${i.note ? `. ${esc(i.note)}` : ''}</small></span></label></li>`;
   const group = (title, shop) => {
@@ -75,10 +73,20 @@ function shopping() {
     return items.length ? `<h2>${title}</h2><ul class="shopping">${items.map(row).join('')}</ul>` : '';
   };
   return `<h1>Shopping</h1>
-    ${list.length ? '<p class="muted">Ticks are saved on this phone only.</p>' : '<p>We have everything for every drink on the list.</p>'}
+    ${list.length ? '' : '<p>We have everything for every drink on the list.</p>'}
+    ${account(list.length ? 'tick things off' : 'make changes')}
     ${group('Buy', 'buy')}${group('Check the cupboard', 'cupboard')}
-    <p class="foot">Got it home? <a href="${STOCK_EDIT}" target="_blank" rel="noopener">Update the stock</a> (needs Dan's GitHub login).</p>`;
+    <p class="foot">Got it home? Change its level on <a href="#/bar">Our bar</a>.</p>`;
 }
+
+// Sign in, or who's signed in, plus any problem saving.
+function account(what) {
+  const error = live.error ? `<p class="error" role="alert">${esc(live.error)}</p>` : '';
+  if (!live.user) return `<p class="account"><button type="button" data-signin>Sign in with Google</button> to ${what}.</p>${error}`;
+  return `<p class="account muted">Signed in as ${esc(live.user.email)}. <button type="button" class="link" data-signout>Sign out</button></p>${error}`;
+}
+const levelPicker = (item) => `<select data-level="${itemId(item)}" aria-label="How much ${esc(item.name)} is left">
+  ${Object.entries(LEVELS).map(([k, l]) => `<option value="${k}" ${k === item.level ? 'selected' : ''}>${l.text}</option>`).join('')}</select>`;
 
 // Ten bars beside the picture, filled from the bottom.
 const levelClass = (level) => ({ low: 'lvl-low', nearly_empty: 'lvl-low', unknown: 'lvl-unchecked', unopened: 'lvl-sealed' })[level] ?? '';
@@ -89,15 +97,16 @@ function levelBars(level) {
 }
 
 function bar() {
-  const sections = data.inventory.map((c) => {
-    const items = c.items.filter((i) => i.level !== 'out');
+  const sections = inventory.map((c) => {
+    const items = live.user ? c.items : c.items.filter((i) => i.level !== 'out');
     return items.length ? `<h2>${esc(c.category)}</h2><ul class="bottles">${items.map((i) => `<li class="${levelClass(i.level)}">
       <div class="bottle-art">${stockPicture(i, c.category)}${levelBars(i.level)}</div>
       <span class="item">${esc(i.name)}${i.quantity ? ` × ${i.quantity}` : ''}</span>
-      <small class="${['low', 'nearly_empty'].includes(i.level) ? 'low' : ''}">${LEVELS[i.level].text}</small>
+      ${live.user ? levelPicker(i) : `<small class="${['low', 'nearly_empty'].includes(i.level) ? 'low' : ''}">${LEVELS[i.level].text}</small>`}
       ${i.note ? `<small>${esc(i.note)}</small>` : ''}</li>`).join('')}</ul>` : '';
   }).join('');
-  return `<h1>Our bar</h1><p class="muted">Levels are rough, so check the bottle before you promise anyone a round.</p>${sections}
+  return `<h1>Our bar</h1><p class="muted">Levels are rough, so check the bottle before you promise anyone a round.</p>
+    ${account('change levels')}${sections}
     <p class="foot"><a href="#/credits">Photo credits</a></p>`;
 }
 
@@ -130,6 +139,11 @@ function render() {
 }
 
 main.addEventListener('click', (e) => {
+  if (e.target.closest('[data-signin]')) {
+    signIn().catch((err) => { if (!/popup-closed|cancelled-popup/.test(err.code)) { live.error = "Couldn't sign in. Try again in Chrome or Safari."; refresh(); } });
+    return;
+  }
+  if (e.target.closest('[data-signout]')) { signOut(); return; }
   const button = e.target.closest('[data-servings]');
   if (!button) return;
   servings = Number(button.dataset.servings);
@@ -137,10 +151,9 @@ main.addEventListener('click', (e) => {
   main.querySelector(`[data-servings="${servings}"]`).focus();
 });
 main.addEventListener('change', (e) => {
-  const id = e.target.dataset.tick;
-  if (!id) return;
-  if (e.target.checked) ticks.add(id); else ticks.delete(id);
-  saveTicks(ticks);
+  const { tick, level } = e.target.dataset;
+  if (tick) setTick(tick, e.target.checked);
+  if (level) setLevel(level, e.target.value);
 });
 addEventListener('hashchange', () => { if (!data) return; servings = 1; render(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
 
@@ -155,9 +168,19 @@ async function start() {
   const problems = validate(loaded, GLASS_IDS);
   if (problems.length) throw new Error(problems.join('\n'));
   data = loaded;
-  stock = stockByIngredient(data.inventory);
-  render();
+  refresh();
 }
+
+// Work out stock again from the file plus the shared levels, and redraw.
+function refresh() {
+  if (!data) return;
+  inventory = withLevels(data.inventory, live.levels);
+  stock = stockByIngredient(inventory);
+  const focused = document.activeElement?.dataset?.level ?? document.activeElement?.dataset?.tick;
+  render();
+  if (focused) main.querySelector(`[data-level="${focused}"], [data-tick="${focused}"]`)?.focus({ preventScroll: true });
+}
+connect(refresh);
 
 start().catch((err) => {
   console.error(err);

@@ -87,3 +87,11 @@ nav svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.7; st
 nav [aria-current] { color: var(--brass); font-weight: 700; }
 nav a:focus-visible { outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) { .lights circle { animation: none; } }
+
+/* Sign-in and editing */
+.account { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin: .4rem 0 1rem; }
+.account button[data-signin] { min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 12px; background: var(--brass); color: #1d100e; font: inherit; font-weight: 700; cursor: pointer; }
+button.link { padding: 0; border: 0; background: none; color: var(--brass); font: inherit; text-decoration: underline; cursor: pointer; }
+.error { padding: .6rem .8rem; border: 1px solid var(--berry); border-radius: 12px; color: var(--berry); }
+.bottles select { width: 100%; min-height: 2.5rem; margin-top: .4rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: .9375rem; }
+.shopping input:disabled { opacity: .5; }

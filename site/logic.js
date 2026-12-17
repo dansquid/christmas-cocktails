@@ -14,6 +14,14 @@ const UNITS = { dash: 'dashes', shot: 'shots', 'bar spoon': 'bar spoons' };
 
 export const uses = (entry) => [entry?.use ?? []].flat();
 
+// A stock item's key in the shared database: its name, lower-case and hyphenated.
+export const itemId = (item) => item.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// The stock file, with any levels changed in the app on top.
+export const withLevels = (inventory, levels) => inventory.map((c) => ({
+  ...c, items: c.items.map((i) => (levels[itemId(i)] in LEVELS ? { ...i, level: levels[itemId(i)] } : i)),
+}));
+
 export function stockByIngredient(inventory) {
   const stock = new Map();
   for (const item of inventory.flatMap((c) => c.items)) {

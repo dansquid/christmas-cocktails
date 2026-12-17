@@ -1,6 +1,6 @@
 // Network first, so stock changes show up; the saved copy is used offline or on slow wifi.
-const CACHE = 'cocktails-v4';
-const FILES = ['./', 'app.js', 'logic.js', 'art.js', 'store.js', 'style.css', 'manifest.webmanifest',
+const CACHE = 'cocktails-v5';
+const FILES = ['./', 'app.js', 'logic.js', 'art.js', 'live.js', 'style.css', 'manifest.webmanifest',
   'vendor/js-yaml.mjs', 'vendor/fraunces.woff2', 'icons/icon-192.png', 'icons/icon.svg',
   'data/ingredients.yaml', 'data/inventory.yaml', 'data/recipes.yaml', 'data/credits.yaml'];
 

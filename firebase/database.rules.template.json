@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "public": {
+      ".read": true,
+      "levels": {
+        "$item": {
+          ".write": "auth != null && auth.token.email_verified === true && (EDITORS)",
+          ".validate": "newData.isString() && newData.val().matches(/^(unopened|full|most|half|low|nearly_empty|unknown|out)$/)"
+        }
+      },
+      "ticks": {
+        "$ingredient": {
+          ".write": "auth != null && auth.token.email_verified === true && (EDITORS)",
+          ".validate": "newData.val() === true"
+        }
+      }
+    }
+  }
+}

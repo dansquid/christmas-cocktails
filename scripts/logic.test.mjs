@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { assess, measure, shoppingList, stockByIngredient, validate } from '../site/logic.js';
+import { assess, itemId, measure, shoppingList, stockByIngredient, validate, withLevels } from '../site/logic.js';
 
 const ingredients = { gin: { name: 'Gin', shop: 'buy' }, lime: { name: 'Limes', shop: 'buy' }, sugar: { name: 'Sugar', shop: 'cupboard' }, maple: { name: 'Maple', shop: 'cupboard' } };
 const bar = (levels) => stockByIngredient([{ category: 'x', items: Object.entries(levels).map(([use, level]) => ({ name: use, use, level })) }]);
@@ -34,4 +34,10 @@ test('measures scale and pluralise', () => {
 test('validate reports typos', () => {
   const inventory = [{ category: 'x', items: [{ name: 'Gin', use: 'ginn', level: 'ful' }] }];
   assert.equal(validate({ ingredients, inventory, recipes: [r], credits: [] }, ['rocks']).length, 2);
+});
+test('levels changed in the app win over the stock file', () => {
+  const inventory = [{ category: 'x', items: [{ name: 'Kahlúa', use: 'coffee', level: 'full' }, { name: "Tarquin's Gin", level: 'low' }] }];
+  assert.equal(itemId(inventory[0].items[1]), 'tarquin-s-gin');
+  const merged = withLevels(inventory, { kahlua: 'half', 'tarquin-s-gin': 'nonsense' });
+  assert.deepEqual(merged[0].items.map((i) => i.level), ['half', 'low']);
 });

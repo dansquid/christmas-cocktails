@@ -8,7 +8,7 @@ A small phone app showing which cocktails we can make, how to make them, and wha
 
 Everything lives in `site/data/`. Edit a file on GitHub and commit. The site updates a minute or two later, and a file with a mistake in it won't go live.
 
-- `inventory.yaml`: what we have. Run out of something? Set its `level` to `out`. Bought it? Set it to `full`.
+- `inventory.yaml`: what we have. Stock levels are normally changed in the app instead: sign in with Google on Our bar (see `firebase/README.md`). Add new bottles here.
 - `recipes.yaml`: the cocktails.
 - `ingredients.yaml`: the list of ingredients that the other two refer to.
 
