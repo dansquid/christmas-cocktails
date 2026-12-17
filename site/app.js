@@ -121,7 +121,7 @@ function drink(recipe) {
       ${recipe.alcohol_free ? '<span class="tag">Alcohol-free</span>' : ''}
       <p class="star-row">${starText(n) || '<span class="muted">No stars yet</span>'}
         ${live.user ? `<button type="button" class="star" data-star="${recipe.id}" aria-pressed="${!!mine}">${mine ? '★ Starred' : '☆ Star it'}</button>` : ''}</p></div></header>
-    ${live.user ? '' : account('star it or add things to the shopping list')}
+    ${live.user ? (live.error ? `<p class="error" role="alert">${esc(live.error)}</p>` : '') : account('star it or add things to the shopping list')}
     ${live.user && needed.length ? `<button type="button" class="primary" data-add-missing="${recipe.id}">Add what's missing to the shopping list</button>` : ''}
     <p class="status ${a.canMake ? 'ok' : 'no'}">${a.canMake ? 'We have everything for this' : `We still need ${esc(join(a.missing.map(inSentence)))}`}</p>
     <div class="servings" role="group" aria-label="Number of drinks"><span>How many?</span>
