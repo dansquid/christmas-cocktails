@@ -26,6 +26,26 @@ const GLASSES = {
     liquid: 'M36 36 H84 L80 120 H40 Z', surface: [60, 36, 24], ice: [[42, 42, -8], [56, 62, 11], [43, 84, -5]],
     outline: 'M33 14 H87 L82 128 H38 Z',
   },
+  flute: {
+    label: 'Champagne flute',
+    liquid: 'M48 26 H72 Q73 60 67 76 Q62 82 60 82 Q58 82 53 76 Q47 60 48 26 Z', surface: [60, 26, 12],
+    outline: 'M47 10 Q45 60 52 78 Q56 84 60 84 Q64 84 68 78 Q75 60 73 10 M60 84 V126 M42 128 Q60 122 78 128',
+  },
+  wine: {
+    label: 'Wine glass',
+    liquid: 'M33 40 H87 Q85 66 60 76 Q35 66 33 40 Z', surface: [60, 40, 27], ice: [[42, 45, -8], [60, 49, 10]],
+    outline: 'M34 14 Q30 62 60 78 Q90 62 86 14 M60 78 V126 M38 128 Q60 122 82 128',
+  },
+  mug: {
+    label: 'Mug',
+    liquid: 'M29 44 H83 V118 Q83 123 79 123 H33 Q29 123 29 118 Z', surface: [56, 44, 27], ice: [[34, 50, -8], [56, 58, 11]],
+    outline: 'M26 32 H86 V120 Q86 126 80 126 H32 Q26 126 26 120 Z M86 48 Q104 48 104 68 Q104 88 86 88',
+  },
+  shot: {
+    label: 'Shot glass',
+    liquid: 'M41 86 H79 L76 123 H44 Z', surface: [60, 86, 19],
+    outline: 'M40 76 H80 L76 126 H44 Z',
+  },
 };
 export const GLASS_IDS = Object.keys(GLASSES);
 export const glassName = (id) => GLASSES[id].label;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { assess, itemId, measure, shoppingList, stockByIngredient, validate, withLevels } from '../site/logic.js';
+import { assess, filterRecipes, itemId, measure, shoppingList, starCount, stockByIngredient, validate, withLevels } from '../site/logic.js';
 
 const ingredients = { gin: { name: 'Gin', shop: 'buy' }, lime: { name: 'Limes', shop: 'buy' }, sugar: { name: 'Sugar', shop: 'cupboard' }, maple: { name: 'Maple', shop: 'cupboard' } };
 const bar = (levels) => stockByIngredient([{ category: 'x', items: Object.entries(levels).map(([use, level]) => ({ name: use, use, level })) }]);
@@ -40,4 +40,21 @@ test('levels changed in the app win over the stock file', () => {
   assert.equal(itemId(inventory[0].items[1]), 'tarquin-s-gin');
   const merged = withLevels(inventory, { kahlua: 'half', 'tarquin-s-gin': 'nonsense' });
   assert.deepEqual(merged[0].items.map((i) => i.level), ['half', 'low']);
+});
+test('stars: a house favourite starts on one, each person adds one, five at most', () => {
+  assert.equal(starCount({ id: 'a', favourite: true }, {}), 1);
+  assert.equal(starCount({ id: 'a', favourite: true }, { a: { p1: true, p2: true } }), 3);
+  assert.equal(starCount({ id: 'a' }, { a: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true } }), 5);
+});
+test('filters: stars, what we can make, name, and every chosen ingredient', () => {
+  const g = { ...r, id: 'g', name: 'Gin Fizz', favourite: true, garnish: { use: 'lime', text: 'l' } };
+  const v = { ...r, id: 'v', name: 'Vodka thing', ingredients: [{ use: 'vodka', amount: 1, unit: 'ml' }] };
+  const stock = bar({ gin: 'full', sugar: 'full' });
+  const ids = (f) => filterRecipes([g, v], stock, {}, f).map((x) => x.id);
+  assert.deepEqual(ids({ stars: 1 }), ['g']);
+  assert.deepEqual(ids({ stars: 0, avail: new Set(['can']) }), ['g']);
+  assert.deepEqual(ids({ stars: 0, avail: new Set(['one']) }), ['v']);
+  assert.deepEqual(ids({ stars: 0, text: 'fizz' }), ['g']);
+  assert.deepEqual(ids({ stars: 0, ingredients: ['gin', 'lime'] }), ['g']);
+  assert.deepEqual(ids({ stars: 0, ingredients: ['gin', 'vodka'] }), []);
 });

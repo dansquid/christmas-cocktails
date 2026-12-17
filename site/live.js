@@ -12,30 +12,34 @@ const SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
 const CACHE_KEY = 'cocktails.live';
 const SIGNED_IN_KEY = 'cocktails.signedIn';
 
+// levels: bottle -> level. ticks: shopping item -> true. stars: drink -> person -> true.
+// extra: shopping items added by hand -> what to call them.
+const PARTS = ['levels', 'ticks', 'stars', 'extra'];
 export const live = {
-  levels: {},
-  ticks: {},
-  user: null, // { email } once signed in
+  levels: {}, ticks: {}, stars: {}, extra: {},
+  user: null, // { email, uid } once signed in
   error: '',
 };
+const snapshot = () => Object.fromEntries(PARTS.map((k) => [k, live[k]]));
+const restore = (from) => { for (const k of PARTS) live[k] = from?.[k] ?? {}; };
 let onChange = () => {};
 const changed = () => onChange();
 
 function remember() {
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ levels: live.levels, ticks: live.ticks })); } catch { /* private browsing */ }
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(snapshot())); } catch { /* private browsing */ }
 }
 try {
   const saved = JSON.parse(localStorage.getItem(CACHE_KEY));
-  if (saved) Object.assign(live, { levels: saved.levels ?? {}, ticks: saved.ticks ?? {} });
+  if (saved) restore(saved);
 } catch { /* nothing saved */ }
 
 // Apply a 'put' (replace) or 'patch' (merge) from the stream at a path like /levels/gin.
 function apply(path, value, merge) {
-  const root = { levels: live.levels, ticks: live.ticks };
+  let root = snapshot();
   const keys = path.split('/').filter(Boolean);
   if (!keys.length) {
     if (merge) for (const [k, v] of Object.entries(value ?? {})) root[k] = v ?? {};
-    else Object.assign(root, { levels: {}, ticks: {} }, value ?? {});
+    else root = value ?? {};
   } else {
     let node = root;
     for (const k of keys.slice(0, -1)) node = node[k] ??= {};
@@ -48,8 +52,7 @@ function apply(path, value, merge) {
     } else if (value === null) delete node[last];
     else node[last] = value;
   }
-  live.levels = root.levels ?? {};
-  live.ticks = root.ticks ?? {};
+  restore(root);
   remember();
   changed();
 }
@@ -75,7 +78,7 @@ function firebase() {
     const [{ initializeApp }, auth] = await Promise.all([import(`${SDK}/firebase-app.js`), import(`${SDK}/firebase-auth.js`)]);
     const a = auth.getAuth(initializeApp(CONFIG));
     auth.onAuthStateChanged(a, (user) => {
-      live.user = user ? { email: user.email } : null;
+      live.user = user ? { email: user.email, uid: user.uid } : null;
       try { if (user) localStorage.setItem(SIGNED_IN_KEY, '1'); else localStorage.removeItem(SIGNED_IN_KEY); } catch { /* fine */ }
       changed();
     });
@@ -115,6 +118,26 @@ async function save(path, value, undo) {
     changed();
   }
 }
+
+// Change one value (null removes it) at a path like ['ticks', 'lime'], on this phone first.
+function change(path, value) {
+  const node = path.slice(0, -1).reduce((n, k) => (n[k] ??= {}), live);
+  const key = path.at(-1);
+  const before = node[key];
+  if (value === null) delete node[key]; else node[key] = value;
+  remember();
+  changed();
+  return save(path.join('/'), value, () => { if (before === undefined) delete node[key]; else node[key] = before; });
+}
+
+export const toggleStar = (drink) => {
+  if (!live.user) { live.error = 'Sign in to star drinks.'; changed(); return; }
+  return change(['stars', drink, live.user.uid], live.stars[drink]?.[live.user.uid] ? null : true);
+};
+export const addExtra = (key, name) => change(['extra', key], name);
+export const removeExtra = (key) => Promise.all([change(['extra', key], null), live.ticks[key] ? change(['ticks', key], null) : null]);
+export const clearTicked = () => Promise.all(Object.keys(live.ticks).flatMap((key) =>
+  [change(['ticks', key], null), live.extra[key] !== undefined ? change(['extra', key], null) : null]));
 
 export function setLevel(id, level) {
   const before = live.levels[id];

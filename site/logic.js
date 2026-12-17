@@ -10,7 +10,8 @@ export const LEVELS = {
   out: { text: 'None', fill: 0 },
 };
 const LOW = new Set(['low', 'nearly_empty']);
-const UNITS = { dash: 'dashes', shot: 'shots', 'bar spoon': 'bar spoons' };
+const UNITS = { dash: 'dashes', shot: 'shots', 'bar spoon': 'bar spoons', teaspoon: 'teaspoons', tablespoon: 'tablespoons',
+  drop: 'drops', leaf: 'leaves', wedge: 'wedges', slice: 'slices', piece: 'pieces', cube: 'cubes', sprig: 'sprigs' };
 
 export const uses = (entry) => [entry?.use ?? []].flat();
 
@@ -72,6 +73,27 @@ export function shoppingList(recipes, stock, ingredients) {
   );
 }
 
+// Stars: one from the recipes file for a house favourite, plus one per person who starred it. Five at most.
+export const starCount = (recipe, stars) => Math.min(5, (recipe.favourite ? 1 : 0) + Object.keys(stars?.[recipe.id] ?? {}).length);
+
+// How many essential ingredients a drink is missing: 0, 1 or more.
+export const availability = (missing) => (missing === 0 ? 'can' : missing === 1 ? 'one' : 'more');
+
+// Ingredient IDs a drink uses, garnish included, for the ingredient filters.
+export const ingredientIds = (recipe) => new Set([...recipe.ingredients, recipe.garnish].flatMap(uses));
+
+// filters: { stars: minimum stars, avail: Set of 'can' | 'one' | 'more', text, ingredients: [ids] }
+export function filterRecipes(recipes, stock, stars, filters) {
+  const text = filters.text?.trim().toLowerCase() ?? '';
+  return recipes.filter((r) => {
+    if (starCount(r, stars) < (filters.stars ?? 0)) return false;
+    if (filters.avail?.size && !filters.avail.has(availability(assess(r, stock).missing.length))) return false;
+    if (text && !r.name.toLowerCase().includes(text)) return false;
+    const has = ingredientIds(r);
+    return (filters.ingredients ?? []).every((id) => has.has(id));
+  });
+}
+
 export function measure(amount, unit, servings = 1) {
   const n = Math.round(amount * servings * 10) / 10;
   return unit === 'ml' ? `${n}ml` : `${n} ${n === 1 ? unit : (UNITS[unit] ?? unit)}`;
@@ -107,10 +129,14 @@ export function validate({ ingredients, inventory, recipes }, glasses) {
     check(r.steps?.length, `${where}: no steps`);
     check(r.ingredients?.length, `${where}: no ingredients`);
     for (const i of r.ingredients ?? []) {
+      const extra = Object.keys(i).filter((k) => !['use', 'label', 'amount', 'unit'].includes(k));
+      check(!extra.length, `${where}: unexpected "${extra.join(', ')}" in an ingredient (put quotes round text with a comma)`);
       check(uses(i).length, `${where}: an ingredient has no use`);
       check(typeof i.amount === 'number' && i.unit, `${where}: ${uses(i)[0]} needs a numeric amount and a unit`);
       known(i, where);
     }
+    const gExtra = Object.keys(r.garnish ?? {}).filter((k) => !['use', 'text'].includes(k));
+    check(!gExtra.length, `${where}: unexpected "${gExtra.join(', ')}" in the garnish (put quotes round text with a comma)`);
     known(r.garnish, where);
   }
   return problems;

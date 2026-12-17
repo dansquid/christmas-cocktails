@@ -1,7 +1,7 @@
 # Firebase
 
 Stock levels and shopping ticks are shared through a Firebase Realtime Database
-(project `christmas-cocktails-b4dc1`). Anyone can read them, and anyone signed in with
+(project `christmas-cocktails-b4dc1`). Stars and hand-added shopping items live there too. Anyone can read them, and anyone signed in with
 a Google account can change them. The rules only allow a known level for a bottle and a
 tick for an ingredient, so the worst a stranger could do is change those.
 

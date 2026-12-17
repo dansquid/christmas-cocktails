@@ -3,13 +3,15 @@
 # ingredients:
 #   use:    an ID from ingredients.yaml, or a list of IDs if any of them will do
 #   label:  optional text to show instead of the ingredient's name
-#   amount: a number, so the app can scale it. unit: ml, dash, shot, bar spoon...
+#   amount: a number, so the app can scale it. unit: ml, dash, drop, bar spoon, teaspoon, shot, leaf, wedge...
 # garnish.use never stops a drink counting as "can make now".
-# glass:  rocks | martini | coupe | highball
+# glass:  rocks | martini | coupe | highball | flute | wine | mug | shot
+# favourite: true gives a drink one star to start with, on top of stars people give it in the app
 # colour: colour of the drink in its picture
 
 - id: negroni
   name: Negroni
+  favourite: true
   tagline: Bitter, strong and very easy
   glass: rocks
   colour: "#c23a1e"
@@ -26,13 +28,14 @@
 
 - id: dry-martini
   name: Dry Martini
+  favourite: true
   tagline: Cold, clean and all about the gin
   glass: martini
   colour: "#e9e6c8"
   ingredients:
     - {use: gin, amount: 60, unit: ml}
     - {use: dry-vermouth, amount: 10, unit: ml}
-  garnish: {use: lemon, text: A strip of lemon peel, or green olives if you prefer}
+  garnish: {use: lemon, text: "A strip of lemon peel, or green olives if you prefer"}
   steps:
     - Put the gin and vermouth in a mixing glass full of ice cubes.
     - Stir well until very cold.
@@ -42,6 +45,7 @@
 
 - id: espresso-martini
   name: Espresso Martini
+  favourite: true
   tagline: Pudding and coffee in one glass
   glass: martini
   colour: "#3b2115"
@@ -61,6 +65,7 @@
 
 - id: pornstar-martini
   name: Pornstar Martini
+  favourite: true
   tagline: Passion fruit, vanilla and a shot of fizz
   glass: coupe
   colour: "#f0a02c"
@@ -82,6 +87,7 @@
 
 - id: margarita
   name: Margarita
+  favourite: true
   tagline: Sharp, salty and refreshing
   glass: coupe
   colour: "#dbe3a0"
@@ -98,6 +104,7 @@
 
 - id: manhattan
   name: Manhattan
+  favourite: true
   tagline: Rich and warming, one for the fireside
   glass: coupe
   colour: "#a3431c"
@@ -115,6 +122,7 @@
 
 - id: hanky-panky
   name: Hanky Panky
+  favourite: true
   tagline: A gin Manhattan with a minty, herbal kick
   glass: coupe
   colour: "#8f2f1a"
@@ -131,6 +139,7 @@
 
 - id: toronto
   name: Toronto
+  favourite: true
   tagline: An Old Fashioned with a bitter streak
   glass: coupe
   colour: "#9a4a18"
@@ -149,6 +158,7 @@
 
 - id: rhubarb-negroni
   name: Rhubarb Negroni
+  favourite: true
   tagline: A Negroni with a smoky rhubarb twist
   glass: rocks
   colour: "#a8281c"
@@ -166,6 +176,7 @@
 
 - id: rhubarb-ginger-fizz
   name: Rhubarb & Ginger Fizz
+  favourite: true
   tagline: Long, pink and fine for drivers
   alcohol_free: true
   glass: highball
@@ -183,6 +194,7 @@
 
 - id: passion-fruit-cooler
   name: Passion Fruit Cooler
+  favourite: true
   tagline: Sunny, fruity and good for all ages
   alcohol_free: true
   glass: highball
@@ -197,3 +209,2151 @@
     - Add the passion fruit purée and lime juice.
     - Top up with lemonade, stir gently and add the passion fruit.
   note: Our own recipe rather than a classic, so adjust it to taste.
+
+# unforgettables
+- id: alexander
+  name: Alexander
+  tagline: Creamy chocolate brandy pudding in a glass
+  glass: martini
+  colour: "#c9a27e"
+  ingredients:
+    - {use: cognac, label: Cognac, amount: 30, unit: ml}
+    - {use: creme-de-cacao-dark, label: Dark crème de cacao, amount: 30, unit: ml}
+    - {use: cream, label: Fresh cream, amount: 30, unit: ml}
+  garnish: {use: nutmeg, text: A little freshly grated nutmeg}
+  steps:
+    - Put a cocktail glass in the freezer to chill.
+    - Fill a shaker with ice and pour in the cognac, crème de cacao and cream.
+    - Shake hard for about 15 seconds.
+    - Strain into the chilled glass.
+    - Grate a little nutmeg over the top.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/alexander/"}
+
+- id: americano
+  name: Americano
+  tagline: The Negroni's gentler, fizzier cousin
+  glass: rocks
+  colour: "#b8341f"
+  ingredients:
+    - {use: campari, amount: 30, unit: ml}
+    - {use: sweet-vermouth, label: Sweet red vermouth, amount: 30, unit: ml}
+    - {use: soda-water, label: "Soda water, a splash", amount: 30, unit: ml}
+  garnish: {use: orange, text: Half an orange slice and a twist of lemon peel}
+  steps:
+    - Fill a short glass with ice.
+    - Pour in the Campari and vermouth.
+    - Add a splash of soda water and stir gently.
+    - Add the half orange slice and a twist of lemon peel.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/americano/"}
+
+- id: angel-face
+  name: Angel Face
+  tagline: Apple, apricot and gin in harmony
+  glass: martini
+  colour: "#e0a256"
+  ingredients:
+    - {use: gin, amount: 30, unit: ml}
+    - {use: apricot-brandy, label: Apricot brandy, amount: 30, unit: ml}
+    - {use: calvados, amount: 30, unit: ml}
+  steps:
+    - Put a cocktail glass in the freezer to chill.
+    - Fill a shaker with ice and add the gin, apricot brandy and Calvados.
+    - Shake well for about 15 seconds.
+    - Strain into the chilled glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/angel-face/"}
+
+- id: aviation
+  name: Aviation
+  tagline: Sky-blue, floral and a little tart
+  glass: coupe
+  colour: "#b9b4d8"
+  ingredients:
+    - {use: gin, amount: 45, unit: ml}
+    - {use: maraschino-liqueur, label: Maraschino liqueur, amount: 15, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 15, unit: ml}
+    - {use: creme-de-violette, label: Crème de violette, amount: 1, unit: bar spoon}
+  garnish: {use: cocktail-cherry, text: "A cocktail cherry, if you like"}
+  steps:
+    - Put a coupe or cocktail glass in the freezer to chill.
+    - Squeeze the lemon juice.
+    - Fill a shaker with ice and add the gin, maraschino, lemon juice and crème de violette.
+    - Shake well for about 15 seconds.
+    - Strain into the chilled glass and drop in a cherry if you fancy one.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/aviation/"}
+
+- id: between-the-sheets
+  name: Between the Sheets
+  tagline: A cheeky, boozy Sidecar with rum
+  glass: coupe
+  colour: "#e6c27a"
+  ingredients:
+    - {use: white-rum, label: White rum, amount: 30, unit: ml}
+    - {use: cognac, amount: 30, unit: ml}
+    - {use: triple-sec, label: Triple sec, amount: 30, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 20, unit: ml}
+  steps:
+    - Put a coupe or cocktail glass in the freezer to chill.
+    - Squeeze the lemon juice.
+    - Fill a shaker with ice and add the rum, cognac, triple sec and lemon juice.
+    - Shake well for about 15 seconds.
+    - Strain into the chilled glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/between-the-sheets/"}
+
+- id: boulevardier
+  name: Boulevardier
+  tagline: A Negroni that swapped gin for whiskey
+  glass: martini
+  colour: "#8e2a1a"
+  ingredients:
+    - {use: whiskey, label: Bourbon or rye whiskey, amount: 45, unit: ml}
+    - {use: campari, amount: 30, unit: ml}
+    - {use: sweet-vermouth, label: Sweet red vermouth, amount: 30, unit: ml}
+  garnish: {use: orange, text: A twist of orange peel (or lemon)}
+  steps:
+    - Put a cocktail glass in the freezer to chill.
+    - Fill a jug or mixing glass with ice.
+    - Pour in the whiskey, Campari and vermouth and stir for about 30 seconds.
+    - Strain into the chilled glass.
+    - Squeeze a twist of orange peel over the top and drop it in.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/boulevardier/"}
+
+- id: brandy-crusta
+  name: Brandy Crusta
+  tagline: Old New Orleans glamour, sugar-rimmed
+  glass: martini
+  colour: "#d9964a"
+  ingredients:
+    - {use: armagnac, label: Brandy, amount: 52.5, unit: ml}
+    - {use: maraschino-liqueur, label: Maraschino liqueur, amount: 7.5, unit: ml}
+    - {use: triple-sec, label: Orange curaçao (or triple sec), amount: 1, unit: bar spoon}
+    - {use: lemon, label: Fresh lemon juice, amount: 15, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 1, unit: bar spoon}
+    - {use: aromatic-bitters, label: Angostura bitters, amount: 2, unit: dash}
+  garnish: {use: orange, text: A sugared rim and a long curl of orange (or lemon) peel inside the glass}
+  steps:
+    - Rub a slice of orange or lemon around the rim of a slim cocktail glass.
+    - Dip the rim in caster sugar so it sticks all the way round.
+    - Cut a long strip of orange or lemon peel and curl it around the inside of the glass.
+    - Fill a jug or mixing glass with ice and add all the ingredients.
+    - Stir for about 30 seconds, then strain carefully into the prepared glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/brandy-crusta/"}
+
+- id: casino
+  name: Casino
+  tagline: Zesty gin with a cherry twist
+  glass: rocks
+  colour: "#ece6c4"
+  ingredients:
+    - {use: gin, label: Old Tom gin (or any gin), amount: 40, unit: ml}
+    - {use: maraschino-liqueur, label: Maraschino liqueur, amount: 10, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 10, unit: ml}
+    - {use: orange-bitters, label: Orange bitters, amount: 2, unit: dash}
+  garnish: {use: cocktail-cherry, text: A twist of lemon peel and a cocktail cherry}
+  steps:
+    - Fill a short glass with ice and leave it to chill.
+    - Squeeze the lemon juice.
+    - Fill a shaker with ice and add the gin, maraschino, lemon juice and bitters.
+    - Shake well for about 15 seconds.
+    - Strain into the glass of ice, then add the lemon twist and cherry.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/casino/"}
+
+- id: clover-club
+  name: Clover Club
+  tagline: Pink, frothy and full of raspberry
+  glass: coupe
+  colour: "#e0607a"
+  foam: "#f6d3da"
+  ingredients:
+    - {use: gin, amount: 45, unit: ml}
+    - {use: raspberry-syrup, label: Raspberry syrup, amount: 15, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 15, unit: ml}
+    - {use: egg-white, label: "Egg white, just a few drops", amount: 1, unit: teaspoon}
+  garnish: {use: raspberry, text: A few fresh raspberries}
+  steps:
+    - Put a coupe or cocktail glass in the freezer to chill.
+    - Squeeze the lemon juice.
+    - Fill a shaker with ice and add the gin, raspberry syrup, lemon juice and a few drops of egg white.
+    - Shake really hard for about 20 seconds to make it frothy.
+    - Strain into the chilled glass and top with the raspberries.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/clover-club/"}
+
+- id: daiquiri
+  name: Daiquiri
+  tagline: Rum, lime and sugar, done perfectly
+  glass: coupe
+  colour: "#eef0d2"
+  ingredients:
+    - {use: white-rum, label: White rum (Cuban if you can), amount: 60, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 20, unit: ml}
+    - {use: sugar, label: Caster sugar, amount: 2, unit: bar spoon}
+  steps:
+    - Put a coupe or cocktail glass in the freezer to chill.
+    - Squeeze the lime juice.
+    - Put the rum, lime juice and sugar in a shaker and stir until the sugar dissolves.
+    - Add ice and shake well for about 15 seconds.
+    - Strain into the chilled glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/daiquiri/"}
+
+- id: gin-fizz
+  name: Gin Fizz
+  tagline: Sharp, lemony and lightly sparkling
+  glass: highball
+  colour: "#f1f0dc"
+  ingredients:
+    - {use: gin, amount: 45, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 30, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 10, unit: ml}
+    - {use: soda-water, label: "Soda water, a splash to top up", amount: 30, unit: ml}
+  garnish: {use: lemon, text: A lemon slice (and a twist of peel if you like)}
+  steps:
+    - Squeeze the lemon juice.
+    - Fill a shaker with ice and add the gin, lemon juice and sugar syrup.
+    - Shake well for about 15 seconds.
+    - Strain into a tall glass with no ice.
+    - Top with a splash of soda water and add the lemon slice.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/gin-fizz/"}
+
+- id: john-collins
+  name: John Collins
+  tagline: Tall, fizzy lemonade for grown-ups
+  glass: highball
+  colour: "#f3f1d8"
+  ingredients:
+    - {use: gin, amount: 45, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 30, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 15, unit: ml}
+    - {use: soda-water, label: Soda water, amount: 60, unit: ml}
+  garnish: {use: cocktail-cherry, text: A lemon slice and a cocktail cherry}
+  steps:
+    - Squeeze the lemon juice.
+    - Fill a tall glass with ice.
+    - Pour in the gin, lemon juice, sugar syrup and soda water.
+    - Stir gently and add the lemon slice and cherry.
+    - Tip - make it with Old Tom gin and it becomes a Tom Collins.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/john-collins/"}
+
+- id: last-word
+  name: Last Word
+  tagline: Herbal, sharp and perfectly balanced
+  glass: coupe
+  colour: "#c6d27a"
+  ingredients:
+    - {use: gin, amount: 22.5, unit: ml}
+    - {use: green-chartreuse, label: Green Chartreuse, amount: 22.5, unit: ml}
+    - {use: maraschino-liqueur, label: Maraschino liqueur, amount: 22.5, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 22.5, unit: ml}
+  steps:
+    - Put a coupe or cocktail glass in the freezer to chill.
+    - Squeeze the lime juice.
+    - Fill a shaker with ice and add all four ingredients.
+    - Shake well for about 15 seconds.
+    - Strain into the chilled glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/last-word/"}
+
+- id: martinez
+  name: Martinez
+  tagline: The Martini's sweeter grandfather
+  glass: martini
+  colour: "#a8552b"
+  ingredients:
+    - {use: gin, label: London dry gin, amount: 45, unit: ml}
+    - {use: sweet-vermouth, label: Sweet red vermouth, amount: 45, unit: ml}
+    - {use: maraschino-liqueur, label: Maraschino liqueur, amount: 1, unit: bar spoon}
+    - {use: orange-bitters, label: Orange bitters, amount: 2, unit: dash}
+  garnish: {use: lemon, text: A twist of lemon peel}
+  steps:
+    - Put a cocktail glass in the freezer to chill.
+    - Fill a jug or mixing glass with ice.
+    - Add the gin, vermouth, maraschino and bitters and stir for about 30 seconds.
+    - Strain into the chilled glass.
+    - Squeeze the lemon twist over the top and drop it in.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/martinez/"}
+
+- id: mary-pickford
+  name: Mary Pickford
+  tagline: Pink, tropical and a bit Hollywood
+  glass: coupe
+  colour: "#f2a7a0"
+  ingredients:
+    - {use: white-rum, label: White rum, amount: 45, unit: ml}
+    - {use: pineapple-juice, label: Pineapple juice, amount: 45, unit: ml}
+    - {use: maraschino-liqueur, label: Maraschino liqueur, amount: 7.5, unit: ml}
+    - {use: grenadine, amount: 5, unit: ml}
+  steps:
+    - Put a coupe or cocktail glass in the freezer to chill.
+    - Fill a shaker with ice and add the rum, pineapple juice, maraschino and grenadine.
+    - Shake well for about 15 seconds.
+    - Strain into the chilled glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/mary-pickford/"}
+
+- id: monkey-gland
+  name: Monkey Gland
+  tagline: Orangey gin with a whisper of aniseed
+  glass: coupe
+  colour: "#f08a4b"
+  ingredients:
+    - {use: gin, amount: 45, unit: ml}
+    - {use: orange-juice, label: Fresh orange juice, amount: 45, unit: ml}
+    - {use: absinthe, amount: 1, unit: tablespoon}
+    - {use: grenadine, amount: 1, unit: tablespoon}
+  steps:
+    - Put a coupe or cocktail glass in the freezer to chill.
+    - Fill a shaker with ice and add the gin, orange juice, absinthe and grenadine.
+    - Shake well for about 15 seconds.
+    - Strain into the chilled glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/monkey-gland/"}
+
+- id: old-fashioned
+  name: Old Fashioned
+  tagline: Whiskey, sugar and bitters, nice and slow
+  glass: rocks
+  colour: "#b8661e"
+  ingredients:
+    - {use: whiskey, label: Bourbon or rye whiskey, amount: 45, unit: ml}
+    - {use: sugar-cube, label: Sugar cube, amount: 1, unit: cube}
+    - {use: aromatic-bitters, label: Angostura bitters, amount: 3, unit: dash}
+  garnish: {use: orange, text: An orange slice or twist and a cocktail cherry}
+  steps:
+    - Put the sugar cube in a short glass and soak it with the bitters.
+    - Add a few drops of water and crush the sugar with the end of a spoon until it dissolves.
+    - Fill the glass with ice and pour in the whiskey.
+    - Stir gently for a little while.
+    - Add the orange and a cherry.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/old-fashioned/"}
+
+- id: paradise
+  name: Paradise
+  tagline: Sunny apricot and orange gin sipper
+  glass: coupe
+  colour: "#f2b257"
+  ingredients:
+    - {use: gin, amount: 30, unit: ml}
+    - {use: apricot-brandy, label: Apricot brandy, amount: 20, unit: ml}
+    - {use: orange-juice, label: Fresh orange juice, amount: 15, unit: ml}
+  steps:
+    - Put a coupe or cocktail glass in the freezer to chill.
+    - Fill a shaker with ice and add the gin, apricot brandy and orange juice.
+    - Shake well for about 15 seconds.
+    - Strain into the chilled glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/paradise/"}
+
+- id: planters-punch
+  name: Planter's Punch
+  tagline: Jamaican rum sunshine in a glass
+  glass: rocks
+  colour: "#c9802e"
+  ingredients:
+    - {use: dark-rum, label: Jamaican rum, amount: 45, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: sugar-cane-juice, label: Sugar cane juice, amount: 30, unit: ml}
+  garnish: {use: orange, text: A twist of orange peel}
+  steps:
+    - Squeeze the lime juice.
+    - Pour the rum, lime juice and sugar cane juice straight into a short glass.
+    - Add ice, a splash of water or some fresh fruit juice to taste, and stir.
+    - Finish with the orange twist.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/planters-punch/"}
+
+- id: porto-flip
+  name: Porto Flip
+  tagline: Rich, velvety port for cold nights
+  glass: martini
+  colour: "#7a2a2e"
+  ingredients:
+    - {use: armagnac, label: Brandy, amount: 15, unit: ml}
+    - {use: port, label: Tawny port, amount: 45, unit: ml}
+    - {use: egg-yolk, label: Egg yolk, amount: 10, unit: ml}
+  garnish: {use: nutmeg, text: A little freshly grated nutmeg}
+  steps:
+    - Put a cocktail glass in the freezer to chill.
+    - Fill a shaker with ice and add the brandy, port and egg yolk.
+    - Shake really hard for about 20 seconds so the egg is smooth.
+    - Strain into the chilled glass.
+    - Grate a little nutmeg over the top.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/porto-flip/"}
+
+- id: ramos-fizz
+  name: Ramos Fizz
+  tagline: A creamy, cloud-like arm workout
+  glass: highball
+  colour: "#f6f2e4"
+  foam: "#ffffff"
+  ingredients:
+    - {use: gin, amount: 45, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 15, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 30, unit: ml}
+    - {use: cream, amount: 60, unit: ml}
+    - {use: egg-white, label: Egg white, amount: 30, unit: ml}
+    - {use: orange-flower-water, label: Orange flower water, amount: 3, unit: dash}
+    - {use: vanilla-extract, label: Vanilla extract, amount: 2, unit: drop}
+    - {use: soda-water, label: "Soda water, to top up", amount: 60, unit: ml}
+  steps:
+    - Squeeze the lime and lemon juice.
+    - Put everything except the soda water into a shaker with ice.
+    - Shake for a good two minutes.
+    - Strain out the ice, pour the drink back into the empty shaker and shake hard for another minute.
+    - Strain into a tall glass and slowly top up with soda water so the foam rises.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/ramos-fizz/"}
+
+- id: remember-the-maine
+  name: Remember the Maine
+  tagline: Rye and cherry with an aniseed whisper
+  glass: coupe
+  colour: "#8a2d22"
+  ingredients:
+    - {use: rye-whiskey, label: Rye whiskey, amount: 60, unit: ml}
+    - {use: sweet-vermouth, label: Sweet vermouth, amount: 22.5, unit: ml}
+    - {use: cherry-liqueur, label: Cherry brandy, amount: 15, unit: ml}
+    - {use: absinthe, label: "Absinthe, for rinsing the glass", amount: 7.5, unit: ml}
+  garnish: {use: lemon, text: A twist of lemon peel}
+  steps:
+    - Pour the absinthe into a coupe and swirl it round to coat the inside.
+    - Tip out the absinthe and set the glass aside.
+    - Fill a jug or mixing glass three-quarters full of ice.
+    - Add the rye, vermouth and cherry brandy and stir until really cold.
+    - Strain into the rinsed glass and finish with the lemon twist.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/remember-the-maine/"}
+
+- id: rusty-nail
+  name: Rusty Nail
+  tagline: Scotch and honeyed Drambuie, simple and warming
+  glass: rocks
+  colour: "#b5651d"
+  ingredients:
+    - {use: scotch, label: Scotch whisky, amount: 45, unit: ml}
+    - {use: drambuie, amount: 25, unit: ml}
+  garnish: {use: lemon, text: A twist of lemon peel}
+  steps:
+    - Fill a short glass with ice.
+    - Pour in the Scotch and Drambuie.
+    - Stir gently and add the lemon twist.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/rusty-nail/"}
+
+- id: sazerac
+  name: Sazerac
+  tagline: New Orleans' bold, aniseed-kissed classic
+  glass: rocks
+  colour: "#a4501f"
+  ingredients:
+    - {use: cognac, amount: 50, unit: ml}
+    - {use: absinthe, label: "Absinthe, for rinsing the glass", amount: 10, unit: ml}
+    - {use: sugar-cube, label: Sugar cube, amount: 1, unit: cube}
+    - {use: peychauds-bitters, label: Peychaud's bitters, amount: 2, unit: dash}
+  garnish: {use: lemon, text: A twist of lemon peel}
+  steps:
+    - Pour the absinthe into a chilled short glass, swirl it round, add some crushed ice and set it aside.
+    - In a jug or mixing glass, crush the sugar cube with the bitters and a drop of water.
+    - Add the cognac and some ice and stir until really cold.
+    - Tip the ice and any leftover absinthe out of the short glass.
+    - Strain the drink into it and finish with the lemon twist.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/sazerac/"}
+
+- id: sidecar
+  name: Sidecar
+  tagline: Brandy, orange and lemon, effortlessly smart
+  glass: coupe
+  colour: "#e3a94f"
+  ingredients:
+    - {use: cognac, amount: 50, unit: ml}
+    - {use: triple-sec, label: Triple sec, amount: 20, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 20, unit: ml}
+  steps:
+    - Put a coupe or cocktail glass in the freezer to chill.
+    - Squeeze the lemon juice.
+    - Fill a shaker with ice and add the cognac, triple sec and lemon juice.
+    - Shake well for about 15 seconds.
+    - Strain into the chilled glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/sidecar/"}
+
+- id: stinger
+  name: Stinger
+  tagline: Minty brandy after-dinner nightcap
+  glass: martini
+  colour: "#e8d4a6"
+  ingredients:
+    - {use: cognac, amount: 50, unit: ml}
+    - {use: creme-de-menthe-white, label: White crème de menthe, amount: 20, unit: ml}
+  garnish: {use: mint, text: "A mint leaf, if you like"}
+  steps:
+    - Put a cocktail glass in the freezer to chill.
+    - Fill a jug or mixing glass with ice.
+    - Add the cognac and crème de menthe and stir for about 30 seconds.
+    - Strain into the chilled glass and add a mint leaf if you fancy.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/stinger/"}
+
+- id: tuxedo
+  name: Tuxedo
+  tagline: A dapper, dry Martini with extras
+  glass: martini
+  colour: "#eee9cf"
+  ingredients:
+    - {use: gin, label: Old Tom gin (or any gin), amount: 30, unit: ml}
+    - {use: dry-vermouth, label: Dry vermouth, amount: 30, unit: ml}
+    - {use: maraschino-liqueur, label: Maraschino liqueur, amount: 0.5, unit: bar spoon}
+    - {use: absinthe, amount: 0.25, unit: bar spoon}
+    - {use: orange-bitters, label: Orange bitters, amount: 3, unit: dash}
+  garnish: {use: cocktail-cherry, text: A cocktail cherry and a twist of lemon peel}
+  steps:
+    - Put a cocktail glass in the freezer to chill.
+    - Fill a jug or mixing glass with ice.
+    - Add all the ingredients and stir for about 30 seconds.
+    - Strain into the chilled glass.
+    - Add the cherry and lemon twist.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/tuxedo/"}
+
+- id: vieux-carre
+  name: Vieux Carré
+  tagline: Rich, spicy and very New Orleans
+  glass: martini
+  colour: "#9a4a22"
+  ingredients:
+    - {use: rye-whiskey, label: Rye whiskey, amount: 30, unit: ml}
+    - {use: cognac, amount: 30, unit: ml}
+    - {use: sweet-vermouth, label: Sweet vermouth, amount: 30, unit: ml}
+    - {use: benedictine, label: Bénédictine, amount: 1, unit: bar spoon}
+    - {use: peychauds-bitters, label: Peychaud's bitters, amount: 2, unit: dash}
+  garnish: {use: cocktail-cherry, text: A twist of orange peel and a cocktail cherry}
+  steps:
+    - Put a cocktail glass in the freezer to chill.
+    - Fill a jug or mixing glass with ice.
+    - Add all the ingredients and stir for about 30 seconds.
+    - Strain into the chilled glass.
+    - Add the orange twist and cherry.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/vieux-carre/"}
+
+- id: whiskey-sour
+  name: Whiskey Sour
+  tagline: Tangy, smooth and dangerously drinkable
+  glass: rocks
+  colour: "#e0b25c"
+  foam: "#f5ecd6"
+  ingredients:
+    - {use: whiskey, label: Bourbon, amount: 45, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 25, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 20, unit: ml}
+    - {use: egg-white, label: "Egg white (optional), just a few drops", amount: 1, unit: teaspoon}
+  garnish: {use: orange, text: Half an orange slice and a cocktail cherry}
+  steps:
+    - Squeeze the lemon juice.
+    - Fill a shaker with ice and add the bourbon, lemon juice, sugar syrup and egg white if using.
+    - Shake well for about 15 seconds - a bit harder if you've added egg white, to get a good foam.
+    - Strain into a short glass filled with ice.
+    - Add the orange slice and cherry.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/whiskey-sour/"}
+
+- id: white-lady
+  name: White Lady
+  tagline: Crisp, citrussy and quietly elegant
+  glass: coupe
+  colour: "#f1eedb"
+  ingredients:
+    - {use: gin, amount: 40, unit: ml}
+    - {use: triple-sec, label: Triple sec, amount: 30, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 20, unit: ml}
+  steps:
+    - Put a coupe or cocktail glass in the freezer to chill.
+    - Squeeze the lemon juice.
+    - Fill a shaker with ice and add the gin, triple sec and lemon juice.
+    - Shake well for about 15 seconds.
+    - Strain into the chilled glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/white-lady/"}
+
+# contemporary
+- id: bellini
+  name: Bellini
+  tagline: Peachy fizz from Venice
+  glass: flute
+  colour: "#f6c9a0"
+  ingredients:
+    - {use: prosecco, amount: 100, unit: ml}
+    - {use: peach-puree, label: White peach purée, amount: 50, unit: ml}
+  steps:
+    - Put the peach purée into a jug or mixing glass with a little ice.
+    - Pour in the prosecco.
+    - Stir very gently so you keep the bubbles.
+    - Strain into a chilled flute.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/bellini/"}
+
+- id: black-russian
+  name: Black Russian
+  tagline: Dark, smooth and dangerously simple
+  glass: rocks
+  colour: "#2b1a12"
+  ingredients:
+    - {use: vodka, amount: 50, unit: ml}
+    - {use: coffee-liqueur, amount: 20, unit: ml}
+  steps:
+    - Fill a short glass with ice.
+    - Pour in the vodka and coffee liqueur.
+    - Give it a gentle stir.
+    - For a White Russian, float a little cream on top and stir it in slowly.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/black-russian/"}
+
+- id: bloody-mary
+  name: Bloody Mary
+  tagline: Spicy, savoury brunch classic
+  glass: rocks
+  colour: "#b3261e"
+  ingredients:
+    - {use: vodka, amount: 45, unit: ml}
+    - {use: tomato-juice, amount: 90, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 15, unit: ml}
+    - {use: worcestershire-sauce, amount: 2, unit: dash}
+    - {use: tabasco, label: "Tabasco, to taste", amount: 2, unit: dash}
+    - {use: celery-salt, label: "Celery salt, to taste", amount: 1, unit: dash}
+    - {use: black-pepper, label: "Black pepper, to taste", amount: 1, unit: dash}
+  garnish: {use: lemon, text: A lemon wedge and a celery stick (optional)}
+  steps:
+    - Put everything into a jug or mixing glass with ice.
+    - Stir gently until cold, tasting and adding more Tabasco or pepper if you like.
+    - Strain into a short glass.
+    - If you'd like it with ice, pour it over ice in a tall glass instead.
+    - Add the lemon wedge and celery, if using.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/bloody-mary/"}
+
+- id: caipirinha
+  name: Caipirinha
+  tagline: Brazil's zingy lime crusher
+  glass: rocks
+  colour: "#e6efc8"
+  ingredients:
+    - {use: cachaca, label: Cachaça, amount: 60, unit: ml}
+    - {use: lime, label: "Lime, cut into small wedges", amount: 1, unit: piece}
+    - {use: sugar, label: White sugar, amount: 4, unit: teaspoon}
+  steps:
+    - Put the lime wedges and sugar into a short glass.
+    - Squash them gently with a muddler or the end of a rolling pin.
+    - Fill the glass with crushed ice.
+    - Pour in the cachaça and stir to mix everything together.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/caipirinha/"}
+
+- id: cardinale
+  name: Cardinale
+  tagline: A drier, crisper cousin of the Negroni
+  glass: martini
+  colour: "#d9452b"
+  ingredients:
+    - {use: gin, amount: 40, unit: ml}
+    - {use: dry-vermouth, amount: 20, unit: ml}
+    - {use: campari, amount: 10, unit: ml}
+  garnish: {use: lemon, text: A strip of lemon peel}
+  steps:
+    - Put the gin, vermouth and Campari into a mixing glass with ice.
+    - Stir well until really cold.
+    - Strain into a chilled cocktail glass.
+    - Twist the lemon peel over the top and drop it in.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/cardinale/"}
+
+- id: champagne-cocktail
+  name: Champagne Cocktail
+  tagline: Old-school glamour in a glass
+  glass: flute
+  colour: "#f1d58a"
+  ingredients:
+    - {use: champagne, label: Chilled champagne, amount: 90, unit: ml}
+    - {use: cognac, amount: 10, unit: ml}
+    - {use: aromatic-bitters, amount: 2, unit: dash}
+    - {use: triple-sec, label: Grand Marnier (optional), amount: 3, unit: drop}
+    - {use: sugar-cube, label: Sugar cube, amount: 1, unit: cube}
+  garnish: {use: orange, text: A strip of orange peel and a cocktail cherry}
+  steps:
+    - Drop the sugar cube into a champagne glass and shake the bitters onto it.
+    - Add the cognac, and a few drops of Grand Marnier if you like.
+    - Slowly pour in the chilled champagne.
+    - Add the orange peel and cherry.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/champagne-cocktail/"}
+
+- id: corpse-reviver-2
+  name: Corpse Reviver No. 2
+  tagline: Bright, sharp and wonderfully restorative
+  glass: coupe
+  colour: "#f3e9b8"
+  ingredients:
+    - {use: gin, amount: 30, unit: ml}
+    - {use: triple-sec, label: Cointreau, amount: 30, unit: ml}
+    - {use: aperitif-wine, label: Lillet Blanc, amount: 30, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 30, unit: ml}
+    - {use: absinthe, amount: 1, unit: dash}
+  garnish: {use: orange, text: A strip of orange peel}
+  steps:
+    - Put everything into a shaker with ice.
+    - Shake hard until the shaker feels very cold.
+    - Strain into a chilled cocktail glass.
+    - Twist the orange peel over the top and drop it in.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/corpse-reviver-2/"}
+
+- id: cosmopolitan
+  name: Cosmopolitan
+  tagline: Pink, tart and very chic
+  glass: martini
+  colour: "#e8546b"
+  ingredients:
+    - {use: [citrus-vodka, vodka], label: Citrus vodka (or plain vodka), amount: 40, unit: ml}
+    - {use: triple-sec, label: Cointreau, amount: 15, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: cranberry-juice, amount: 30, unit: ml}
+  garnish: {use: lemon, text: A twist of lemon peel}
+  steps:
+    - Put everything into a shaker with ice.
+    - Shake well.
+    - Strain into a large chilled cocktail glass.
+    - Add the lemon twist.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/cosmopolitan/"}
+
+- id: cuba-libre
+  name: Cuba Libre
+  tagline: Rum and cola, but better
+  glass: highball
+  colour: "#3a1d10"
+  ingredients:
+    - {use: white-rum, amount: 50, unit: ml}
+    - {use: cola, amount: 120, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 10, unit: ml}
+  garnish: {use: lime, text: A lime wedge}
+  steps:
+    - Fill a tall glass with ice.
+    - Pour in the rum, lime juice and cola.
+    - Add the lime wedge.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/cuba-libre/"}
+
+- id: french-75
+  name: French 75
+  tagline: Gin and fizz with a kick
+  glass: flute
+  colour: "#f4e7a1"
+  ingredients:
+    - {use: gin, amount: 30, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 15, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 15, unit: ml}
+    - {use: champagne, label: "Champagne, to top up", amount: 60, unit: ml}
+  steps:
+    - Put the gin, lemon juice and sugar syrup into a shaker with ice.
+    - Shake well and strain into a champagne flute.
+    - Top up with champagne.
+    - Give it one gentle stir.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/french-75/"}
+
+- id: french-connection
+  name: French Connection
+  tagline: Cognac and almond, warm and mellow
+  glass: rocks
+  colour: "#a35a1f"
+  ingredients:
+    - {use: cognac, amount: 35, unit: ml}
+    - {use: amaretto, amount: 35, unit: ml}
+  steps:
+    - Fill a short glass with ice.
+    - Pour in the cognac and amaretto.
+    - Stir gently.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/french-connection/"}
+
+- id: garibaldi
+  name: Garibaldi
+  tagline: Campari and orange, sunny and bitter
+  glass: highball
+  colour: "#f07a2c"
+  ingredients:
+    - {use: campari, amount: 45, unit: ml}
+    - {use: orange-juice, label: Freshly squeezed orange juice, amount: 120, unit: ml}
+  garnish: {use: orange, text: An orange wedge}
+  steps:
+    - Fill a tall glass with ice.
+    - Pour in the Campari, then the orange juice.
+    - Add the orange wedge.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/garibaldi/"}
+
+- id: grasshopper
+  name: Grasshopper
+  tagline: Minty, creamy after-dinner treat
+  glass: martini
+  colour: "#9fd8a4"
+  ingredients:
+    - {use: creme-de-cacao-white, label: White crème de cacao, amount: 20, unit: ml}
+    - {use: creme-de-menthe-green, label: Green crème de menthe, amount: 20, unit: ml}
+    - {use: cream, label: Fresh cream, amount: 20, unit: ml}
+  garnish: {use: mint, text: A mint leaf (optional)}
+  steps:
+    - Put everything into a shaker with ice.
+    - Shake hard for a few seconds.
+    - Strain into a chilled cocktail glass.
+    - Add a mint leaf if you like.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/grasshopper/"}
+
+- id: hemingway-special
+  name: Hemingway Special
+  tagline: Sharp, dry daiquiri for grown-ups
+  glass: coupe
+  colour: "#f2e6c4"
+  ingredients:
+    - {use: white-rum, label: Rum, amount: 60, unit: ml}
+    - {use: grapefruit-juice, amount: 40, unit: ml}
+    - {use: maraschino-liqueur, label: Maraschino liqueur, amount: 15, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+  steps:
+    - Put everything into a shaker with ice.
+    - Shake well.
+    - Strain into a large chilled cocktail glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/hemingway-special/"}
+
+- id: horses-neck
+  name: Horse's Neck
+  tagline: Brandy and ginger with a long curl
+  glass: highball
+  colour: "#d9a654"
+  ingredients:
+    - {use: cognac, amount: 40, unit: ml}
+    - {use: ginger-ale, amount: 120, unit: ml}
+    - {use: aromatic-bitters, label: Angostura bitters (optional), amount: 1, unit: dash}
+  garnish: {use: lemon, text: The peel of a whole lemon in one long spiral}
+  steps:
+    - Peel a lemon in one long spiral and hang it inside a tall glass.
+    - Fill the glass with ice.
+    - Pour in the cognac and ginger ale and stir gently.
+    - Add a dash of bitters if you like.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/horses-neck/"}
+
+- id: irish-coffee
+  name: Irish Coffee
+  tagline: Hot, boozy and topped with cream
+  glass: mug
+  colour: "#3b2416"
+  foam: "#f3ead8"
+  ingredients:
+    - {use: irish-whiskey, amount: 50, unit: ml}
+    - {use: coffee, label: Hot black coffee, amount: 120, unit: ml}
+    - {use: cream, label: "Chilled fresh cream, lightly whipped", amount: 50, unit: ml}
+    - {use: sugar, label: Sugar (or sugar syrup), amount: 1, unit: teaspoon}
+  steps:
+    - Warm a heatproof glass or mug with hot water, then tip the water away.
+    - Pour in the hot coffee.
+    - Add the whiskey and sugar and stir until the sugar has dissolved.
+    - Hold a spoon upside down just above the coffee and slowly pour the cream over it so it floats on top.
+    - Don't stir; sip the coffee through the cream.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/irish-coffee/"}
+
+- id: kir
+  name: Kir
+  tagline: White wine with a blackcurrant blush
+  glass: wine
+  colour: "#b8476a"
+  ingredients:
+    - {use: white-wine, label: Dry white wine, amount: 90, unit: ml}
+    - {use: creme-de-cassis, label: Crème de cassis, amount: 10, unit: ml}
+  steps:
+    - Pour the crème de cassis into a wine glass.
+    - Top up with chilled white wine.
+    - For a Kir Royal, use champagne instead of the wine.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/kir/"}
+
+- id: lemon-drop-martini
+  name: Lemon Drop Martini
+  tagline: Like a boozy lemon sherbet
+  glass: martini
+  colour: "#f7eba0"
+  ingredients:
+    - {use: vodka, amount: 30, unit: ml}
+    - {use: triple-sec, amount: 20, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 15, unit: ml}
+  steps:
+    - Put everything into a shaker with ice.
+    - Shake well.
+    - Strain into a chilled cocktail glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/lemon-drop-martini/"}
+
+- id: long-island-iced-tea
+  name: Long Island Iced Tea
+  tagline: Five spirits, no tea, big night
+  glass: highball
+  colour: "#a3612a"
+  ingredients:
+    - {use: vodka, amount: 15, unit: ml}
+    - {use: blanco-tequila, label: Tequila, amount: 15, unit: ml}
+    - {use: white-rum, amount: 15, unit: ml}
+    - {use: gin, amount: 15, unit: ml}
+    - {use: triple-sec, label: Cointreau, amount: 15, unit: ml}
+    - {use: lemon, label: Lemon juice, amount: 25, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 30, unit: ml}
+    - {use: cola, label: "Cola, to top up", amount: 60, unit: ml}
+  garnish: {use: lemon, text: A lemon slice (optional)}
+  steps:
+    - Fill a tall glass with ice.
+    - Pour in the vodka, tequila, rum, gin, Cointreau, lemon juice and sugar syrup.
+    - Top up with cola.
+    - Stir gently and add the lemon slice if you like.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/long-island-iced-tea/"}
+
+- id: mai-tai
+  name: Mai Tai
+  tagline: The original tiki showstopper
+  glass: rocks
+  colour: "#d98a3a"
+  ingredients:
+    - {use: aged-rum, label: Amber Jamaican rum, amount: 30, unit: ml}
+    - {use: [rum, dark-rum], label: Martinique molasses rum (or another gold rum), amount: 30, unit: ml}
+    - {use: triple-sec, label: Orange curaçao (or triple sec), amount: 15, unit: ml}
+    - {use: orgeat, label: Orgeat (almond syrup), amount: 15, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 30, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 7.5, unit: ml}
+  garnish: {use: pineapple, text: "A pineapple spear, mint leaves and a strip of lime peel"}
+  steps:
+    - Put everything into a shaker with ice.
+    - Shake well.
+    - Pour into a large short glass or a tall glass, ice and all.
+    - Decorate with the pineapple, mint and lime peel.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/mai-tai/"}
+
+- id: mimosa
+  name: Mimosa
+  tagline: Breakfast fizz, also known as Buck's Fizz
+  glass: flute
+  colour: "#f7b547"
+  ingredients:
+    - {use: orange-juice, label: Freshly squeezed orange juice, amount: 75, unit: ml}
+    - {use: prosecco, amount: 75, unit: ml}
+  garnish: {use: orange, text: A twist of orange peel (optional)}
+  steps:
+    - Pour the orange juice into a flute.
+    - Slowly pour in the prosecco.
+    - Stir very gently.
+    - Add the orange twist if you like.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/mimosa/"}
+
+- id: mint-julep
+  name: Mint Julep
+  tagline: Frosty bourbon and fresh mint
+  glass: rocks
+  colour: "#d9a95a"
+  ingredients:
+    - {use: whiskey, label: Bourbon, amount: 60, unit: ml}
+    - {use: mint, label: Fresh mint, amount: 4, unit: sprig}
+    - {use: sugar, label: Icing sugar, amount: 1, unit: teaspoon}
+  garnish: {use: mint, text: A sprig of mint}
+  steps:
+    - Put the mint, sugar and 2 teaspoons of water into a metal cup or short glass.
+    - Squash the mint gently to release its flavour.
+    - Pack the glass with crushed ice and pour in the bourbon.
+    - Stir well until the outside of the cup frosts over.
+    - Top with a fresh sprig of mint.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/mint-julep/"}
+
+- id: mojito
+  name: Mojito
+  tagline: Minty, limey Cuban refresher
+  glass: highball
+  colour: "#dff0cf"
+  ingredients:
+    - {use: white-rum, label: White Cuban rum, amount: 45, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 20, unit: ml}
+    - {use: mint, label: Fresh mint, amount: 6, unit: sprig}
+    - {use: sugar, label: White sugar, amount: 2, unit: teaspoon}
+    - {use: soda-water, label: "Soda water, to top up", amount: 60, unit: ml}
+  garnish: {use: mint, text: Mint sprigs and a slice of lime}
+  steps:
+    - Put the mint, sugar and lime juice into a tall glass and press gently to mix.
+    - Add a splash of soda water and fill the glass with ice.
+    - Pour in the rum and top up with soda water.
+    - Give it a light stir and add the mint and lime.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/mojito/"}
+
+- id: moscow-mule
+  name: Moscow Mule
+  tagline: Fiery ginger and lime kick
+  glass: mug
+  colour: "#e8dcae"
+  ingredients:
+    - {use: vodka, amount: 45, unit: ml}
+    - {use: ginger-beer, amount: 120, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 10, unit: ml}
+  garnish: {use: lime, text: A lime slice}
+  steps:
+    - Fill a copper mug or short glass with ice.
+    - Pour in the vodka and ginger beer.
+    - Add the lime juice and stir gently.
+    - Add the lime slice.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/moscow-mule/"}
+
+- id: pina-colada
+  name: Piña Colada
+  tagline: Pure holiday in a glass
+  glass: highball
+  colour: "#f6eccd"
+  ingredients:
+    - {use: white-rum, amount: 50, unit: ml}
+    - {use: coconut-cream, amount: 30, unit: ml}
+    - {use: pineapple-juice, label: Fresh pineapple juice, amount: 50, unit: ml}
+  garnish: {use: pineapple, text: A slice of pineapple and a cocktail cherry}
+  steps:
+    - Put everything into a blender with a handful of ice.
+    - Blend until smooth.
+    - Pour into a large glass and serve with straws.
+    - Decorate with the pineapple and cherry.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/pina-colada/"}
+
+- id: pisco-sour
+  name: Pisco Sour
+  tagline: Silky, sour and frothy
+  glass: coupe
+  colour: "#f2ecc8"
+  foam: "#fbf8ee"
+  ingredients:
+    - {use: pisco, amount: 60, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 30, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 20, unit: ml}
+    - {use: egg-white, label: Egg white, amount: 1, unit: piece}
+  garnish: {use: aromatic-bitters, text: A few drops of Angostura (or Amargo Chuncho) bitters on the foam}
+  steps:
+    - Put everything into a shaker with ice.
+    - Shake really hard so the egg white turns frothy.
+    - Strain into a chilled glass.
+    - Shake a few drops of bitters onto the foam.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/pisco-sour/"}
+
+- id: rabo-de-galo
+  name: Rabo de Galo
+  tagline: Brazil's bittersweet answer to the Manhattan
+  glass: rocks
+  colour: "#7a2a1c"
+  ingredients:
+    - {use: cachaca, label: Cachaça, amount: 60, unit: ml}
+    - {use: sweet-vermouth, amount: 20, unit: ml}
+    - {use: cynar, amount: 15, unit: ml}
+    - {use: aromatic-bitters, label: Angostura bitters (optional), amount: 2, unit: drop}
+  garnish: {use: orange, text: A twist of orange peel}
+  steps:
+    - Pour everything into a short glass.
+    - Add ice and stir briefly.
+    - Twist the orange peel over the top and drop it in.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/rabo-de-galo/"}
+
+- id: sea-breeze
+  name: Sea Breeze
+  tagline: Light, fruity and tangy
+  glass: highball
+  colour: "#e5506a"
+  ingredients:
+    - {use: vodka, amount: 40, unit: ml}
+    - {use: cranberry-juice, amount: 120, unit: ml}
+    - {use: grapefruit-juice, amount: 30, unit: ml}
+  garnish: {use: orange, text: A strip of orange peel and a cocktail cherry}
+  steps:
+    - Fill a tall glass with ice.
+    - Pour in the vodka, cranberry and grapefruit juice.
+    - Add the orange peel and cherry.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/sea-breeze/"}
+
+- id: sex-on-the-beach
+  name: Sex on the Beach
+  tagline: Fruity, peachy party favourite
+  glass: highball
+  colour: "#f0663e"
+  ingredients:
+    - {use: vodka, amount: 40, unit: ml}
+    - {use: peach-schnapps, amount: 20, unit: ml}
+    - {use: orange-juice, label: Fresh orange juice, amount: 40, unit: ml}
+    - {use: cranberry-juice, amount: 40, unit: ml}
+  garnish: {use: orange, text: Half an orange slice}
+  steps:
+    - Fill a tall glass with ice.
+    - Pour in the vodka, peach schnapps, orange juice and cranberry juice.
+    - Add the orange slice.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/sex-on-the-beach/"}
+
+- id: singapore-sling
+  name: Singapore Sling
+  tagline: Long, fruity and gloriously pink
+  glass: highball
+  colour: "#ec7a7a"
+  ingredients:
+    - {use: gin, amount: 30, unit: ml}
+    - {use: cherry-liqueur, label: Cherry liqueur, amount: 15, unit: ml}
+    - {use: triple-sec, label: Cointreau, amount: 7.5, unit: ml}
+    - {use: benedictine, label: Bénédictine, amount: 7.5, unit: ml}
+    - {use: pineapple-juice, label: Fresh pineapple juice, amount: 120, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: grenadine, amount: 10, unit: ml}
+    - {use: aromatic-bitters, amount: 1, unit: dash}
+  garnish: {use: pineapple, text: A piece of pineapple and a cocktail cherry}
+  steps:
+    - Put everything into a shaker with ice.
+    - Shake well.
+    - Strain into a tall glass filled with ice.
+    - Decorate with the pineapple and cherry.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/singapore-sling/"}
+
+- id: tequila-sunrise
+  name: Tequila Sunrise
+  tagline: A sunset you can drink
+  glass: highball
+  colour: "#f58a2a"
+  ingredients:
+    - {use: blanco-tequila, label: Tequila, amount: 45, unit: ml}
+    - {use: orange-juice, label: Fresh orange juice, amount: 90, unit: ml}
+    - {use: grenadine, amount: 15, unit: ml}
+  garnish: {use: orange, text: Half an orange slice or a strip of orange peel}
+  steps:
+    - Fill a tall glass with ice.
+    - Pour in the tequila and orange juice.
+    - Slowly pour in the grenadine so it sinks to the bottom.
+    - Don't stir, so you keep the sunrise effect.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/tequila-sunrise/"}
+
+- id: vesper
+  name: Vesper
+  tagline: Shaken, not stirred, like Bond
+  glass: martini
+  colour: "#eef0dc"
+  ingredients:
+    - {use: gin, amount: 45, unit: ml}
+    - {use: vodka, amount: 15, unit: ml}
+    - {use: aperitif-wine, label: Lillet Blanc, amount: 7.5, unit: ml}
+  garnish: {use: lemon, text: A strip of lemon peel}
+  steps:
+    - Put everything into a shaker with ice.
+    - Shake well.
+    - Strain into a chilled cocktail glass.
+    - Twist the lemon peel over the top and drop it in.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/vesper/"}
+
+- id: zombie
+  name: Zombie
+  tagline: Three rums and no regrets
+  glass: highball
+  colour: "#c9632b"
+  ingredients:
+    - {use: dark-rum, label: Jamaican dark rum, amount: 45, unit: ml}
+    - {use: rum, label: Gold Puerto Rican rum, amount: 45, unit: ml}
+    - {use: dark-rum, label: Demerara rum, amount: 30, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 20, unit: ml}
+    - {use: falernum, amount: 15, unit: ml}
+    - {use: grapefruit-juice, label: Grapefruit juice (for Donn's mix), amount: 10, unit: ml}
+    - {use: cinnamon-syrup, label: Cinnamon syrup (for Donn's mix), amount: 5, unit: ml}
+    - {use: grenadine, amount: 1, unit: teaspoon}
+    - {use: aromatic-bitters, amount: 1, unit: dash}
+    - {use: pastis, label: Pernod, amount: 6, unit: drop}
+  garnish: {use: mint, text: Mint leaves}
+  steps:
+    - Put everything into a blender with a large handful of crushed ice.
+    - Pulse a few times, just for a few seconds.
+    - Pour into a tall glass.
+    - Top with the mint leaves.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/zombie/"}
+
+# new-era
+- id: bees-knees
+  name: Bee's Knees
+  tagline: Honeyed gin with a citrus sting
+  glass: martini
+  colour: "#ecd27a"
+  ingredients:
+    - {use: gin, amount: 52.5, unit: ml}
+    - {use: honey, label: Honey syrup, amount: 2, unit: teaspoon}
+    - {use: lemon, label: Fresh lemon juice, amount: 22.5, unit: ml}
+    - {use: orange-juice, label: Fresh orange juice, amount: 22.5, unit: ml}
+  garnish: {use: lemon, text: A strip of lemon or orange peel (optional)}
+  steps:
+    - Put a cocktail glass in the freezer to chill.
+    - In your shaker, stir the honey syrup into the lemon and orange juice until it's dissolved.
+    - Add the gin and fill the shaker with ice.
+    - Shake well, then strain into the chilled glass.
+    - Add a twist of peel if you fancy it.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/bees-knees/"}
+
+- id: bramble
+  name: Bramble
+  tagline: Gin sour with a blackberry bleed
+  glass: rocks
+  colour: "#a3324f"
+  ingredients:
+    - {use: gin, amount: 50, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 25, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 12.5, unit: ml}
+    - {use: creme-de-mure, amount: 15, unit: ml}
+  garnish: {use: blackberry, text: A couple of blackberries and a lemon slice (optional)}
+  steps:
+    - Fill a short glass with crushed ice.
+    - Shake the gin, lemon juice and sugar syrup with ice.
+    - Strain into the glass.
+    - Slowly drizzle the crème de mûre over the top in a circle so it bleeds down through the ice.
+    - Top with blackberries and a lemon slice if you like.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/bramble/"}
+
+- id: canchanchara
+  name: Canchanchara
+  tagline: Cuba's rustic honey and lime rum
+  glass: rocks
+  colour: "#e3cf96"
+  ingredients:
+    - {use: white-rum, label: Cuban aguardiente or white rum, amount: 60, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: honey, label: Runny honey, amount: 15, unit: ml}
+    - {use: water, label: Water, amount: 50, unit: ml}
+  garnish: {use: lime, text: A lime wedge}
+  steps:
+    - Mix the honey, water and lime juice together in a short glass.
+    - Swirl it round so it coats the bottom and sides of the glass.
+    - Add cracked ice, then pour in the rum.
+    - Stir hard, lifting from the bottom up, and add the lime wedge.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/canchanchara/"}
+
+- id: chartreuse-swizzle
+  name: Chartreuse Swizzle
+  tagline: Herbal, tropical and dangerously green
+  glass: highball
+  colour: "#b9d36a"
+  ingredients:
+    - {use: green-chartreuse, amount: 45, unit: ml}
+    - {use: pineapple-juice, label: Fresh pineapple juice, amount: 30, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 22.5, unit: ml}
+    - {use: falernum, amount: 15, unit: ml}
+  garnish: {use: [mint, nutmeg], text: Mint leaves and a little grated nutmeg}
+  steps:
+    - Pour everything into a tall glass and add crushed ice.
+    - Swizzle hard with a long spoon, spinning it between your palms, until the glass frosts.
+    - Pack the glass with more crushed ice.
+    - Top with mint and a grating of nutmeg.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/chartreuse-swizzle/"}
+
+- id: dark-n-stormy
+  name: Dark 'n' Stormy
+  tagline: Black rum clouds over ginger beer
+  glass: highball
+  colour: "#9a6a3a"
+  ingredients:
+    - {use: dark-rum, label: Dark rum (Gosling's), amount: 60, unit: ml}
+    - {use: ginger-beer, amount: 100, unit: ml}
+  garnish: {use: lime, text: A lime wedge or slice}
+  steps:
+    - Fill a tall glass with ice.
+    - Pour in the ginger beer.
+    - Gently pour the rum over the top so it floats.
+    - Add the lime.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/dark-n-stormy/"}
+
+- id: dons-special-daiquiri
+  name: Don's Special Daiquiri
+  tagline: Frozen tiki daiquiri with passion fruit
+  glass: wine
+  colour: "#f0c35a"
+  ingredients:
+    - {use: rum, label: Gold Jamaican rum, amount: 30, unit: ml}
+    - {use: white-rum, label: Cuban white rum, amount: 15, unit: ml}
+    - {use: passion-fruit-syrup, amount: 15, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: honey, label: Honey syrup, amount: 15, unit: ml}
+  garnish: {use: passion-fruit, text: Half a passion fruit}
+  steps:
+    - Put everything in a blender with a handful of crushed ice.
+    - Blend for just a few seconds.
+    - Pour into a stemmed glass and fill up with more crushed ice.
+    - Sit half a passion fruit on top.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/dons-special-daiquiri/"}
+
+- id: fernandito
+  name: Fernandito
+  tagline: Argentina's bittersweet Fernet and cola
+  glass: rocks
+  colour: "#3b2318"
+  ingredients:
+    - {use: fernet, label: Fernet-Branca, amount: 50, unit: ml}
+    - {use: cola, label: "Cola, to top up", amount: 150, unit: ml}
+  steps:
+    - Fill a large short glass with ice.
+    - Pour in the Fernet.
+    - Top up with cola and stir gently.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/fernandito/"}
+
+- id: french-martini
+  name: French Martini
+  tagline: Silky raspberry and pineapple vodka
+  glass: martini
+  colour: "#d0607a"
+  foam: "#f2c9d2"
+  ingredients:
+    - {use: vodka, amount: 45, unit: ml}
+    - {use: raspberry-liqueur, label: Raspberry liqueur (e.g. Chambord), amount: 15, unit: ml}
+    - {use: pineapple-juice, label: Fresh pineapple juice, amount: 15, unit: ml}
+  garnish: {use: lemon, text: A squeeze of oil from a strip of lemon peel}
+  steps:
+    - Chill a cocktail glass.
+    - Shake everything hard with ice so the pineapple goes frothy.
+    - Strain into the glass.
+    - Squeeze a strip of lemon peel over the top, then discard it.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/french-martini/"}
+
+- id: gin-basil-smash
+  name: Gin Basil Smash
+  tagline: Bright green and full of basil
+  glass: martini
+  colour: "#a7c95a"
+  ingredients:
+    - {use: gin, amount: 60, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 22.5, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 22.5, unit: ml}
+    - {use: basil, label: Basil leaves, amount: 10, unit: leaf}
+  steps:
+    - Chill a cocktail glass.
+    - Put everything, basil included, in a shaker with ice.
+    - Shake really hard to bruise the basil.
+    - Strain into the glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/gin-basil-smash/"}
+
+- id: grand-margarita
+  name: Grand Margarita
+  tagline: A margarita with a posh orange accent
+  glass: rocks
+  colour: "#e8d08a"
+  ingredients:
+    - {use: blanco-tequila, label: Tequila (100% agave), amount: 45, unit: ml}
+    - {use: grand-marnier, amount: 30, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: salt, label: "Sea salt, for the rim", amount: 1, unit: teaspoon}
+  garnish: {use: lime, text: A lime slice}
+  steps:
+    - Run a wedge of lime round the rim of a short glass and dip it in sea salt.
+    - Fill the glass with ice.
+    - Shake the tequila, Grand Marnier and lime juice hard with ice for about 10 seconds.
+    - Strain into the glass and add the lime slice.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/grand-margarita/"}
+
+- id: iba-tiki
+  name: IBA Tiki
+  tagline: A full-blown tropical rum party
+  glass: highball
+  colour: "#eeb34c"
+  ingredients:
+    - {use: aged-rum, label: Aged rum (Havana Club Profundo), amount: 30, unit: ml}
+    - {use: aged-rum, label: Smoky aged rum (Havana Club Smoky), amount: 30, unit: ml}
+    - {use: amaretto, amount: 15, unit: ml}
+    - {use: hazelnut-liqueur, label: Hazelnut liqueur (Frangelico), amount: 5, unit: ml}
+    - {use: maraschino-liqueur, amount: 5, unit: drop}
+    - {use: passion-fruit-puree, amount: 30, unit: ml}
+    - {use: pineapple-juice, label: Fresh pineapple juice, amount: 90, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 30, unit: ml}
+    - {use: ginger, label: Thin slice of fresh ginger, amount: 1, unit: slice}
+  garnish: {use: pineapple, text: Citrus slices and a dried pineapple slice}
+  steps:
+    - Squash the ginger slice in the bottom of a shaker.
+    - Add everything else and fill with ice.
+    - Shake hard.
+    - Strain into a tall glass (or a tiki mug) packed with crushed ice.
+    - Decorate with citrus and pineapple.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/iba-tiki/"}
+
+- id: illegal
+  name: Illegal
+  tagline: Smoky mezcal goes tropical
+  glass: coupe
+  colour: "#e5dca8"
+  ingredients:
+    - {use: mezcal, label: Mezcal (Espadín), amount: 30, unit: ml}
+    - {use: white-rum, label: Jamaican overproof white rum, amount: 15, unit: ml}
+    - {use: falernum, amount: 15, unit: ml}
+    - {use: maraschino-liqueur, amount: 1, unit: bar spoon}
+    - {use: lime, label: Fresh lime juice, amount: 22.5, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 15, unit: ml}
+    - {use: egg-white, label: Egg white (optional), amount: 5, unit: ml}
+  steps:
+    - Chill a cocktail glass.
+    - Put everything in a shaker with ice.
+    - Shake hard.
+    - Strain into the glass, or over ice in a short glass if you prefer.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/illegal/"}
+
+- id: jungle-bird
+  name: Jungle Bird
+  tagline: Dark rum meets bitter Campari
+  glass: rocks
+  colour: "#c0482f"
+  ingredients:
+    - {use: dark-rum, label: Blackstrap or dark rum, amount: 45, unit: ml}
+    - {use: campari, amount: 22.5, unit: ml}
+    - {use: pineapple-juice, amount: 45, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: sugar, label: Demerara sugar syrup, amount: 15, unit: ml}
+  garnish: {use: pineapple, text: A pineapple wedge}
+  steps:
+    - Fill a short glass with ice.
+    - Shake everything with ice.
+    - Strain into the glass.
+    - Perch a pineapple wedge on the rim.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/jungle-bird/"}
+
+- id: missionarys-downfall
+  name: Missionary's Downfall
+  tagline: Frozen mint, pineapple and peach
+  glass: wine
+  colour: "#cfe08e"
+  ingredients:
+    - {use: white-rum, amount: 30, unit: ml}
+    - {use: peach-brandy, amount: 15, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: honey, label: Honey syrup, amount: 30, unit: ml}
+    - {use: mint, label: Mint leaves, amount: 10, unit: leaf}
+    - {use: pineapple, label: Pineapple chunks, amount: 4, unit: piece}
+  garnish: {use: [mint, pineapple], text: A mint sprig and a slice of pineapple}
+  steps:
+    - Put everything in a blender with half a cup of crushed ice.
+    - Blend until smooth.
+    - Pour into a big stemmed glass.
+    - Add the mint sprig and pineapple slice.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/missionarys-downfall/"}
+
+- id: naked-and-famous
+  name: Naked and Famous
+  tagline: Smoky, bitter, sweet and sour
+  glass: coupe
+  colour: "#f0a24a"
+  ingredients:
+    - {use: mezcal, amount: 22.5, unit: ml}
+    - {use: yellow-chartreuse, amount: 22.5, unit: ml}
+    - {use: aperol, amount: 22.5, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 22.5, unit: ml}
+  steps:
+    - Chill a cocktail glass.
+    - Shake everything with ice.
+    - Strain into the glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/naked-and-famous/"}
+
+- id: new-york-sour
+  name: New York Sour
+  tagline: Whiskey sour wearing a red wine hat
+  glass: rocks
+  colour: "#d9a64a"
+  foam: "#8b1e2d"
+  ingredients:
+    - {use: whiskey, label: Rye whiskey or bourbon, amount: 60, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 22.5, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 30, unit: ml}
+    - {use: egg-white, label: A few drops of egg white, amount: 5, unit: ml}
+    - {use: red-wine, label: Red wine (Shiraz or Malbec), amount: 15, unit: ml}
+  garnish: {use: [lemon, cocktail-cherry], text: A twist of lemon or orange peel and a cherry}
+  steps:
+    - Fill a short glass with ice.
+    - Shake the whiskey, sugar syrup, lemon juice and egg white hard with ice.
+    - Strain into the glass.
+    - Pour the wine slowly over the back of a spoon so it floats on top.
+    - Add the peel and cherry.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/new-york-sour/"}
+
+- id: old-cuban
+  name: Old Cuban
+  tagline: A mojito in its party clothes
+  glass: coupe
+  colour: "#e6d28c"
+  ingredients:
+    - {use: mint, label: Mint leaves, amount: 7, unit: leaf}
+    - {use: aged-rum, amount: 45, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 22.5, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 30, unit: ml}
+    - {use: aromatic-bitters, amount: 2, unit: dash}
+    - {use: [champagne, prosecco], label: Champagne or prosecco, amount: 60, unit: ml}
+  garnish: {use: mint, text: A sprig of mint}
+  steps:
+    - Chill a cocktail glass.
+    - Shake everything except the fizz with ice.
+    - Strain into the glass.
+    - Top up with the champagne or prosecco and add the mint.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/old-cuban/"}
+
+- id: paloma
+  name: Paloma
+  tagline: Mexico's favourite tequila long drink
+  glass: highball
+  colour: "#f4b8a8"
+  ingredients:
+    - {use: blanco-tequila, label: Tequila (100% agave), amount: 50, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 5, unit: ml}
+    - {use: salt, label: A pinch of salt, amount: 1, unit: dash}
+    - {use: grapefruit-soda, label: "Pink grapefruit soda, to top up", amount: 100, unit: ml}
+  garnish: {use: lime, text: A lime slice}
+  steps:
+    - Pour the tequila into a tall glass and squeeze in the lime.
+    - Fill with ice and add a pinch of salt.
+    - Top up with grapefruit soda and stir gently.
+    - Add the lime slice.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/paloma/"}
+
+- id: paper-plane
+  name: Paper Plane
+  tagline: Four equal parts, perfectly balanced
+  glass: coupe
+  colour: "#e98a3e"
+  ingredients:
+    - {use: whiskey, label: Bourbon, amount: 30, unit: ml}
+    - {use: amaro-nonino, amount: 30, unit: ml}
+    - {use: aperol, amount: 30, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 30, unit: ml}
+  steps:
+    - Chill a cocktail glass.
+    - Shake everything with ice.
+    - Strain into the glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/paper-plane/"}
+
+- id: penicillin
+  name: Penicillin
+  tagline: Smoky, gingery whisky cure-all
+  glass: rocks
+  colour: "#e0b75a"
+  ingredients:
+    - {use: scotch, label: Blended Scotch whisky, amount: 60, unit: ml}
+    - {use: peaty-scotch, label: Peaty Islay whisky (e.g. Lagavulin 16), amount: 7.5, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 22.5, unit: ml}
+    - {use: honey, label: Honey syrup, amount: 22.5, unit: ml}
+    - {use: ginger, label: Fresh ginger, amount: 3, unit: slice}
+  garnish: {text: A few slices of crystallised ginger}
+  steps:
+    - Squash the ginger slices in the bottom of a shaker.
+    - Add the blended Scotch, lemon juice and honey syrup, then fill with ice.
+    - Shake, then strain through a tea strainer into a short glass full of ice.
+    - Gently pour the peaty whisky on top so it floats.
+    - Garnish with crystallised ginger.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/penicillin/"}
+
+- id: pisco-punch
+  name: Pisco Punch
+  tagline: Gold Rush pineapple and clove punch
+  glass: wine
+  colour: "#f1e2a2"
+  ingredients:
+    - {use: pisco, amount: 60, unit: ml}
+    - {use: pineapple-juice, label: Fresh pineapple juice, amount: 22.5, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 15, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 15, unit: ml}
+    - {use: white-wine, label: Dry white wine, amount: 30, unit: ml}
+    - {use: cloves, amount: 3, unit: piece}
+  steps:
+    - Gently crush the cloves into the sugar syrup in a shaker.
+    - Add the pisco, pineapple juice and lemon juice and fill with ice.
+    - Shake hard, then strain through a tea strainer into a large wine glass.
+    - Add the white wine and stir gently.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/pisco-punch/"}
+
+- id: russian-spring-punch
+  name: Russian Spring Punch
+  tagline: Blackcurrant fizz with a vodka kick
+  glass: highball
+  colour: "#b83a5e"
+  ingredients:
+    - {use: vodka, amount: 25, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 25, unit: ml}
+    - {use: creme-de-cassis, amount: 15, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 10, unit: ml}
+    - {use: [champagne, prosecco], label: "Champagne or prosecco, to top up", amount: 75, unit: ml}
+  garnish: {use: blackberry, text: Blackberries and a lemon slice (optional)}
+  steps:
+    - Fill a tall glass with ice.
+    - Shake the vodka, lemon juice, cassis and sugar syrup with ice.
+    - Strain into the glass.
+    - Top up with fizz and add the blackberries.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/russian-spring-punch/"}
+
+- id: sherry-cobbler
+  name: Sherry Cobbler
+  tagline: Victorian crushed-ice sherry sipper
+  glass: rocks
+  colour: "#c98a3c"
+  ingredients:
+    - {use: sherry-amontillado, amount: 45, unit: ml}
+    - {use: sherry-palo-cortado, amount: 45, unit: ml}
+    - {use: sugar, label: Caster sugar, amount: 1, unit: teaspoon}
+    - {use: orange, label: Orange wheel, amount: 0.5, unit: slice}
+    - {use: lemon, label: Lemon wheel, amount: 0.5, unit: slice}
+  garnish: {use: raspberry, text: "Fresh berries and a little orange and lemon, with a straw"}
+  steps:
+    - Fill a short glass (or a julep cup) with crushed ice.
+    - Cut the orange and lemon half-wheels in half again.
+    - Shake both sherries, the sugar and the fruit with ice.
+    - Strain into the glass.
+    - Pile on berries and citrus and serve with a straw.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/sherry-cobbler/"}
+
+- id: south-side
+  name: South Side
+  tagline: Minty gin sour from Prohibition Chicago
+  glass: coupe
+  colour: "#dfe8b4"
+  ingredients:
+    - {use: gin, label: London dry gin, amount: 60, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 30, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 15, unit: ml}
+    - {use: mint, label: Mint leaves, amount: 6, unit: leaf}
+    - {use: egg-white, label: Egg white (optional), amount: 5, unit: ml}
+  garnish: {use: mint, text: A sprig of mint}
+  steps:
+    - Chill a cocktail glass.
+    - Shake everything with ice, extra hard if you're using egg white.
+    - Strain through a tea strainer into the glass.
+    - Add the mint sprig.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/south-side/"}
+
+- id: spicy-fifty
+  name: Spicy Fifty
+  tagline: Vanilla vodka with a chilli kick
+  glass: martini
+  colour: "#ead9a0"
+  ingredients:
+    - {use: vanilla-vodka, amount: 50, unit: ml}
+    - {use: elderflower-cordial, amount: 15, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: honey, label: Honey syrup, amount: 10, unit: ml}
+    - {use: red-chilli, label: Thin slices of red chilli, amount: 2, unit: slice}
+  garnish: {use: red-chilli, text: A whole red chilli}
+  steps:
+    - Chill a cocktail glass.
+    - Shake everything, chilli included, with ice.
+    - Strain through a tea strainer into the glass so no seeds get in.
+    - Hang a red chilli on the rim.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/spicy-fifty/"}
+
+- id: spritz
+  name: Spritz
+  tagline: The orange glow of an Italian evening
+  glass: wine
+  colour: "#f07a2a"
+  ingredients:
+    - {use: prosecco, amount: 90, unit: ml}
+    - {use: aperol, amount: 60, unit: ml}
+    - {use: soda-water, label: A splash of soda water, amount: 20, unit: ml}
+  garnish: {use: orange, text: An orange slice}
+  steps:
+    - Fill a wine glass with ice.
+    - Pour in the prosecco, then the Aperol, then a splash of soda.
+    - Stir gently and add the orange slice.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/spritz/"}
+
+- id: suffering-bastard
+  name: Suffering Bastard
+  tagline: Wartime hangover cure with ginger fizz
+  glass: highball
+  colour: "#d9a756"
+  ingredients:
+    - {use: [cognac, armagnac], label: Cognac or brandy, amount: 30, unit: ml}
+    - {use: gin, amount: 30, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: aromatic-bitters, amount: 2, unit: dash}
+    - {use: ginger-beer, label: "Ginger beer, to top up", amount: 100, unit: ml}
+  garnish: {use: [mint, orange], text: A sprig of mint and an orange slice (optional)}
+  steps:
+    - Shake everything except the ginger beer with ice.
+    - Tip the lot, ice and all, into a tall glass.
+    - Top up with ginger beer.
+    - Add the mint and orange.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/suffering-bastard/"}
+
+- id: three-dots-and-a-dash
+  name: Three Dots and a Dash
+  tagline: Morse code for a tiki victory
+  glass: wine
+  colour: "#e9a647"
+  ingredients:
+    - {use: agricole-rum, amount: 45, unit: ml}
+    - {use: aged-rum, label: Blended aged rum, amount: 15, unit: ml}
+    - {use: falernum, amount: 7.5, unit: ml}
+    - {use: allspice-dram, amount: 7.5, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+    - {use: orange-juice, label: Fresh orange juice, amount: 15, unit: ml}
+    - {use: honey, label: Honey syrup, amount: 15, unit: ml}
+    - {use: aromatic-bitters, amount: 2, unit: dash}
+  garnish: {use: [cocktail-cherry, pineapple], text: Three cherries and a chunk of pineapple on a stick}
+  steps:
+    - Put everything in a blender with a big handful of crushed ice.
+    - Blend for just a second or two.
+    - Pour into a stemmed glass and fill up with more crushed ice.
+    - Skewer three cherries and a pineapple chunk to make the "dots and dash".
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/three-dots-and-a-dash/"}
+
+- id: tipperary
+  name: Tipperary
+  tagline: Irish whiskey with herbal swagger
+  glass: martini
+  colour: "#9c4a22"
+  ingredients:
+    - {use: irish-whiskey, amount: 50, unit: ml}
+    - {use: sweet-vermouth, amount: 25, unit: ml}
+    - {use: green-chartreuse, amount: 15, unit: ml}
+    - {use: aromatic-bitters, amount: 2, unit: dash}
+  garnish: {use: orange, text: An orange slice}
+  steps:
+    - Chill a cocktail glass.
+    - Stir everything with ice in a jug or mixing glass until very cold.
+    - Strain into the glass and add the orange.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/tipperary/"}
+
+- id: tommys-margarita
+  name: Tommy's Margarita
+  tagline: Margarita, minus the orange, plus agave
+  glass: rocks
+  colour: "#e6e0a0"
+  ingredients:
+    - {use: blanco-tequila, label: Tequila (100% agave), amount: 60, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 30, unit: ml}
+    - {use: agave-syrup, amount: 30, unit: ml}
+  garnish: {use: lime, text: A lime slice}
+  steps:
+    - Fill a short glass with ice.
+    - Shake everything with ice.
+    - Strain into the glass and add the lime slice.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/tommys-margarita/"}
+
+- id: trinidad-sour
+  name: Trinidad Sour
+  tagline: A whole shot of Angostura, really
+  glass: coupe
+  colour: "#8e2a1c"
+  ingredients:
+    - {use: aromatic-bitters, label: Angostura bitters, amount: 45, unit: ml}
+    - {use: orgeat, amount: 30, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 22.5, unit: ml}
+    - {use: rye-whiskey, amount: 15, unit: ml}
+  steps:
+    - Chill a cocktail glass.
+    - Shake everything with ice. Yes, that much bitters!
+    - Strain into the glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/trinidad-sour/"}
+
+- id: ve-n-to
+  name: Ve.N.To
+  tagline: Grappa, honey and soothing chamomile
+  glass: rocks
+  colour: "#efe3a8"
+  ingredients:
+    - {use: grappa, label: Smooth white grappa, amount: 45, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 22.5, unit: ml}
+    - {use: honey, label: Honey syrup, amount: 15, unit: ml}
+    - {use: chamomile-cordial, amount: 15, unit: ml}
+    - {use: egg-white, label: Egg white (optional), amount: 5, unit: ml}
+  garnish: {use: lemon, text: A twist of lemon peel and a few white grapes}
+  steps:
+    - Fill a small short glass with ice.
+    - Shake everything hard with ice.
+    - Strain into the glass.
+    - Add the lemon twist and grapes.
+    - For extra chamomile, make the honey syrup with chamomile tea instead of water.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/ve-n-to/"}
+
+# bar-led
+- id: white-russian
+  name: White Russian
+  tagline: Coffee, vodka and a cream cloud
+  glass: rocks
+  colour: "#5a3a24"
+  foam: "#f3ead8"
+  ingredients:
+    - {use: vodka, amount: 60, unit: ml}
+    - {use: coffee-liqueur, amount: 30, unit: ml}
+    - {use: cream, label: Whipping cream, amount: 30, unit: ml}
+  garnish: {use: nutmeg, text: A little freshly grated nutmeg}
+  steps:
+    - Put a short glass in the freezer to chill, then fill it with ice.
+    - Stir the vodka and coffee liqueur with ice in a jug or shaker for about 20 seconds.
+    - Strain into the glass.
+    - Give the cream a quick shake in its pot so it thickens slightly.
+    - Pour the cream slowly over the back of a spoon so it floats on top.
+    - Grate a little nutmeg over the cream.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/2093/white-russian"}
+
+- id: mudslide
+  name: Mudslide
+  tagline: A boozy milkshake, no apologies
+  glass: highball
+  colour: "#8a6446"
+  ingredients:
+    - {use: irish-cream, amount: 45, unit: ml}
+    - {use: vodka, amount: 45, unit: ml}
+    - {use: coffee-liqueur, amount: 45, unit: ml}
+    - {use: vanilla-ice-cream, label: Vanilla ice cream (about 3 scoops), amount: 150, unit: ml}
+  garnish: {text: A crumbled chocolate Flake bar}
+  steps:
+    - Chill a tall glass in the freezer.
+    - Put the Baileys, vodka, coffee liqueur and ice cream in a blender with a large glassful of crushed ice.
+    - Blend until smooth and thick.
+    - Pour into the chilled glass.
+    - Crumble a Flake over the top and serve with a straw.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/1374/mudslide"}
+
+- id: woo-woo
+  name: Woo Woo
+  tagline: Peachy, pink and proudly eighties
+  glass: rocks
+  colour: "#c8283c"
+  ingredients:
+    - {use: vodka, amount: 30, unit: ml}
+    - {use: peach-schnapps, amount: 15, unit: ml}
+    - {use: cranberry-juice, amount: 70, unit: ml}
+  garnish: {use: lime, text: A lime wedge}
+  steps:
+    - Fill a short glass with ice.
+    - Shake the vodka, peach schnapps and cranberry juice hard with ice.
+    - Strain into the glass over the fresh ice.
+    - Add the lime wedge.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/2110/woo-woo"}
+
+- id: fuzzy-navel
+  name: Fuzzy Navel
+  tagline: Peach and orange, simple as that
+  glass: highball
+  colour: "#f7a531"
+  ingredients:
+    - {use: peach-schnapps, amount: 60, unit: ml}
+    - {use: orange-juice, label: Fresh orange juice, amount: 120, unit: ml}
+  garnish: {use: lemon, text: A lemon slice}
+  steps:
+    - Fill a tall glass with ice.
+    - Shake the peach schnapps and orange juice with ice.
+    - Strain into the glass over the fresh ice.
+    - Pop a lemon slice on the rim.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/822/fuzzy-navel"}
+
+- id: appletini
+  name: Appletini
+  tagline: Sweet, sour and gloriously green
+  glass: martini
+  colour: "#b5d334"
+  ingredients:
+    - {use: vodka, amount: 50, unit: ml}
+    - {use: apple-liqueur, label: Sour apple liqueur, amount: 22.5, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 5, unit: ml}
+    - {use: lime-cordial, amount: 5, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 5, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 5, unit: ml}
+  garnish: {use: cocktail-cherry, text: A cocktail cherry (or a thin slice of apple)}
+  steps:
+    - Put a martini glass in the freezer to chill.
+    - Shake everything hard with ice for about 15 seconds.
+    - Strain through a tea strainer into the cold glass.
+    - Drop in the cherry or perch an apple slice on the rim.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/1797/appletini-sour-apple-martini"}
+
+- id: campari-spritz
+  name: Campari Spritz
+  tagline: The Aperol Spritz's bolder sibling
+  glass: wine
+  colour: "#e0402c"
+  ingredients:
+    - {use: [prosecco, champagne], label: Prosecco, amount: 90, unit: ml}
+    - {use: campari, amount: 60, unit: ml}
+    - {use: soda-water, label: "Soda water, a splash", amount: 30, unit: ml}
+  garnish: {use: orange, text: An orange slice}
+  steps:
+    - Fill a wine glass with ice.
+    - Pour in the Campari, then the prosecco, then a splash of soda.
+    - Stir once gently.
+    - Tuck an orange slice into the glass.
+  source: {name: Campari, url: "https://www.campari.com/en-gb/our-cocktails/campari-spritz"}
+
+- id: campari-soda
+  name: Campari & Soda
+  tagline: Bitter, bubbly and very Milanese
+  glass: highball
+  colour: "#e85a3c"
+  ingredients:
+    - {use: campari, amount: 60, unit: ml}
+    - {use: soda-water, label: "Soda water, to top up", amount: 180, unit: ml}
+  steps:
+    - Chill the Campari and the soda water beforehand.
+    - Pour the Campari into a glass.
+    - Top up with soda water.
+  source: {name: Campari, url: "https://campari.com/en-gb/our-cocktails/campari-soda"}
+
+- id: tomate
+  name: Tomate
+  tagline: Pastis blushing pink in the sun
+  glass: highball
+  colour: "#f2b4a0"
+  ingredients:
+    - {use: pastis, amount: 30, unit: ml}
+    - {use: grenadine, amount: 7.5, unit: ml}
+  steps:
+    - Pour the pastis and grenadine into a tall glass.
+    - Add chilled water to taste, about five times as much water as pastis. It will turn cloudy.
+    - Fill the glass with ice.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/1974/tomate"}
+
+- id: mauresque
+  name: Mauresque
+  tagline: Aniseed and almond, très Marseille
+  glass: highball
+  colour: "#efe6cf"
+  ingredients:
+    - {use: pastis, amount: 30, unit: ml}
+    - {use: orgeat, amount: 20, unit: ml}
+  steps:
+    - Pour the pastis and orgeat into a tall glass.
+    - Add about 120 ml of chilled water, or more to taste. It will turn cloudy.
+    - Fill the glass with ice.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/1274/mauresque"}
+
+- id: st-germain-spritz
+  name: St-Germain Spritz
+  tagline: Elderflower bubbles for long evenings
+  glass: wine
+  colour: "#f4e9b0"
+  ingredients:
+    - {use: elderflower-liqueur, amount: 40, unit: ml}
+    - {use: [prosecco, champagne], label: Prosecco or other sparkling wine, amount: 60, unit: ml}
+    - {use: soda-water, label: Soda water, amount: 60, unit: ml}
+  garnish: {use: lemon, text: A strip of lemon peel}
+  steps:
+    - Fill a large wine glass with ice.
+    - Pour in the prosecco and the soda water.
+    - Add the St-Germain on top and stir gently.
+    - Squeeze the lemon peel over the drink, then drop it in.
+  source: {name: St-Germain, url: "https://www.stgermainliqueur.com/cocktails/st-germain-spritz/"}
+
+- id: gin-and-tonic
+  name: Gin & Tonic
+  tagline: The old faithful, done properly
+  glass: highball
+  colour: "#eef3ea"
+  ingredients:
+    - {use: gin, amount: 50, unit: ml}
+    - {use: tonic, amount: 120, unit: ml}
+  garnish: {use: lime, text: A lime wedge}
+  steps:
+    - Chill a tall glass.
+    - Pour in the gin and the tonic.
+    - Fill the glass right up with ice.
+    - Add the lime wedge.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/835/gin-and-tonic"}
+
+- id: spring-blush
+  name: Spring Blush
+  tagline: A pink G&T full of berries
+  glass: wine
+  colour: "#f2a7b5"
+  ingredients:
+    - {use: flavoured-gin, label: Rhubarb & raspberry gin, amount: 50, unit: ml}
+    - {use: tonic, label: Light tonic, amount: 100, unit: ml}
+  garnish: {use: raspberry, text: A few raspberries and a sprig of mint}
+  steps:
+    - Fill a large glass with ice.
+    - Pour in the gin and the tonic.
+    - Drop in a few raspberries and a sprig of mint.
+  source: {name: Tarquin's Gin, url: "https://tarquinsgin.com/blogs/cocktails/raspberries-tonic"}
+
+- id: kraken-and-ginger
+  name: Kraken & Ginger
+  tagline: Dark spiced rum with a fiery kick
+  glass: highball
+  colour: "#7a4a22"
+  ingredients:
+    - {use: spiced-rum, label: Black spiced rum (Kraken), amount: 50, unit: ml}
+    - {use: ginger-beer, amount: 150, unit: ml}
+  garnish: {use: lime, text: A lime wedge}
+  steps:
+    - Fill a tall glass with ice.
+    - Pour in the ginger beer.
+    - Pour the rum on top.
+    - Add a lime wedge.
+  source: {name: The Kraken, url: "https://global.krakenrum.com/cocktails/kraken-and-ginger"}
+
+- id: passoa-lemonade
+  name: Passoã & Lemonade
+  tagline: Tropical fizz with zero effort
+  glass: highball
+  colour: "#f39a7a"
+  ingredients:
+    - {use: passion-fruit-liqueur, amount: 50, unit: ml}
+    - {use: lemonade, amount: 100, unit: ml}
+  steps:
+    - Fill a tall glass with plenty of ice.
+    - Pour in the Passoã.
+    - Top up with lemonade and stir gently.
+  source: {name: Passoã, url: "https://passoa.com/en/cocktail/passoa-lemonade"}
+
+- id: mastiha-tonic
+  name: Mastiha & Tonic
+  tagline: A Greek island in a glass
+  glass: highball
+  colour: "#f0f1e4"
+  ingredients:
+    - {use: mastiha, amount: 60, unit: ml}
+    - {use: tonic, amount: 120, unit: ml}
+  garnish: {use: celery, text: A celery stick}
+  steps:
+    - Chill a tall glass.
+    - Pour in the mastiha and the tonic.
+    - Fill the glass with ice.
+    - Stand a celery stick in the drink.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/3566/mastiha-and-tonic"}
+
+- id: ranch-water
+  name: Ranch Water
+  tagline: Tequila, lime and lots of fizz
+  glass: highball
+  colour: "#eef4e0"
+  ingredients:
+    - {use: blanco-tequila, amount: 45, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 30, unit: ml}
+    - {use: triple-sec, amount: 15, unit: ml}
+    - {use: agave-syrup, amount: 15, unit: ml}
+    - {use: soda-water, label: "Sparkling mineral water, to top up", amount: 90, unit: ml}
+  steps:
+    - Fill a tall glass with ice.
+    - Add the tequila, lime juice, triple sec and agave syrup.
+    - Stir well.
+    - Top up with sparkling water and stir once more.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/9924/ranch-water"}
+
+- id: scotch-highball
+  name: Scotch Highball
+  tagline: Whisky made long and refreshing
+  glass: highball
+  colour: "#e2b25a"
+  ingredients:
+    - {use: scotch, amount: 45, unit: ml}
+    - {use: soda-water, label: Soda water, amount: 90, unit: ml}
+  garnish: {use: lemon, text: A lemon slice}
+  steps:
+    - Chill a tall glass and fill it with ice.
+    - Pour in the whisky, then the soda water.
+    - Add a lemon slice.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/4794/scotch-whisky-highball"}
+
+- id: bourbon-mule
+  name: Bourbon Mule
+  tagline: Bourbon with a gingery kick
+  glass: highball
+  colour: "#d9a64a"
+  ingredients:
+    - {use: whiskey, label: Bourbon, amount: 50, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 12.5, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 7.5, unit: ml}
+    - {use: ginger-beer, label: "Ginger beer, to top up", amount: 75, unit: ml}
+  garnish: {use: mint, text: A lime slice and a few sprigs of mint}
+  steps:
+    - Chill a tall glass or copper mug.
+    - Pour in the bourbon, lime juice and sugar syrup and give them a quick stir.
+    - Fill the glass two-thirds full with ice cubes.
+    - Top up with ginger beer.
+    - Pile a little crushed ice on top, add the lime and mint, and serve with a straw.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/13404/bourbon-mule"}
+
+- id: baileys-hot-coffee
+  name: Baileys Hot Coffee
+  tagline: A warming hug in a mug
+  glass: mug
+  colour: "#6b4428"
+  foam: "#f7f1e6"
+  ingredients:
+    - {use: irish-cream, amount: 50, unit: ml}
+    - {use: coffee, label: Hot coffee, amount: 150, unit: ml}
+  garnish: {use: cream, text: Whipped cream and chocolate sprinkles}
+  steps:
+    - Warm a mug with boiling water, then tip the water away.
+    - Make your coffee as you normally would and pour it into the mug.
+    - Stir in the Baileys instead of milk.
+    - Top with whipped cream and a shake of chocolate sprinkles.
+  source: {name: Baileys, url: "https://www.baileys.com/en-us/recipes/baileys-hot-coffee"}
+
+- id: alcohol-free-gin-and-tonic
+  name: 0.0 Gin & Tonic
+  tagline: All the G&T, none of the gin
+  glass: wine
+  colour: "#eef3ea"
+  alcohol_free: true
+  ingredients:
+    - {use: alcohol-free-gin, amount: 35, unit: ml}
+    - {use: tonic, amount: 100, unit: ml}
+  garnish: {use: lime, text: A lime wedge}
+  steps:
+    - Fill a large wine glass with ice.
+    - Pour in the alcohol-free gin.
+    - Top up with tonic.
+    - Add the lime wedge.
+  source: {name: SuperValu (Gordon's 0.0% & Tonic), url: "https://supervalu.ie/recipes/gordons-0.0-and-tonic"}
+
+- id: alcohol-free-rhubarb-tonic
+  name: 0.0 Rhubarb & Ginger Tonic
+  tagline: Tart rhubarb, warm ginger, no booze
+  glass: wine
+  colour: "#f3c6c6"
+  alcohol_free: true
+  ingredients:
+    - {use: alcohol-free-rhubarb-gin, amount: 50, unit: ml}
+    - {use: tonic, label: "Tonic, to top up", amount: 150, unit: ml}
+  garnish: {use: lemon, text: A lemon slice and a sprig of mint}
+  steps:
+    - Fill a large wine glass with ice.
+    - Pour in the alcohol-free rhubarb and ginger.
+    - Top up with tonic.
+    - Add a lemon slice and a sprig of mint.
+  source: {name: Whitley Neill, url: "https://whitleyneill.com/?p=2060"}
+
+- id: alcohol-free-spiced-cola
+  name: 0.0 Spiced & Cola
+  tagline: Spiced rum and cola, minus the rum
+  glass: highball
+  colour: "#4a2a18"
+  alcohol_free: true
+  ingredients:
+    - {use: alcohol-free-spirit, label: Alcohol-free spiced spirit, amount: 50, unit: ml}
+    - {use: cola, amount: 150, unit: ml}
+  garnish: {use: lime, text: "A lime wedge, squeezed in"}
+  steps:
+    - Fill a tall glass with ice.
+    - Pour in the alcohol-free spiced spirit and the cola.
+    - Stir well.
+    - Squeeze in the lime wedge and drop it in.
+  source: {name: Captain Morgan, url: "https://www.captainmorgan.com/en-gb/our-cocktails/captain-0-0-cola"}
+
+- id: nojito
+  name: NOjito
+  tagline: Minty, limey and alcohol-free
+  glass: highball
+  colour: "#dcebc4"
+  alcohol_free: true
+  ingredients:
+    - {use: mint, label: Fresh mint leaves, amount: 8, unit: leaf}
+    - {use: lime, label: Fresh lime juice, amount: 20, unit: ml}
+    - {use: alcohol-free-spirit, label: Alcohol-free spiced spirit, amount: 60, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 15, unit: ml}
+    - {use: soda-water, label: "Soda water, to top up", amount: 30, unit: ml}
+  garnish: {use: mint, text: "A bunch of mint sprigs (and a cinnamon stick, if you have one)"}
+  steps:
+    - Put the mint leaves in a tall glass and press them gently with a spoon to release the smell.
+    - Add the alcohol-free spirit, lime juice and sugar syrup.
+    - Fill the glass two-thirds full with crushed ice and stir well with a long spoon.
+    - Top up with soda water.
+    - Add the mint sprigs, and a cinnamon stick if you like.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/43813/nojito"}
+
+- id: shirley-temple
+  name: Shirley Temple
+  tagline: Pink, fizzy and fun for everyone
+  glass: highball
+  colour: "#f6a08c"
+  alcohol_free: true
+  ingredients:
+    - {use: grenadine, amount: 7.5, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 10, unit: ml}
+    - {use: ginger-ale, amount: 165, unit: ml}
+  garnish: {use: cocktail-cherry, text: A lemon slice and a cherry on a cocktail stick}
+  steps:
+    - Chill a tall glass.
+    - Pour in the grenadine, lemon juice and ginger ale.
+    - Fill the glass with ice.
+    - Add the lemon slice and cherry on a stick.
+  source: {name: Difford's Guide, url: "https://www.diffordsguide.com/cocktails/recipe/1817/shirley-temple"}
+
+- id: virgin-mary
+  name: Virgin Mary
+  tagline: Spicy tomato with all the trimmings
+  glass: highball
+  colour: "#b3261e"
+  alcohol_free: true
+  ingredients:
+    - {use: tomato-juice, amount: 150, unit: ml}
+    - {use: lemon, label: Juice of half a lemon, amount: 15, unit: ml}
+    - {use: worcestershire-sauce, amount: 6, unit: dash}
+    - {use: tabasco, amount: 3, unit: dash}
+    - {use: salt, label: A pinch of salt, amount: 1, unit: dash}
+    - {use: black-pepper, label: A twist of black pepper, amount: 1, unit: dash}
+  garnish: {use: celery, text: A celery stick and a lemon wedge}
+  steps:
+    - Put a couple of ice cubes in a tall glass and pour in the tomato juice.
+    - Add the lemon juice, Worcestershire sauce, Tabasco, salt and pepper.
+    - Stir well.
+    - Serve with a celery stick and a lemon wedge.
+  source: {name: GoodtoKnow, url: "https://goodto.com/recipes/virgin-mary"}

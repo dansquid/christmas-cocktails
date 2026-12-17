@@ -1,36 +1,37 @@
 # Every ingredient a recipe or bottle can refer to.
 # proper: true keeps the capital letter mid-sentence
+# alcohol: true  = listed under the spirits filter rather than the other ingredients
 # shop: buy      = goes under "Buy"
 #       cupboard = goes under "Check the cupboard" (you may already have it)
-gin: {name: Gin, shop: buy}
-flavoured-gin: {name: Flavoured gin, shop: buy}
-vodka: {name: Vodka, shop: buy}
-blanco-tequila: {name: Blanco tequila, shop: buy}
-whiskey: {name: Bourbon or rye whiskey, shop: buy}
-armagnac: {name: Armagnac or brandy, shop: buy, proper: true}
-rum: {name: Rum, shop: buy}
-spiced-rum: {name: Spiced rum, shop: buy}
-campari: {name: Campari, shop: buy, proper: true}
-aperol: {name: Aperol, shop: buy, proper: true}
-fernet: {name: Fernet-Branca, shop: buy, proper: true}
-rabarbaro: {name: Rabarbaro (rhubarb amaro), shop: buy}
-elderflower-liqueur: {name: Elderflower liqueur, shop: buy}
-coffee-liqueur: {name: Coffee liqueur, shop: buy}
-passion-fruit-liqueur: {name: Passion fruit liqueur, shop: buy}
-peach-schnapps: {name: Peach schnapps, shop: buy}
-apple-liqueur: {name: Sour apple liqueur, shop: buy}
-pastis: {name: Pastis, shop: buy}
-irish-cream: {name: Irish cream, shop: buy, proper: true}
-triple-sec: {name: Triple sec or Cointreau, shop: buy}
-sweet-vermouth: {name: Sweet red vermouth, shop: buy}
-dry-vermouth: {name: Dry vermouth, shop: buy}
-madeira: {name: Madeira, shop: buy, proper: true}
-muscat: {name: Fortified muscat, shop: buy}
-aromatic-bitters: {name: Angostura bitters, shop: buy, proper: true}
-orange-bitters: {name: Orange bitters, shop: buy}
+gin: {name: Gin, shop: buy, alcohol: true}
+flavoured-gin: {name: Flavoured gin, shop: buy, alcohol: true}
+vodka: {name: Vodka, shop: buy, alcohol: true}
+blanco-tequila: {name: Blanco tequila, shop: buy, alcohol: true}
+whiskey: {name: Bourbon or rye whiskey, shop: buy, alcohol: true}
+armagnac: {name: Armagnac or brandy, shop: buy, proper: true, alcohol: true}
+rum: {name: Rum, shop: buy, alcohol: true}
+spiced-rum: {name: Spiced rum, shop: buy, alcohol: true}
+campari: {name: Campari, shop: buy, proper: true, alcohol: true}
+aperol: {name: Aperol, shop: buy, proper: true, alcohol: true}
+fernet: {name: Fernet-Branca, shop: buy, proper: true, alcohol: true}
+rabarbaro: {name: Rabarbaro (rhubarb amaro), shop: buy, alcohol: true}
+elderflower-liqueur: {name: Elderflower liqueur, shop: buy, alcohol: true}
+coffee-liqueur: {name: Coffee liqueur, shop: buy, alcohol: true}
+passion-fruit-liqueur: {name: Passion fruit liqueur, shop: buy, alcohol: true}
+peach-schnapps: {name: Peach schnapps, shop: buy, alcohol: true}
+apple-liqueur: {name: Sour apple liqueur, shop: buy, alcohol: true}
+pastis: {name: Pastis, shop: buy, alcohol: true}
+irish-cream: {name: Irish cream, shop: buy, proper: true, alcohol: true}
+triple-sec: {name: Triple sec or Cointreau, shop: buy, alcohol: true}
+sweet-vermouth: {name: Sweet red vermouth, shop: buy, alcohol: true}
+dry-vermouth: {name: Dry vermouth, shop: buy, alcohol: true}
+madeira: {name: Madeira, shop: buy, proper: true, alcohol: true}
+muscat: {name: Fortified muscat, shop: buy, alcohol: true}
+aromatic-bitters: {name: Angostura bitters, shop: buy, proper: true, alcohol: true}
+orange-bitters: {name: Orange bitters, shop: buy, alcohol: true}
 alcohol-free-gin: {name: Alcohol-free gin, shop: buy}
 alcohol-free-rhubarb-gin: {name: Alcohol-free rhubarb and ginger gin, shop: buy}
-prosecco: {name: Prosecco, shop: buy}
+prosecco: {name: Prosecco, shop: buy, alcohol: true}
 lemonade: {name: Lemonade, shop: buy}
 cola: {name: Cola, shop: buy}
 lime: {name: Limes, shop: buy}
@@ -45,3 +46,113 @@ maple-syrup: {name: Maple syrup, shop: cupboard}
 vanilla-sugar: {name: Vanilla sugar, shop: cupboard}
 espresso: {name: Espresso coffee and beans, shop: cupboard}
 salt: {name: Salt, shop: cupboard}
+
+# Added for the bigger cocktail list
+white-rum: {name: White rum, shop: buy, alcohol: true}
+dark-rum: {name: Dark rum, shop: buy, alcohol: true}
+aged-rum: {name: Aged rum, shop: buy, alcohol: true}
+cachaca: {name: Cachaça, shop: buy, alcohol: true}
+pisco: {name: Pisco, shop: buy, alcohol: true}
+cognac: {name: Cognac, shop: buy, alcohol: true, proper: true}
+scotch: {name: Scotch whisky, shop: buy, alcohol: true, proper: true}
+peaty-scotch: {name: Smoky Islay Scotch, shop: buy, alcohol: true, proper: true}
+rye-whiskey: {name: Rye whiskey, shop: buy, alcohol: true}
+mezcal: {name: Mezcal, shop: buy, alcohol: true}
+reposado-tequila: {name: Reposado tequila, shop: buy, alcohol: true}
+calvados: {name: Calvados, shop: buy, alcohol: true, proper: true}
+apricot-brandy: {name: Apricot brandy, shop: buy, alcohol: true}
+cherry-liqueur: {name: Cherry liqueur, shop: buy, alcohol: true}
+maraschino-liqueur: {name: Maraschino liqueur, shop: buy, alcohol: true}
+amaretto: {name: Amaretto, shop: buy, alcohol: true}
+absinthe: {name: Absinthe, shop: buy, alcohol: true}
+green-chartreuse: {name: Green Chartreuse, shop: buy, alcohol: true, proper: true}
+yellow-chartreuse: {name: Yellow Chartreuse, shop: buy, alcohol: true, proper: true}
+benedictine: {name: Bénédictine, shop: buy, alcohol: true, proper: true}
+drambuie: {name: Drambuie, shop: buy, alcohol: true, proper: true}
+galliano: {name: Galliano, shop: buy, alcohol: true, proper: true}
+creme-de-cacao-white: {name: White crème de cacao, shop: buy, alcohol: true}
+creme-de-cacao-dark: {name: Dark crème de cacao, shop: buy, alcohol: true}
+creme-de-menthe-white: {name: White crème de menthe, shop: buy, alcohol: true}
+creme-de-menthe-green: {name: Green crème de menthe, shop: buy, alcohol: true}
+creme-de-cassis: {name: Crème de cassis, shop: buy, alcohol: true}
+creme-de-mure: {name: Crème de mûre, shop: buy, alcohol: true}
+creme-de-violette: {name: Crème de violette, shop: buy, alcohol: true}
+raspberry-liqueur: {name: Raspberry liqueur, shop: buy, alcohol: true}
+coconut-rum: {name: Coconut rum, shop: buy, alcohol: true}
+aperitif-wine: {name: Lillet Blanc or Cocchi Americano, shop: buy, alcohol: true, proper: true}
+sherry-fino: {name: Fino sherry, shop: buy, alcohol: true}
+sherry-amontillado: {name: Amontillado sherry, shop: buy, alcohol: true}
+port: {name: Port, shop: buy, alcohol: true}
+red-wine: {name: Red wine, shop: buy, alcohol: true}
+white-wine: {name: White wine, shop: buy, alcohol: true}
+champagne: {name: Champagne, shop: buy, alcohol: true, proper: true}
+alcohol-free-spirit: {name: Alcohol-free spiced spirit, shop: buy}
+soda-water: {name: Soda water, shop: buy}
+tonic: {name: Tonic water, shop: buy}
+ginger-beer: {name: Ginger beer, shop: buy}
+ginger-ale: {name: Ginger ale, shop: buy}
+orange-juice: {name: Orange juice, shop: buy}
+pineapple-juice: {name: Pineapple juice, shop: buy}
+cranberry-juice: {name: Cranberry juice, shop: buy}
+grapefruit-juice: {name: Grapefruit juice, shop: buy}
+tomato-juice: {name: Tomato juice, shop: buy}
+apple-juice: {name: Apple juice, shop: buy}
+coconut-cream: {name: Coconut cream, shop: buy}
+cream: {name: Double cream, shop: buy}
+milk: {name: Milk, shop: cupboard}
+egg-white: {name: Egg white, shop: cupboard}
+egg-yolk: {name: Egg yolk, shop: cupboard}
+honey: {name: Honey, shop: cupboard}
+grenadine: {name: Grenadine, shop: buy}
+orgeat: {name: Orgeat (almond syrup), shop: buy}
+agave-syrup: {name: Agave syrup, shop: buy}
+ginger: {name: Fresh ginger, shop: buy}
+mint: {name: Fresh mint, shop: buy}
+basil: {name: Fresh basil, shop: buy}
+cucumber: {name: Cucumber, shop: buy}
+nutmeg: {name: Nutmeg, shop: cupboard}
+celery-salt: {name: Celery salt, shop: cupboard}
+worcestershire-sauce: {name: Worcestershire sauce, shop: cupboard}
+tabasco: {name: Tabasco, shop: cupboard}
+black-pepper: {name: Black pepper, shop: cupboard}
+olive: {name: Green olives, shop: buy}
+raspberry: {name: Raspberries, shop: buy}
+blackberry: {name: Blackberries, shop: buy}
+strawberry: {name: Strawberries, shop: buy}
+grapefruit: {name: Grapefruit, shop: buy}
+cinnamon: {name: Cinnamon, shop: cupboard}
+sugar-cube: {name: Sugar cubes, shop: cupboard}
+coffee: {name: Hot coffee, shop: cupboard}
+hot-water: {name: Hot water, shop: cupboard}
+peychauds-bitters: {name: Peychaud's bitters, shop: buy, alcohol: true, proper: true}
+raspberry-syrup: {name: Raspberry syrup, shop: buy}
+sugar-cane-juice: {name: Sugar cane juice, shop: buy}
+orange-flower-water: {name: Orange flower water, shop: cupboard}
+vanilla-extract: {name: Vanilla extract, shop: cupboard}
+peach-puree: {name: White peach purée, shop: buy}
+citrus-vodka: {name: Citrus vodka, shop: buy, alcohol: true}
+irish-whiskey: {name: Irish whiskey, shop: buy, alcohol: true, proper: true}
+cynar: {name: Cynar, shop: buy, alcohol: true, proper: true}
+falernum: {name: Falernum, shop: buy, alcohol: true}
+cinnamon-syrup: {name: Cinnamon syrup, shop: buy}
+pineapple: {name: Pineapple, shop: buy}
+agricole-rum: {name: Rhum agricole, shop: buy, alcohol: true}
+allspice-dram: {name: Allspice dram, shop: buy, alcohol: true}
+amaro-nonino: {name: Amaro Nonino, shop: buy, alcohol: true, proper: true}
+chamomile-cordial: {name: Chamomile cordial, shop: buy}
+cloves: {name: Cloves, shop: cupboard}
+elderflower-cordial: {name: Elderflower cordial, shop: buy}
+grand-marnier: {name: Grand Marnier, shop: buy, alcohol: true, proper: true}
+grapefruit-soda: {name: Pink grapefruit soda, shop: buy}
+grappa: {name: Grappa, shop: buy, alcohol: true}
+hazelnut-liqueur: {name: Hazelnut liqueur (Frangelico), shop: buy, alcohol: true}
+passion-fruit-syrup: {name: Passion fruit syrup, shop: buy}
+peach-brandy: {name: Peach brandy, shop: buy, alcohol: true}
+red-chilli: {name: Red chilli, shop: buy}
+sherry-palo-cortado: {name: Palo Cortado sherry, shop: buy, alcohol: true}
+vanilla-vodka: {name: Vanilla vodka, shop: buy, alcohol: true}
+water: {name: Water, shop: cupboard}
+vanilla-ice-cream: {name: Vanilla ice cream, shop: buy}
+lime-cordial: {name: Lime cordial, shop: buy}
+mastiha: {name: Mastiha liqueur, shop: buy, alcohol: true}
+celery: {name: Celery, shop: buy}

@@ -1,7 +1,7 @@
 import { load } from './vendor/js-yaml.mjs';
-import { LEVELS, assess, itemId, measure, shoppingList, stockByIngredient, uses, validate, withLevels } from './logic.js';
+import { LEVELS, assess, availability, filterRecipes, ingredientIds, itemId, measure, shoppingList, starCount, stockByIngredient, uses, validate, withLevels } from './logic.js';
 import { GLASS_IDS, glass, glassName, stockPicture } from './art.js';
-import { connect, live, setLevel, setTick, signIn, signOut } from './live.js';
+import { addExtra, clearTicked, connect, live, removeExtra, setLevel, setTick, signIn, signOut, toggleStar } from './live.js';
 
 const main = document.querySelector('main');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -9,6 +9,17 @@ const join = (names) => names.length < 2 ? names.join('') : `${names.slice(0, -1
 
 let data, stock, inventory;
 let servings = 1;
+
+// Home page filters, remembered for this visit. Default: favourites we can make now.
+const FILTER_KEY = 'cocktails.filters';
+const DEFAULT_FILTERS = { stars: 1, avail: ['can'], text: '', ingredients: [] };
+let filters = (() => {
+  try { return { ...DEFAULT_FILTERS, ...JSON.parse(sessionStorage.getItem(FILTER_KEY)) }; } catch { return { ...DEFAULT_FILTERS }; }
+})();
+const isDefault = () => filters.stars === 1 && filters.avail.join() === 'can' && !filters.text && !filters.ingredients.length;
+const saveFilters = () => { try { sessionStorage.setItem(FILTER_KEY, JSON.stringify(filters)); } catch { /* fine */ } };
+const stars = (recipe) => starCount(recipe, live.stars);
+const starText = (n) => (n ? `<span class="stars" aria-label="${n} star${n === 1 ? '' : 's'}">${'★'.repeat(n)}</span>` : '');
 
 // Name for use mid-sentence: lower-case first letter, unless it's a brand or place.
 const inSentence = (entry) => {
@@ -22,7 +33,7 @@ function card(recipe) {
   return `<li><a class="card" href="#/drink/${recipe.id}">
     <span class="card-art">${glass(recipe)}</span>
     <span class="card-text">
-      <span class="card-name">${esc(recipe.name)}</span>
+      <span class="card-name">${esc(recipe.name)} ${starText(stars(recipe))}</span>
       <span class="muted">${esc(recipe.tagline)}</span>
       ${recipe.alcohol_free ? '<span class="tag">Alcohol-free</span>' : ''}
       ${canMake ? '' : `<span class="needs">Needs ${esc(join(missing.map(inSentence)))}</span>`}
@@ -30,27 +41,88 @@ function card(recipe) {
 }
 
 function home() {
-  const ready = data.recipes.filter((r) => assess(r, stock).canMake);
-  const rest = data.recipes.filter((r) => !ready.includes(r))
-    .sort((a, b) => assess(a, stock).missing.length - assess(b, stock).missing.length);
+  const used = new Set(data.recipes.flatMap((r) => [...ingredientIds(r)]));
+  const options = (alcohol) => Object.entries(data.ingredients)
+    .filter(([id, i]) => used.has(id) && !!i.alcohol === alcohol)
+    .map(([, i]) => i.name).sort((a, b) => a.localeCompare(b))
+    .map((name) => `<option value="${esc(name)}"></option>`).join('');
+  const chip = (type, name, value, label, on) =>
+    `<label class="chip"><input type="${type}" name="${name}" value="${value}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
+  const picked = filters.ingredients.filter((id) => data.ingredients[id]);
   return `<header class="hero"><h1>What are you having?</h1></header>
-    <h2>Can make now</h2>
-    ${ready.length ? `<ul class="cards">${ready.map(card).join('')}</ul>` : '<p class="muted">Nothing yet. Check the shopping list.</p>'}
-    ${rest.length ? `<h2>Missing something</h2><ul class="cards">${rest.map(card).join('')}</ul>` : ''}
+    <form class="filters" role="search">
+      <fieldset><legend>Stars (how many of us like it)</legend><div class="chips">
+        ${[[0, 'All'], [1, '★+'], [2, '★★+'], [3, '★★★+']].map(([v, l]) => chip('radio', 'stars', v, l, filters.stars === v)).join('')}
+      </div></fieldset>
+      <fieldset><legend>Can we make it?</legend><div class="chips">
+        ${[['can', 'Can make'], ['one', 'Missing 1'], ['more', 'Missing 2+']].map(([v, l]) => chip('checkbox', 'avail', v, l, filters.avail.includes(v))).join('')}
+      </div></fieldset>
+      <label class="field">Name <input type="search" name="text" value="${esc(filters.text)}" placeholder="Type part of a name" autocomplete="off"></label>
+      <details ${picked.length ? 'open' : ''}><summary>Filter by ingredient</summary>
+        <label class="field">Spirit, liqueur or wine <input name="alcohol" list="alcohol-list" placeholder="For example, gin" autocomplete="off"></label>
+        <label class="field">Anything else <input name="other" list="other-list" placeholder="For example, lime" autocomplete="off"></label>
+        <datalist id="alcohol-list">${options(true)}</datalist><datalist id="other-list">${options(false)}</datalist>
+      </details>
+      <div class="picked">${picked.map((id) => `<button type="button" class="chip on" data-unpick="${id}" aria-label="Remove ${esc(data.ingredients[id].name)}">${esc(data.ingredients[id].name)} ×</button>`).join('')}</div>
+      <button type="button" class="link" data-reset ${isDefault() ? 'hidden' : ''}>Back to favourites we can make</button>
+    </form>
+    <div id="results">${results()}</div>
     <p class="foot">Please drink responsibly. <a href="#/credits">Credits</a></p>`;
+}
+
+function results() {
+  const found = filterRecipes(data.recipes, stock, live.stars, { ...filters, avail: new Set(filters.avail) })
+    .map((r) => ({ r, s: stars(r), m: assess(r, stock).missing.length }))
+    .sort((a, b) => b.s - a.s || a.m - b.m || a.r.name.localeCompare(b.r.name))
+    .map(({ r }) => r);
+  return `<p class="count" aria-live="polite">${found.length} drink${found.length === 1 ? '' : 's'}</p>
+    ${found.length ? `<ul class="cards">${found.map(card).join('')}</ul>` : '<p class="muted">Nothing matches. Try taking off a filter.</p>'}`;
+}
+
+// Read the filter form after any change and redraw just the list.
+function updateFilters(form, e) {
+  const f = new FormData(form);
+  filters.stars = Number(f.get('stars'));
+  filters.avail = f.getAll('avail');
+  filters.text = f.get('text');
+  if (e && ['alcohol', 'other'].includes(e.target.name)) {
+    const typed = e.target.value.trim().toLowerCase();
+    const id = Object.keys(data.ingredients).find((k) => data.ingredients[k].name.toLowerCase() === typed);
+    if (id) {
+      if (!filters.ingredients.includes(id)) filters.ingredients.push(id);
+      saveFilters();
+      render();
+      main.querySelector(`[name="${e.target.name}"]`)?.focus();
+      return;
+    }
+  }
+  saveFilters();
+  main.querySelector('#results').innerHTML = results();
+  main.querySelector('[data-reset]').hidden = isDefault();
 }
 
 function drink(recipe) {
   const a = assess(recipe, stock);
+  const onList = (i) => live.extra[uses(i)[0]] !== undefined;
+  const addButton = (i) => (live.user ? (onList(i)
+    ? '<span class="added">On the list</span>'
+    : `<button type="button" class="add" data-add="${uses(i)[0]}" aria-label="Add ${esc(ingredientName(i))} to the shopping list">+ List</button>`) : '');
   const rows = a.ingredients.map((i) => `<li class="${i.have ? '' : 'missing'}">
       <span class="amount">${measure(i.amount, i.unit, servings)}</span>
       <span>${esc(ingredientName(i))}
         <small>${i.have ? `${esc(i.bottles.map((b) => b.name).join(', or '))}${i.low ? ' <b>(running low)</b>' : ''}` : 'We need to get this'}</small>
-      </span></li>`).join('');
+      </span>${addButton(i)}</li>`).join('');
+  const needed = a.ingredients.filter((i) => (!i.have || i.low) && !onList(i));
+  const n = stars(recipe);
+  const mine = live.user && live.stars[recipe.id]?.[live.user.uid];
   return `<a class="back" href="#/">All cocktails</a>
     <header class="drink-head"><div class="drink-art">${glass(recipe)}</div>
       <div><h1>${esc(recipe.name)}</h1><p class="muted">${esc(recipe.tagline)}</p>
-      ${recipe.alcohol_free ? '<span class="tag">Alcohol-free</span>' : ''}</div></header>
+      ${recipe.alcohol_free ? '<span class="tag">Alcohol-free</span>' : ''}
+      <p class="star-row">${starText(n) || '<span class="muted">No stars yet</span>'}
+        ${live.user ? `<button type="button" class="star" data-star="${recipe.id}" aria-pressed="${!!mine}">${mine ? '★ Starred' : '☆ Star it'}</button>` : ''}</p></div></header>
+    ${live.user ? '' : account('star it or add things to the shopping list')}
+    ${live.user && needed.length ? `<button type="button" class="primary" data-add-missing="${recipe.id}">Add what's missing to the shopping list</button>` : ''}
     <p class="status ${a.canMake ? 'ok' : 'no'}">${a.canMake ? 'We have everything for this' : `We still need ${esc(join(a.missing.map(inSentence)))}`}</p>
     <div class="servings" role="group" aria-label="Number of drinks"><span>How many?</span>
       ${[1, 2, 4].map((s) => `<button type="button" data-servings="${s}" aria-pressed="${s === servings}">${s}</button>`).join('')}</div>
@@ -64,18 +136,32 @@ function drink(recipe) {
 }
 
 function shopping() {
-  const list = shoppingList(data.recipes, stock, data.ingredients);
+  const starred = data.recipes.filter((r) => stars(r) > 0);
+  const list = shoppingList(starred, stock, data.ingredients);
+  for (const [key, name] of Object.entries(live.extra)) {
+    const row = list.find((i) => i.id === key);
+    if (row) row.byHand = true;
+    else list.push({ id: key, name, shop: data.ingredients[key]?.shop ?? 'buy', drinks: [], low: [], byHand: true });
+  }
+  const why = (i) => [
+    i.low.length ? `Top up: ${esc(join(i.low))} running low.` : '',
+    i.drinks.length ? `${i.essential ? 'For' : 'Garnish for'} ${esc(join(i.drinks))}.` : 'Added by hand.',
+    i.note ? esc(i.note) : '',
+  ].filter(Boolean).join(' ');
   const row = (i) => `<li><label><input type="checkbox" data-tick="${i.id}" ${live.ticks[i.id] ? 'checked' : ''} ${live.user ? '' : 'disabled'}>
-      <span><span class="item">${esc(i.name)}</span>
-      <small>${i.low.length ? `Top up: ${esc(join(i.low))} running low. ` : ''}${i.essential ? 'For' : 'Garnish for'} ${esc(join(i.drinks))}${i.note ? `. ${esc(i.note)}` : ''}</small></span></label></li>`;
+      <span><span class="item">${esc(i.name)}</span><small>${why(i)}</small></span></label>
+      ${i.byHand && !i.drinks.length && live.user ? `<button type="button" class="remove" data-remove="${i.id}" aria-label="Take ${esc(i.name)} off the list">×</button>` : ''}</li>`;
   const group = (title, shop) => {
     const items = list.filter((i) => i.shop === shop);
     return items.length ? `<h2>${title}</h2><ul class="shopping">${items.map(row).join('')}</ul>` : '';
   };
+  const ticked = Object.keys(live.ticks).length;
   return `<h1>Shopping</h1>
-    ${list.length ? '' : '<p>We have everything for every drink on the list.</p>'}
+    <p class="muted">For the drinks with a star, plus anything added by hand.</p>
+    ${list.length ? '' : '<p>We have everything we need.</p>'}
     ${account(list.length ? 'tick things off' : 'make changes')}
     ${group('Buy', 'buy')}${group('Check the cupboard', 'cupboard')}
+    ${live.user && ticked ? `<p><button type="button" class="link" data-clear-ticked>Clear the ${ticked} ticked item${ticked === 1 ? '' : 's'}</button></p>` : ''}
     <p class="foot">Got it home? Change its level on <a href="#/bar">Our bar</a>.</p>`;
 }
 
@@ -87,6 +173,9 @@ function account(what) {
 }
 const levelPicker = (item) => `<select data-level="${itemId(item)}" aria-label="How much ${esc(item.name)} is left">
   ${Object.entries(LEVELS).map(([k, l]) => `<option value="${k}" ${k === item.level ? 'selected' : ''}>${l.text}</option>`).join('')}</select>`;
+
+// A bottle goes on the list as its ingredient if it has one, so it joins up with what recipes need.
+const shopKey = (item) => item.use ?? `bottle-${itemId(item)}`;
 
 // Ten bars beside the picture, filled from the bottom.
 const levelClass = (level) => ({ low: 'lvl-low', nearly_empty: 'lvl-low', unknown: 'lvl-unchecked', unopened: 'lvl-sealed' })[level] ?? '';
@@ -103,6 +192,8 @@ function bar() {
       <div class="bottle-art">${stockPicture(i, c.category)}${levelBars(i.level)}</div>
       <span class="item">${esc(i.name)}${i.quantity ? ` × ${i.quantity}` : ''}</span>
       ${live.user ? levelPicker(i) : `<small class="${['low', 'nearly_empty'].includes(i.level) ? 'low' : ''}">${LEVELS[i.level].text}</small>`}
+      ${live.user ? (live.extra[shopKey(i)] !== undefined ? '<small class="added">On the shopping list</small>'
+        : `<button type="button" class="add wide" data-add-bottle="${itemId(i)}">+ Shopping list</button>`) : ''}
       ${i.note ? `<small>${esc(i.note)}</small>` : ''}</li>`).join('')}</ul>` : '';
   }).join('');
   return `<h1>Our bar</h1><p class="muted">Levels are rough, so check the bottle before you promise anyone a round.</p>
@@ -144,13 +235,34 @@ main.addEventListener('click', (e) => {
     return;
   }
   if (e.target.closest('[data-signout]')) { signOut(); return; }
+  const t = e.target.closest('button');
+  const d = t?.dataset ?? {};
+  if (d.star) { toggleStar(d.star); return; }
+  if (d.add) { addExtra(d.add, data.ingredients[d.add]?.name ?? d.add); return; }
+  if (d.addMissing) {
+    const a = assess(data.recipes.find((r) => r.id === d.addMissing), stock);
+    for (const i of a.ingredients.filter((x) => !x.have || x.low)) addExtra(uses(i)[0], data.ingredients[uses(i)[0]].name);
+    return;
+  }
+  if (d.addBottle) {
+    const item = inventory.flatMap((c) => c.items).find((i) => itemId(i) === d.addBottle);
+    if (item) addExtra(shopKey(item), item.name);
+    return;
+  }
+  if (d.remove) { removeExtra(d.remove); return; }
+  if ('clearTicked' in d) { clearTicked(); return; }
+  if (d.unpick) { filters.ingredients = filters.ingredients.filter((id) => id !== d.unpick); saveFilters(); render(); return; }
+  if ('reset' in d) { filters = { ...DEFAULT_FILTERS, avail: [...DEFAULT_FILTERS.avail], ingredients: [] }; saveFilters(); render(); return; }
   const button = e.target.closest('[data-servings]');
   if (!button) return;
   servings = Number(button.dataset.servings);
   render();
   main.querySelector(`[data-servings="${servings}"]`).focus();
 });
+main.addEventListener('submit', (e) => e.preventDefault());
+main.addEventListener('input', (e) => { if (e.target.name === 'text') updateFilters(e.target.form, e); });
 main.addEventListener('change', (e) => {
+  if (e.target.form?.classList.contains('filters')) { updateFilters(e.target.form, e); return; }
   const { tick, level } = e.target.dataset;
   if (tick) setTick(tick, e.target.checked);
   if (level) setLevel(level, e.target.value);
@@ -176,6 +288,7 @@ function refresh() {
   if (!data) return;
   inventory = withLevels(data.inventory, live.levels);
   stock = stockByIngredient(inventory);
+  if (main.querySelector('#results')) { main.querySelector('#results').innerHTML = results(); return; }
   const focused = document.activeElement?.dataset?.level ?? document.activeElement?.dataset?.tick;
   render();
   if (focused) main.querySelector(`[data-level="${focused}"], [data-tick="${focused}"]`)?.focus({ preventScroll: true });

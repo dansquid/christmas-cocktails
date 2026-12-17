@@ -31,10 +31,10 @@
     - {name: "Aquine berry gin liqueur", use: "flavoured-gin", kind: "gin liqueur", level: "low", colour: "#d9566b", image: aquine}
     - {name: "Olmeca Altos Plata", use: "blanco-tequila", kind: "blanco tequila", level: "full", colour: "#dfe9ea", abv: 38, size_ml: 700, image: altos}
     - {name: "Woodford Reserve Double Oaked", use: "whiskey", kind: "bourbon", level: "half", colour: "#9a4a18", abv: 43.2, size_ml: 700, image: woodford}
-    - {name: "Jura 10 Year Old", kind: "single malt Scotch", level: "full", colour: "#c98a2c", abv: 40, size_ml: 700, image: jura-10}
-    - {name: "Jura Caribbean Rum Cask", kind: "single malt Scotch", level: "most", colour: "#c98a2c", abv: 40, size_ml: 700, image: jura-caribbean}
+    - {name: "Jura 10 Year Old", use: "scotch", kind: "single malt Scotch", level: "full", colour: "#c98a2c", abv: 40, size_ml: 700, image: jura-10}
+    - {name: "Jura Caribbean Rum Cask", use: "scotch", kind: "single malt Scotch", level: "most", colour: "#c98a2c", abv: 40, size_ml: 700, image: jura-caribbean}
     - {name: "Le Marque VSOP Armagnac, 6 years", use: "armagnac", kind: "armagnac", level: "half", colour: "#d6a24e", size_ml: 700, image: armagnac}
-    - {name: "Grappa Nonino Riserva Antica Cuvée", kind: "grappa", level: "low", colour: "#e0b860", image: grappa-nonino}
+    - {name: "Grappa Nonino Riserva Antica Cuvée", use: "grappa", kind: "grappa", level: "low", colour: "#e0b860", image: grappa-nonino}
     - {name: "Old Hopking Spiced Gold", use: "spiced-rum", kind: "spiced rum-style spirit", level: "most", colour: "#a85a20", image: old-hopking}
     - {name: "Kraken Roast Coffee", use: "spiced-rum", kind: "coffee spiced rum", level: "full", colour: "#2b1710", abv: 40, size_ml: 700, image: kraken-roast-coffee}
     - {name: "Kraken Black Cherry & Madagascan Vanilla", use: "spiced-rum", kind: "flavoured spiced rum", level: "low", colour: "#4a2412", abv: 40, size_ml: 700, image: kraken-black-cherry}
@@ -55,7 +55,7 @@
     - {name: "Sourz Apple", use: "apple-liqueur", kind: "sour apple liqueur", level: "low", colour: "#5aa532", size_ml: 700, image: sourz}
     - {name: "Canyero Salted Caramel", kind: "rum liqueur", level: "low", colour: "#e0b040", abv: 20, size_ml: 700, image: canyero}
     - {name: "Sainte Espérance Mangue Ananas", kind: "mango and pineapple rum liqueur", level: "nearly_empty", colour: "#b86a2a", abv: 30, size_ml: 500, image: sainte-esperance}
-    - {name: "Skinos Mastiha", kind: "mastiha liqueur", level: "low", colour: "#eef0ea", image: skinos}
+    - {name: "Skinos Mastiha", use: "mastiha", kind: "mastiha liqueur", level: "low", colour: "#eef0ea", image: skinos}
     - {name: "Pastis de Marseille", use: "pastis", kind: "pastis", level: "half", colour: "#b9b04a", abv: 45, size_ml: 500, image: pastis}
     - {name: "Baileys Original", use: "irish-cream", kind: "irish cream", level: "unopened", colour: "#c9a27e", image: baileys}
 
@@ -74,7 +74,7 @@
 - category: "Alcohol-free"
   items:
     - {name: "Gordon's 0.0", use: "alcohol-free-gin", kind: "alcohol-free gin", level: "full", colour: "#cfe3df", image: gordons-zero}
-    - {name: "Captain Morgan alcohol-free", kind: "alcohol-free spiced spirit", level: "unknown", colour: "#a85a20", note: "Probably the 0.0 one, so check the label", image: captain-morgan-zero}
+    - {name: "Captain Morgan alcohol-free", use: "alcohol-free-spirit", kind: "alcohol-free spiced spirit", level: "unknown", colour: "#a85a20", note: "Probably the 0.0 one, so check the label", image: captain-morgan-zero}
     - {name: "Whitley Neill Rhubarb & Ginger 0.0", use: "alcohol-free-rhubarb-gin", kind: "alcohol-free gin", level: "unknown", colour: "#cfe3df", size_ml: 700, image: whitley-neill}
     - {name: "Lindeman's Alcohol Free Semillon Chardonnay", kind: "alcohol-free wine", level: "unknown", colour: "#e6d98a", image: lindemans-af}
 
@@ -84,7 +84,7 @@
 
 - category: "Mixers"
   items:
-    - {name: "Fever-Tree Refreshingly Light Indian Tonic", kind: "tonic water", level: "full", colour: "#e4eef0", image: fever-tree-tonic}
+    - {name: "Fever-Tree Refreshingly Light Indian Tonic", use: "tonic", kind: "tonic water", level: "full", colour: "#e4eef0", image: fever-tree-tonic}
     - {name: "Lemonade 2L", use: "lemonade", kind: "lemonade", level: "unknown", colour: "#eef3d8", image: lemonade}
     - {name: "Tango", kind: "fizzy drink", level: "unknown", colour: "#f08a24", image: tango}
     - {name: "Coca-Cola Zero (multipack box)", use: "cola", kind: "cola", level: "unknown", colour: "#2d1611", image: coke-zero}
