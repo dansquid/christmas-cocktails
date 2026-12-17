@@ -1,7 +1,8 @@
 import { load } from './vendor/js-yaml.mjs';
-import { LEVELS, assess, availability, filterRecipes, ingredientIds, itemId, measure, shoppingList, starCount, stockByIngredient, uses, validate, withLevels } from './logic.js';
+import { LEVELS, assess, availability, extraName, extraNote, filterRecipes, ingredientIds, itemId, measure, shoppingList, starCount, stockByIngredient, uses, validate, withLevels, withOwnItems } from './logic.js';
 import { GLASS_IDS, glass, glassName, stockPicture } from './art.js';
-import { addExtra, clearTicked, connect, live, removeExtra, setLevel, setTick, signIn, signOut, toggleStar } from './live.js';
+import { addExtra, clearTicked, connect, live, photo, removeExtra, setLevel, setTick, signIn, signOut, toggleStar } from './live.js';
+import { openAdd } from './add.js';
 
 const main = document.querySelector('main');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -140,8 +141,9 @@ function drink(recipe) {
 function shopping() {
   const starred = data.recipes.filter((r) => stars(r) > 0);
   const needed = shoppingList(starred, stock, data.ingredients);
-  const list = Object.entries(live.extra).map(([key, name]) => ({
-    ...(needed.find((i) => i.id === key) ?? { drinks: [], low: [] }), id: key, name, shop: data.ingredients[key]?.shop ?? 'buy',
+  const list = Object.entries(live.extra).map(([key, value]) => ({
+    ...(needed.find((i) => i.id === key) ?? { drinks: [], low: [] }), id: key, name: extraName(value), note: extraNote(value) || data.ingredients[key]?.note,
+    own: typeof value === 'object', photo: value?.photo && photo(key, value.photo), shop: data.ingredients[key]?.shop ?? 'buy',
   }));
   const suggestions = needed.filter((i) => live.extra[i.id] === undefined);
   const why = (i) => [
@@ -150,8 +152,11 @@ function shopping() {
     i.note ? esc(i.note) : '',
   ].filter(Boolean).join(' ');
   const row = (i) => `<li><label><input type="checkbox" data-tick="${i.id}" ${live.ticks[i.id] ? 'checked' : ''} ${live.user ? '' : 'disabled'}>
+      ${i.photo ? `<img class="thumb" src="${i.photo}" alt="">` : ''}
       <span><span class="item">${esc(i.name)}</span><small>${why(i)}</small></span></label>
-      ${live.user ? `<button type="button" class="remove" data-remove="${i.id}" aria-label="Take ${esc(i.name)} off the list">×</button>` : ''}</li>`;
+      ${live.user ? `<span class="row-actions">${i.own ? `<button type="button" class="link" data-edit-extra="${i.id}" aria-label="Change ${esc(i.name)}">Edit</button>` : ''}
+        <button type="button" class="add" data-got="${i.id}" aria-label="Got ${esc(i.name)}: put it in the bar">Got it</button>
+        <button type="button" class="remove" data-remove="${i.id}" aria-label="Take ${esc(i.name)} off the list">×</button></span>` : ''}</li>`;
   const suggestion = (i) => `<li><span class="suggestion"><span class="item">${esc(i.name)}</span><small>${why(i)}</small></span>
       ${live.user ? `<button type="button" class="add" data-add="${i.id}" aria-label="Add ${esc(i.name)} to the list">+ Add</button>` : ''}</li>`;
   const group = (title, shop) => {
@@ -161,6 +166,7 @@ function shopping() {
   const ticked = Object.keys(live.ticks).filter((k) => live.extra[k] !== undefined).length;
   return `<h1>Shopping</h1>
     ${account('change the list')}
+    ${live.user ? '<button type="button" class="primary" data-add-new="list">+ Add something to the list</button>' : ''}
     ${list.length ? `${group('Buy', 'buy')}${group('Check the cupboard', 'cupboard')}`
       : '<p class="muted">Nothing on the list. Add things from the suggestions below, from a drink, or from Our bar.</p>'}
     ${live.user && ticked ? `<p><button type="button" class="link" data-clear-ticked>Clear the ${ticked} ticked item${ticked === 1 ? '' : 's'}</button></p>` : ''}
@@ -169,7 +175,7 @@ function shopping() {
         ${live.user && suggestions.length > 1 ? '<button type="button" class="link" data-add-all>Add all of them</button>' : ''}</p>
       <ul class="shopping suggestions">${suggestions.map(suggestion).join('')}</ul>`
       : starred.length ? '' : '<p class="muted">Star some drinks and what they need will be suggested here.</p>'}
-    <p class="foot">Got it home? Change its level on <a href="#/bar">Our bar</a>.</p>`;
+    <p class="foot">Got it home? Tap Got it, or change its level on <a href="#/bar">Our bar</a>.</p>`;
 }
 
 // Sign in, or who's signed in, plus any problem saving.
@@ -196,15 +202,17 @@ function bar() {
   const sections = inventory.map((c) => {
     const items = live.user ? c.items : c.items.filter((i) => i.level !== 'out');
     return items.length ? `<h2>${esc(c.category)}</h2><ul class="bottles">${items.map((i) => `<li class="${levelClass(i.level)}">
-      <div class="bottle-art">${stockPicture(i, c.category)}${levelBars(i.level)}</div>
+      <div class="bottle-art">${stockPicture({ ...i, photoUrl: i.photo && photo(i.id, i.photo) }, c.category)}${levelBars(i.level)}</div>
       <span class="item">${esc(i.name)}${i.quantity ? ` × ${i.quantity}` : ''}</span>
       ${live.user ? levelPicker(i) : `<small class="${['low', 'nearly_empty'].includes(i.level) ? 'low' : ''}">${LEVELS[i.level].text}</small>`}
       ${live.user ? (live.extra[shopKey(i)] !== undefined ? '<small class="added">On the shopping list</small>'
         : `<button type="button" class="add wide" data-add-bottle="${itemId(i)}">+ Shopping list</button>`) : ''}
-      ${i.note ? `<small>${esc(i.note)}</small>` : ''}</li>`).join('')}</ul>` : '';
+      ${i.note ? `<small>${esc(i.note)}</small>` : ''}
+      ${i.own && live.user ? `<button type="button" class="link edit" data-edit-item="${i.id}" aria-label="Change ${esc(i.name)}">Edit</button>` : ''}</li>`).join('')}</ul>` : '';
   }).join('');
   return `<h1>Our bar</h1><p class="muted">Levels are rough, so check the bottle before you promise anyone a round.</p>
-    ${account('change levels')}${sections}
+    ${account('change levels or add things')}
+    ${live.user ? '<button type="button" class="primary" data-add-new="bar">+ Add something to the bar</button>' : ''}${sections}
     <p class="foot"><a href="#/credits">Photo credits</a></p>`;
 }
 
@@ -257,6 +265,10 @@ main.addEventListener('click', (e) => {
     return;
   }
   if (d.remove) { removeExtra(d.remove); return; }
+  if (d.addNew) { openAdd({ where: d.addNew }, context); return; }
+  if (d.editItem) { openAdd({ where: 'bar', edit: d.editItem }, context); return; }
+  if (d.editExtra) { openAdd({ where: 'list', edit: d.editExtra }, context); return; }
+  if (d.got) { openAdd({ where: 'bar', from: d.got }, context); return; }
   if ('addAll' in d) {
     const starred = data.recipes.filter((r) => stars(r) > 0);
     for (const i of shoppingList(starred, stock, data.ingredients)) if (live.extra[i.id] === undefined) addExtra(i.id, i.name);
@@ -298,13 +310,14 @@ async function start() {
 // Work out stock again from the file plus the shared levels, and redraw.
 function refresh() {
   if (!data) return;
-  inventory = withLevels(data.inventory, live.levels);
+  inventory = withLevels(withOwnItems(data.inventory, live.items), live.levels);
   stock = stockByIngredient(inventory);
   if (main.querySelector('#results')) { main.querySelector('#results').innerHTML = results(); return; }
   const focused = document.activeElement?.dataset?.level ?? document.activeElement?.dataset?.tick;
   render();
   if (focused) main.querySelector(`[data-level="${focused}"], [data-tick="${focused}"]`)?.focus({ preventScroll: true });
 }
+const context = () => ({ data, inventory });
 connect(refresh);
 
 start().catch((err) => {

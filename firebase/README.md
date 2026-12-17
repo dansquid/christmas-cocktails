@@ -12,14 +12,21 @@ Everything is under `/public`:
 |---|---|---|
 | `levels/<bottle>` | a level, e.g. `"half"` | Overrides the level in `site/data/inventory.yaml`. `<bottle>` is the bottle's name, lower-case and hyphenated (`itemId` in `site/logic.js`). |
 | `stars/<drink>/<uid>` | `true` | One star per person per drink. The app shows up to five. |
-| `extra/<key>` | a name to show | The shopping list. `<key>` is an ingredient ID, or `bottle-<bottle>` for a bottle with no ingredient. |
+| `extra/<key>` | a name to show, or `{name, note, alcohol, use, photo}` | The shopping list. `<key>` is an ingredient ID, `bottle-<bottle>` for a bottle with no ingredient, or `own-<name>-<random>` for something added by hand. |
 | `ticks/<key>` | `true` | Ticked on the shopping list. |
+| `items/own-<name>-<random>` | `{name, section, use, alcohol, note, abv, size_ml, photo}` | Things added to the bar in the app. `section` is a category in `inventory.yaml` (or "Other things"); `use` an ingredient ID; `photo` the photo's version. Their level is in `levels/<id>` like any bottle. |
+
+Photos are at `/photos/<id>` (the same ID as the list entry or bar item), **outside** `/public`, so
+the stream every visitor opens stays small. Each is a data URL, shrunk on the phone to about 360px
+tall (WebP, or JPEG on Safari), with no EXIF; the rules cap them at 200,000 characters. The app
+fetches one when it's first shown and keeps it in `localStorage`. There's no Firebase Storage: it
+needs a paid plan.
 
 ## Who can do what
 
-`database.rules.json`: anyone can read `/public`. Writing needs a signed-in Google account with a
-verified email (any Google account), and each value is validated. A person can only add or remove
-their own stars.
+`database.rules.json`: anyone can read `/public` and `/photos`. Writing needs a signed-in Google
+account with a verified email (any Google account), and each value is validated. A person can only
+add or remove their own stars. Anyone signed in can change or remove anything added in the app.
 
 The rules are not deployed automatically. To change them, paste `database.rules.json` into the
 Firebase console → Realtime Database → Rules → Publish.

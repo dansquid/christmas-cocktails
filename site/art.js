@@ -69,6 +69,7 @@ const SHAPES = {
 };
 
 export function stockPicture(item, category) {
+  if (item.photoUrl) return `<img src="${item.photoUrl}" alt="">`;
   if (item.image) return `<img src="img/bottles/${item.image}.webp" alt="" loading="lazy">`;
   if (FRUIT.has(item.use)) {
     return svg('0 0 80 120', `<circle cx="40" cy="78" r="27" fill="${item.colour}"/><circle cx="31" cy="69" r="8" fill="#fff" fill-opacity=".25"/><path d="M40 51 Q42 38 55 37 Q53 50 40 51Z" fill="#5f8f4e"/>`);

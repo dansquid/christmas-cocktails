@@ -11,12 +11,14 @@ read `notes/session-notes.md` at the start of a session.
 - Static site in `site/`, no build step: plain HTML, CSS and ES modules. Hash routing
   (`#/`, `#/drink/<id>`, `#/shopping`, `#/bar`, `#/credits`). Vendored `site/vendor/js-yaml.mjs`
   and the Fraunces font. PWA manifest and a network-first service worker (`site/sw.js`).
-- `site/app.js`: all the screens and event handling. `site/logic.js`: pure functions (stock,
+- `site/app.js`: all the screens and event handling. `site/add.js`: the "Add something" form
+  (add to the bar or the list, edit, Got it). `site/logic.js`: pure functions (stock,
   availability, filters, stars, shopping list, data validation): the testable part.
   `site/art.js`: drawn glasses (rocks, martini, coupe, highball, flute, wine, mug, shot), bottles,
   jars and fruit for anything without a photo. `site/live.js`: Firebase (see `firebase/README.md`).
 - Data: `site/data/{recipes,ingredients,inventory,credits}.yaml`. Live overrides in Firebase:
-  levels, stars, shopping list (`extra`), ticks.
+  levels, stars, shopping list (`extra`), ticks, things added in the app (`items`), and their
+  photos (`/photos`, outside `/public`).
 - Deploy: `.github/workflows/deploy.yml` runs `npm run check && npm test`, then deploys `site/` to
   Pages. Build and deploy are separate jobs (see history). A data mistake fails the check and
   doesn't go live.
@@ -72,3 +74,8 @@ read `notes/session-notes.md` at the start of a session.
   undone. The shopping list holds only what someone added; what starred drinks need is shown as
   suggestions.
 - **Save errors** show on the page where they happened and clear when you move to another page.
+- **Add something** (17 December 2026): one form for adding anything to the bar or the list, with a
+  photo shrunk on the phone and stored as a data URL in the database (Firebase Storage needs a paid
+  plan). Anyone signed in can edit or remove. Kept out on purpose: editing or hiding the file's
+  bottles from the app (a level of "None" already hides one), and a script copying hand-added
+  things into `inventory.yaml`. Browser test with Firebase faked: `notes/test-scripts/add-test.mjs`.

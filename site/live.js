@@ -13,10 +13,12 @@ const CACHE_KEY = 'cocktails.live';
 const SIGNED_IN_KEY = 'cocktails.signedIn';
 
 // levels: bottle -> level. ticks: shopping item -> true. stars: drink -> person -> true.
-// extra: shopping items added by hand -> what to call them.
-const PARTS = ['levels', 'ticks', 'stars', 'extra'];
+// extra: shopping items added by hand -> what to call them (or { name, note, alcohol, use, photo }).
+// items: things added to the bar in the app -> { name, section, use, alcohol, note, abv, size_ml, photo }.
+// Photos are kept outside /public, at /photos/<id>, so the stream everyone opens stays small.
+const PARTS = ['levels', 'ticks', 'stars', 'extra', 'items'];
 export const live = {
-  levels: {}, ticks: {}, stars: {}, extra: {},
+  levels: {}, ticks: {}, stars: {}, extra: {}, items: {},
   user: null, // { email, uid } once signed in
   error: '',
 };
@@ -97,13 +99,13 @@ export async function signOut() {
 }
 
 // Write straight away on this phone, then save; put it back if the save fails.
-async function save(path, value, undo) {
+async function save(path, value, undo, root = 'public/') {
   live.error = '';
   try {
     const { a } = await firebase();
     if (!a.currentUser) throw new Error('signed-out');
     const token = await a.currentUser.getIdToken();
-    const res = await fetch(`${CONFIG.databaseURL}/public/${path}.json?auth=${token}`, {
+    const res = await fetch(`${CONFIG.databaseURL}/${root}${path}.json?auth=${token}`, {
       method: value === null ? 'DELETE' : 'PUT',
       body: value === null ? undefined : JSON.stringify(value),
     });
@@ -134,10 +136,61 @@ export const toggleStar = (drink) => {
   if (!live.user) { live.error = 'Sign in to star drinks.'; changed(); return; }
   return change(['stars', drink, live.user.uid], live.stars[drink]?.[live.user.uid] ? null : true);
 };
-export const addExtra = (key, name) => change(['extra', key], name);
-export const removeExtra = (key) => Promise.all([change(['extra', key], null), live.ticks[key] ? change(['ticks', key], null) : null]);
-export const clearTicked = () => Promise.all(Object.keys(live.ticks).flatMap((key) =>
-  [change(['ticks', key], null), live.extra[key] !== undefined ? change(['extra', key], null) : null]));
+export const addExtra = (key, value) => change(['extra', key], value);
+// A photo goes with the list entry, unless something in the bar is using it too.
+export const removeExtra = (key) => Promise.all([
+  live.extra[key]?.photo && !live.items[key] ? savePhoto(key, null) : null,
+  change(['extra', key], null), live.ticks[key] ? change(['ticks', key], null) : null]);
+export const clearTicked = () => Promise.all(Object.keys(live.ticks).map((key) =>
+  (live.extra[key] !== undefined ? removeExtra(key) : change(['ticks', key], null))));
+
+// Things added to the bar in the app.
+export const saveItem = (id, item) => change(['items', id], item);
+export const removeItem = (id) => Promise.all([
+  live.items[id]?.photo && !live.extra[id] ? savePhoto(id, null) : null,
+  change(['items', id], null), live.levels[id] !== undefined ? change(['levels', id], null) : null]);
+
+// Photos: a small data URL each, fetched when first shown and kept on this phone.
+const PHOTO_KEY = 'cocktails.photo.';
+const photos = new Map(); // id -> { version, url } (url null while loading or if missing)
+export function photo(id, version) {
+  const have = photos.get(id);
+  if (have?.version === version) return have.url;
+  try {
+    const saved = JSON.parse(localStorage.getItem(PHOTO_KEY + id));
+    if (saved?.version === version) { photos.set(id, saved); return saved.url; }
+  } catch { /* nothing saved */ }
+  photos.set(id, { version, url: null });
+  fetch(`${CONFIG.databaseURL}/photos/${id}.json`).then((res) => (res.ok ? res.json() : null)).then((url) => {
+    if (typeof url !== 'string' || photos.get(id)?.version !== version) return;
+    photos.set(id, { version, url });
+    try { localStorage.setItem(PHOTO_KEY + id, JSON.stringify({ version, url })); } catch { /* full: shown, not kept */ }
+    changed();
+  }).catch(() => photos.delete(id));
+  return null;
+}
+// The same, but waits for it: for the add form.
+export async function photoNow(id, version) {
+  const url = photo(id, version);
+  if (url) return url;
+  try {
+    const res = await fetch(`${CONFIG.databaseURL}/photos/${id}.json`);
+    return res.ok ? await res.json() : null;
+  } catch { return null; }
+}
+export async function savePhoto(id, url) {
+  const version = Date.now();
+  if (url) {
+    photos.set(id, { version, url });
+    try { localStorage.setItem(PHOTO_KEY + id, JSON.stringify({ version, url })); } catch { /* fine */ }
+  } else {
+    photos.delete(id);
+    try { localStorage.removeItem(PHOTO_KEY + id); } catch { /* fine */ }
+  }
+  let ok = true;
+  await save(id, url, () => { ok = false; }, 'photos/');
+  return ok ? version : null;
+}
 
 export function setLevel(id, level) {
   const before = live.levels[id];

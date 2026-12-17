@@ -15,8 +15,63 @@ const UNITS = { dash: 'dashes', shot: 'shots', 'bar spoon': 'bar spoons', teaspo
 
 export const uses = (entry) => [entry?.use ?? []].flat();
 
-// A stock item's key in the shared database: its name, lower-case and hyphenated.
-export const itemId = (item) => item.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const slug = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// A stock item's key in the shared database: its own ID if added in the app, otherwise its
+// name, lower-case and hyphenated.
+export const itemId = (item) => item.id ?? slug(item.name);
+
+// Things added in the app (to the bar or the list) get an ID that can't clash with the stock file.
+export const ownId = (name, random) => `own-${slug(name).slice(0, 40) || 'item'}-${random}`;
+
+// Sections that are alcoholic unless you say otherwise, when adding something by hand.
+export const OTHER_SECTION = 'Other things';
+const ALCOHOLIC_SECTIONS = /spirit|liqueur|vermouth|bitters|sangria|wine|beer/i;
+export const alcoholicSection = (section) => ALCOHOLIC_SECTIONS.test(section) && !/alcohol-free/i.test(section);
+
+// Things added in the app go at the end of their section of the stock file (or a new one).
+export function withOwnItems(inventory, items) {
+  const own = Object.entries(items ?? {}).filter(([, i]) => i?.name).map(([id, i]) => ({
+    ...i, id, own: true, level: i.level ?? 'unknown', colour: i.colour ?? (i.alcohol ? '#c98a3c' : '#9cc7d6'),
+  }));
+  const result = inventory.map((c) => ({ ...c, items: [...c.items, ...own.filter((i) => i.section === c.category)] }));
+  const known = new Set(inventory.map((c) => c.category));
+  const rest = own.filter((i) => !known.has(i.section));
+  return rest.length ? [...result, { category: OTHER_SECTION, items: rest }] : result;
+}
+
+// A shopping-list entry is a name, or { name, note, alcohol, use, photo } when added by hand.
+export const extraName = (value) => (typeof value === 'string' ? value : value?.name ?? '');
+export const extraNote = (value) => (typeof value === 'string' ? '' : value?.note ?? '');
+
+// What the add form typed, tidied up for saving; problems is empty when it can be saved.
+export function cleanItem(form, ingredients) {
+  const problems = [];
+  const text = (v, max) => String(v ?? '').trim().replace(/\s+/g, ' ').slice(0, max);
+  const number = (v, label, min, max) => {
+    if (String(v ?? '').trim() === '') return undefined;
+    const n = Number(String(v).replace(',', '.'));
+    if (!(n >= min && n <= max)) { problems.push(`${label} should be a number from ${min} to ${max}.`); return undefined; }
+    return Math.round(n * 10) / 10;
+  };
+  const name = text(form.name, 80);
+  if (!name) problems.push('Give it a name.');
+  const typed = text(form.use, 80).toLowerCase();
+  const use = typed ? Object.keys(ingredients).find((id) => id === typed || ingredients[id].name.toLowerCase() === typed) : undefined;
+  if (typed && !use) problems.push(`"${text(form.use, 80)}" isn't one of our ingredients. Pick one from the list, or leave it empty.`);
+  const item = { name, alcohol: !!form.alcohol };
+  if (use) item.use = use;
+  const note = text(form.note, 200);
+  if (note) item.note = note;
+  if (form.section !== undefined) item.section = text(form.section, 40) || OTHER_SECTION;
+  if (item.alcohol) {
+    const abv = number(form.abv, 'ABV', 0, 100);
+    if (abv !== undefined) item.abv = abv;
+  }
+  const size = number(form.size_ml, 'Size', 1, 10000);
+  if (size !== undefined) item.size_ml = size;
+  return { item, problems };
+}
 
 // The stock file, with any levels changed in the app on top.
 export const withLevels = (inventory, levels) => inventory.map((c) => ({

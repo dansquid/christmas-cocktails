@@ -17,7 +17,28 @@
       "extra": {
         "$item": {
           ".write": "auth != null && auth.token.email_verified === true",
-          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+          ".validate": "(newData.isString() && newData.val().length > 0 && newData.val().length <= 80) || newData.hasChild('name')",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+          "note": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "alcohol": { ".validate": "newData.isBoolean()" },
+          "use": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9-]{1,60}$/)" },
+          "photo": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      },
+      "items": {
+        "$item": {
+          ".write": "auth != null && auth.token.email_verified === true",
+          ".validate": "$item.matches(/^own-[a-z0-9-]{1,60}$/) && newData.hasChildren(['name', 'section'])",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+          "section": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+          "use": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9-]{1,60}$/)" },
+          "note": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "alcohol": { ".validate": "newData.isBoolean()" },
+          "abv": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+          "size_ml": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 10000" },
+          "photo": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
         }
       },
       "stars": {
@@ -27,6 +48,13 @@
             ".validate": "newData.val() === true"
           }
         }
+      }
+    },
+    "photos": {
+      ".read": true,
+      "$item": {
+        ".write": "auth != null && auth.token.email_verified === true",
+        ".validate": "newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length <= 200000"
       }
     }
   }
