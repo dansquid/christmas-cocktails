@@ -1,0 +1,6 @@
+photos/
+node_modules/
+notes/
+.env*
+*.log
+.claude/

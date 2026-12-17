@@ -1,0 +1,10 @@
+{
+  "name": "christmas-cocktails",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test scripts/",
+    "start": "python3 -m http.server 8321 --directory site"
+  }
+}

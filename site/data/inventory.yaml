@@ -1,0 +1,98 @@
+# What is in the house. This is the file to edit when something runs out or gets bought.
+#
+# level: full | most | half | low | nearly_empty | unknown | out
+#   out     = we don't have it. Drinks that need it drop off "Can make now",
+#             and it goes on the shopping list if a recipe uses it.
+#   unknown = we have it, but haven't checked how much is left.
+# use:   the ID from ingredients.yaml. Leave it off if no recipe could use it.
+#
+# Bought something? Change its level from out to full.
+
+- category: Fresh, fizz and basics
+  items:
+    - {name: "Triple sec or Cointreau", use: triple-sec, level: out, colour: "#f0a24a", image: cointreau}
+    - {name: "Prosecco", use: prosecco, level: out, colour: "#ecdf9c"}
+    - {name: "Limes", use: lime, level: out, colour: "#7fb03a"}
+    - {name: "Lemons", use: lemon, level: out, colour: "#f0d23c"}
+    - {name: "Oranges", use: orange, level: out, colour: "#ee8c22"}
+    - {name: "Passion fruit", use: passion-fruit, level: out, colour: "#7a2f55"}
+    - {name: "Passion fruit purée", use: passion-fruit-puree, level: out, colour: "#f0a02c"}
+    - {name: "White sugar", use: sugar, level: out, colour: "#f4f1ea"}
+    - {name: "Vanilla sugar", use: vanilla-sugar, level: out, colour: "#efe3c6"}
+    - {name: "Maple syrup", use: maple-syrup, level: out, colour: "#a3541a"}
+    - {name: "Espresso coffee and beans", use: espresso, level: out, colour: "#3b2115"}
+    - {name: "Salt", use: salt, level: out, colour: "#f4f4f4"}
+
+- category: "Spirits"
+  items:
+    - {name: "Goat Scottish Oat Vodka", use: "vodka", kind: "vodka", level: "half", colour: "#e8eef0", size_ml: 700}
+    - {name: "Edinburgh Gin The Classic", use: "gin", kind: "gin", level: "unknown", colour: "#cfe3df"}
+    - {name: "Newbold London Dry Gin", use: "gin", kind: "gin", level: "unknown", colour: "#cfe3df", abv: 40, size_ml: 700}
+    - {name: "Tarquin's Cornish Gin (blue wax)", use: "gin", kind: "gin", level: "unknown", colour: "#cfe3df"}
+    - {name: "Tarquin's pink/fruit gin (white wax)", use: "flavoured-gin", kind: "flavoured gin", level: "low", colour: "#cfe3df"}
+    - {name: "Olmeca Altos Plata", use: "blanco-tequila", kind: "blanco tequila", level: "unknown", colour: "#dfe9ea", abv: 38, size_ml: 700}
+    - {name: "Woodford Reserve Double Oaked", use: "whiskey", kind: "bourbon", level: "most", colour: "#9a4a18", abv: 43.2, size_ml: 700}
+    - {name: "Armagnac VSOP", use: "armagnac", kind: "armagnac", level: "low", colour: "#b5651d"}
+    - {name: "Old Hopking rum", use: "rum", kind: "rum", level: "most", colour: "#a85a20"}
+    - {name: "Captain Morgan", use: "rum", kind: "rum", level: "unknown", colour: "#a85a20"}
+    - {name: "Kraken Black Spiced Rum (original)", use: "spiced-rum", kind: "spiced rum", level: "unknown", colour: "#4a2412", image: kraken}
+    - {name: "Kraken Black Cherry & Madagascan Vanilla", use: "spiced-rum", kind: "flavoured spiced rum", level: "low", colour: "#4a2412", abv: 40, size_ml: 700}
+    - {name: "Kraken Dark Caramel & Cornish Sea Salt", use: "spiced-rum", kind: "flavoured spiced rum", level: "low", colour: "#4a2412", abv: 40, size_ml: 700}
+
+- category: "Liqueurs and amari"
+  items:
+    - {name: "Campari", use: "campari", kind: "bitter aperitivo", level: "most", colour: "#d0381f", size_ml: 700, image: campari}
+    - {name: "Aperol", use: "aperol", kind: "bitter aperitivo", level: "low", colour: "#d0381f", image: aperol}
+    - {name: "Fernet-Branca", use: "fernet", kind: "amaro", level: "most", colour: "#2a1a12", image: fernet}
+    - {name: "Bergia Rabarbaro", use: "rabarbaro", kind: "rhubarb amaro", level: "unknown", colour: "#2a1a12"}
+    - {name: "St-Germain", use: "elderflower-liqueur", kind: "elderflower liqueur", level: "nearly_empty", colour: "#e9e2a8", abv: 20, size_ml: 500, image: st-germain}
+    - {name: "Kahlúa", use: "coffee-liqueur", kind: "coffee liqueur", level: "unknown", colour: "#2b1710", image: kahlua}
+    - {name: "Meukow Xpresso", use: "coffee-liqueur", kind: "coffee cognac liqueur", level: "unknown", colour: "#2b1710"}
+    - {name: "Passoã", use: "passion-fruit-liqueur", kind: "passion fruit liqueur", level: "unknown", colour: "#b3243f", image: passoa}
+    - {name: "Angels Peach Schnapps", use: "peach-schnapps", kind: "peach schnapps", level: "unknown", colour: "#f2c79a", abv: 15, size_ml: 700}
+    - {name: "Sourz Apple", use: "apple-liqueur", kind: "sour apple liqueur", level: "low", colour: "#5aa532", size_ml: 700}
+    - {name: "Pastis de Marseille", use: "pastis", kind: "pastis", level: "unknown", colour: "#b9b04a", abv: 45, size_ml: 500}
+    - {name: "Baileys Original", use: "irish-cream", kind: "irish cream", level: "unknown", colour: "#c9a27e", note: "Check the best-before date", image: baileys}
+    - {name: "Baileys Chocolat Luxe", use: "irish-cream", kind: "chocolate irish cream", level: "unknown", colour: "#c9a27e", note: "Check the best-before date"}
+    - {name: "Baileys Almande", use: "irish-cream", kind: "almond cream liqueur", level: "unknown", colour: "#c9a27e", note: "Check the best-before date"}
+
+- category: "Vermouth and fortified wine"
+  items:
+    - {name: "Martini Rosso", use: "sweet-vermouth", kind: "sweet vermouth", level: "most", colour: "#6e1f16", abv: 15, size_ml: 750, image: martini-rosso}
+    - {name: "Noilly Prat", use: "dry-vermouth", kind: "dry vermouth", level: "unknown", colour: "#dcd38f", image: noilly-prat}
+    - {name: "Barbeito Madeira", use: "madeira", kind: "madeira", level: "unknown", colour: "#8a3d17", image: barbeito}
+    - {name: "Chambers Rosemary Vineyards Muscat", use: "muscat", kind: "fortified muscat", level: "unknown", colour: "#7a3a1c"}
+
+- category: "Bitters"
+  items:
+    - {name: "Angostura Aromatic Bitters", use: "aromatic-bitters", kind: "aromatic bitters", level: "unknown", colour: "#5a2413", image: angostura}
+    - {name: "Angostura Orange Bitters", use: "orange-bitters", kind: "orange bitters", level: "unknown", colour: "#5a2413"}
+
+- category: "Alcohol-free"
+  items:
+    - {name: "Gordon's 0.0", use: "alcohol-free-gin", kind: "alcohol-free gin", level: "unknown", colour: "#cfe3df"}
+    - {name: "Whitley Neill Rhubarb & Ginger 0.0", use: "alcohol-free-rhubarb-gin", kind: "alcohol-free gin", level: "unknown", colour: "#cfe3df", size_ml: 700}
+    - {name: "Lindeman's Alcohol Free Semillon Chardonnay", kind: "alcohol-free wine", level: "unknown", colour: "#e6d98a"}
+
+- category: "Beer, cider and sangria"
+  items:
+    - {name: "Lolailo Sangria", kind: "sangria", level: "unknown", colour: "#7b1730"}
+    - {name: "Sangria (bottle wrapped in red and yellow cord)", kind: "sangria", level: "unknown", colour: "#7b1730", note: "Probably sangria, and not great"}
+    - {name: "Thistly Cross fruit cider", kind: "cider", level: "full", colour: "#c98b2c", abv: 4.0}
+    - {name: "Kopparberg Pear", kind: "cider", level: "full", colour: "#c98b2c", quantity: 2}
+    - {name: "Desperados", kind: "tequila-flavoured beer", level: "full", colour: "#dfe9ea", image: desperados}
+
+- category: "Mixers"
+  items:
+    - {name: "Lemonade 2L", use: "lemonade", kind: "lemonade", level: "unknown", colour: "#eef3d8"}
+    - {name: "Tango", kind: "fizzy drink", level: "unknown", colour: "#f08a24"}
+    - {name: "Coca-Cola Zero (multipack box)", use: "cola", kind: "cola", level: "unknown", colour: "#2d1611"}
+    - {name: "Morrisons Yorkshire Vale still water", kind: "water", level: "unknown", colour: "#d9ecf5"}
+    - {name: "Monster energy drink", kind: "energy drink", level: "unknown", colour: "#c9d0d3"}
+
+- category: "Garnishes and jars"
+  items:
+    - {name: "Maraschino cherries", use: "cocktail-cherry", kind: "cocktail cherries", level: "unknown", colour: "#b3122a"}
+    - {name: "Baxters Silverskin Onions", use: "pickled-onion", kind: "pickled onions", level: "most", colour: "#efe9d2"}
+    - {name: "Morrisons gherkins", kind: "gherkins", level: "unknown", colour: "#7f9440"}
+    - {name: "Baxters Baby Beetroot", kind: "pickled beetroot", level: "half", colour: "#6d1238"}

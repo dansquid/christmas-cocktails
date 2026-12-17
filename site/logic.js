@@ -1,0 +1,105 @@
+// Pure functions: what's in stock, what can be made, what to buy.
+export const LEVELS = {
+  full: { text: 'Full', fill: 0.95 },
+  most: { text: 'Plenty left', fill: 0.72 },
+  half: { text: 'About half', fill: 0.5 },
+  low: { text: 'Running low', fill: 0.24 },
+  nearly_empty: { text: 'Nearly empty', fill: 0.08 },
+  unknown: { text: 'In stock', fill: 0.8 },
+  out: { text: 'None', fill: 0 },
+};
+const LOW = new Set(['low', 'nearly_empty']);
+const UNITS = { dash: 'dashes', shot: 'shots', 'bar spoon': 'bar spoons' };
+
+export const uses = (entry) => [entry?.use ?? []].flat();
+
+export function stockByIngredient(inventory) {
+  const stock = new Map();
+  for (const item of inventory.flatMap((c) => c.items)) {
+    if (!item.use || item.level === 'out') continue;
+    stock.set(item.use, [...(stock.get(item.use) ?? []), item]);
+  }
+  return stock;
+}
+
+const bottlesFor = (entry, stock) => uses(entry).flatMap((id) => stock.get(id) ?? []);
+
+export function assess(recipe, stock) {
+  const ingredients = recipe.ingredients.map((entry) => {
+    const bottles = bottlesFor(entry, stock);
+    return {
+      ...entry,
+      bottles,
+      have: bottles.length > 0,
+      low: bottles.length > 0 && bottles.every((b) => LOW.has(b.level)),
+    };
+  });
+  const missing = ingredients.filter((i) => !i.have);
+  const haveGarnish = !recipe.garnish || bottlesFor(recipe.garnish, stock).length > 0;
+  return { ingredients, missing, haveGarnish, canMake: missing.length === 0 };
+}
+
+// Ingredients the recipes need that we don't have, with the drinks each one is for.
+export function shoppingList(recipes, stock, ingredients) {
+  const list = new Map();
+  const add = (entry, recipe, essential) => {
+    if (!entry || bottlesFor(entry, stock).length) return;
+    const id = uses(entry)[0];
+    const row = list.get(id) ?? { id, ...ingredients[id], drinks: [], essential: false };
+    if (!row.drinks.includes(recipe.name)) row.drinks.push(recipe.name);
+    row.essential ||= essential;
+    list.set(id, row);
+  };
+  for (const r of recipes) {
+    r.ingredients.forEach((i) => add(i, r, true));
+    add(r.garnish, r, false);
+  }
+  return [...list.values()].sort(
+    (a, b) => b.essential - a.essential || b.drinks.length - a.drinks.length || a.name.localeCompare(b.name),
+  );
+}
+
+export function measure(amount, unit, servings = 1) {
+  const n = Math.round(amount * servings * 10) / 10;
+  return unit === 'ml' ? `${n}ml` : `${n} ${n === 1 ? unit : (UNITS[unit] ?? unit)}`;
+}
+
+// Returns a list of problems in the data files; empty means all good.
+export function validate({ ingredients, inventory, recipes, credits }, glasses) {
+  const problems = [];
+  const check = (ok, message) => { if (!ok) problems.push(message); };
+  const known = (entry, where) =>
+    uses(entry).forEach((id) => check(id in ingredients, `${where}: unknown ingredient "${id}"`));
+  for (const [id, i] of Object.entries(ingredients)) {
+    check(i?.name, `ingredients: "${id}" has no name`);
+    check(['buy', 'cupboard'].includes(i?.shop), `ingredients: "${id}" needs shop: buy or cupboard`);
+  }
+  const images = new Set(credits.map((c) => c.image));
+  for (const c of inventory) {
+    check(c.category && Array.isArray(c.items), `inventory: a category is missing its name or items`);
+    for (const item of c.items ?? []) {
+      const where = `inventory: ${item.name ?? 'an item with no name'}`;
+      check(item.name, where);
+      check(item.level in LEVELS, `${where}: unknown level "${item.level}"`);
+      check(!item.image || images.has(item.image), `${where}: image "${item.image}" is not in credits.yaml`);
+      known(item, where);
+    }
+  }
+  const ids = new Set();
+  for (const r of recipes) {
+    const where = `recipes: ${r.name ?? r.id}`;
+    check(r.id && r.name && r.tagline, `${where}: needs id, name and tagline`);
+    check(!ids.has(r.id), `${where}: duplicate id`);
+    ids.add(r.id);
+    check(glasses.includes(r.glass), `${where}: unknown glass "${r.glass}"`);
+    check(r.steps?.length, `${where}: no steps`);
+    check(r.ingredients?.length, `${where}: no ingredients`);
+    for (const i of r.ingredients ?? []) {
+      check(uses(i).length, `${where}: an ingredient has no use`);
+      check(typeof i.amount === 'number' && i.unit, `${where}: ${uses(i)[0]} needs a numeric amount and a unit`);
+      known(i, where);
+    }
+    known(r.garnish, where);
+  }
+  return problems;
+}

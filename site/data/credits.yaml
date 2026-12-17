@@ -1,0 +1,85 @@
+# Bottle photos from Wikimedia Commons, cropped and resized.
+- image: passoa
+  title: Passoã bottle.jpg
+  author: Passoã
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  url: https://commons.wikimedia.org/wiki/File:Passo%C3%A3_bottle.jpg
+- image: aperol
+  title: Aperol 003 2026 08 07.jpg
+  author: Friedrich Haag
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  url: https://commons.wikimedia.org/wiki/File:Aperol_003_2026_08_07.jpg
+- image: st-germain
+  title: Bottle of St. Germain Elderflower liqueur.jpg
+  author: Sylvain1972
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  url: https://commons.wikimedia.org/wiki/File:Bottle_of_St._Germain_Elderflower_liqueur.jpg
+- image: desperados
+  title: Desperados original 25cl.jpg
+  author: Samhassert
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  url: https://commons.wikimedia.org/wiki/File:Desperados_original_25cl.jpg
+- image: barbeito
+  title: Madeira Barbeito Medium Dry Colheita-1999 Canteiro - Bottle.jpg
+  author: Origenes.Adamantius
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  url: https://commons.wikimedia.org/wiki/File:Madeira_Barbeito_Medium_Dry_Colheita-1999_Canteiro_-_Bottle.jpg
+- image: martini-rosso
+  title: MartiniBianco&Rosso.JPG
+  author: Metsavend
+  licence: CC BY-SA 2.5
+  licence_url: https://creativecommons.org/licenses/by-sa/2.5
+  url: https://commons.wikimedia.org/wiki/File:MartiniBianco%26Rosso.JPG
+- image: noilly-prat
+  title: Noilly Prat bottle.jpg
+  author: Clément Bucco-Lechat
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  url: https://commons.wikimedia.org/wiki/File:Noilly_Prat_bottle.jpg
+- image: kraken
+  title: The Kraken Black Spiced Rum 01.jpg
+  author: Indrajit Das
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  url: https://commons.wikimedia.org/wiki/File:The_Kraken_Black_Spiced_Rum_01.jpg
+- image: campari
+  title: Bottle of Campari (United States).jpg
+  author: Kenneth C. Zirkel
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  url: https://commons.wikimedia.org/wiki/File:Bottle_of_Campari_(United_States).jpg
+- image: baileys
+  title: Baileys Original Irish Cream Bottle.jpg
+  author: BigBlobfish
+  licence: CC0
+  licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  url: https://commons.wikimedia.org/wiki/File:Baileys_Original_Irish_Cream_Bottle.jpg
+- image: angostura
+  title: Angostura aromatic bitters dD.jpg
+  author: Didier Descouens
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  url: https://commons.wikimedia.org/wiki/File:Angostura_aromatic_bitters_dD.jpg
+- image: cointreau
+  title: Cointreau original v4.jpg
+  author: GaelCate
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  url: https://commons.wikimedia.org/wiki/File:Cointreau_original_v4.jpg
+- image: fernet
+  title: Fernetbranca.jpg
+  author: Didier Descouens
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  url: https://commons.wikimedia.org/wiki/File:Fernetbranca.jpg
+- image: kahlua
+  title: Kahlúa Mexican Coffee Liquor 01.jpg
+  author: Indrajit Das
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  url: https://commons.wikimedia.org/wiki/File:Kahl%C3%BAa_Mexican_Coffee_Liquor_01.jpg

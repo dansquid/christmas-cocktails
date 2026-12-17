@@ -1,0 +1,47 @@
+# Every ingredient a recipe or bottle can refer to.
+# proper: true keeps the capital letter mid-sentence
+# shop: buy      = goes under "Buy"
+#       cupboard = goes under "Check the cupboard" (you may already have it)
+gin: {name: Gin, shop: buy}
+flavoured-gin: {name: Flavoured gin, shop: buy}
+vodka: {name: Vodka, shop: buy}
+blanco-tequila: {name: Blanco tequila, shop: buy}
+whiskey: {name: Bourbon or rye whiskey, shop: buy}
+armagnac: {name: Armagnac or brandy, shop: buy, proper: true}
+rum: {name: Rum, shop: buy}
+spiced-rum: {name: Spiced rum, shop: buy}
+campari: {name: Campari, shop: buy, proper: true}
+aperol: {name: Aperol, shop: buy, proper: true}
+fernet: {name: Fernet-Branca, shop: buy, proper: true}
+rabarbaro: {name: Rabarbaro (rhubarb amaro), shop: buy}
+elderflower-liqueur: {name: Elderflower liqueur, shop: buy}
+coffee-liqueur: {name: Coffee liqueur, shop: buy}
+passion-fruit-liqueur: {name: Passion fruit liqueur, shop: buy}
+peach-schnapps: {name: Peach schnapps, shop: buy}
+apple-liqueur: {name: Sour apple liqueur, shop: buy}
+pastis: {name: Pastis, shop: buy}
+irish-cream: {name: Irish cream, shop: buy, proper: true}
+triple-sec: {name: Triple sec or Cointreau, shop: buy}
+sweet-vermouth: {name: Sweet red vermouth, shop: buy}
+dry-vermouth: {name: Dry vermouth, shop: buy}
+madeira: {name: Madeira, shop: buy, proper: true}
+muscat: {name: Fortified muscat, shop: buy}
+aromatic-bitters: {name: Angostura bitters, shop: buy, proper: true}
+orange-bitters: {name: Orange bitters, shop: buy}
+alcohol-free-gin: {name: Alcohol-free gin, shop: buy}
+alcohol-free-rhubarb-gin: {name: Alcohol-free rhubarb and ginger gin, shop: buy}
+prosecco: {name: Prosecco, shop: buy}
+lemonade: {name: Lemonade, shop: buy}
+cola: {name: Cola, shop: buy}
+lime: {name: Limes, shop: buy}
+lemon: {name: Lemons, shop: buy}
+orange: {name: Oranges, shop: buy}
+passion-fruit: {name: Fresh passion fruit, shop: buy}
+passion-fruit-puree: {name: Passion fruit purée, shop: buy}
+cocktail-cherry: {name: Maraschino cherries, shop: buy}
+pickled-onion: {name: Silverskin onions, shop: buy}
+sugar: {name: White sugar, shop: cupboard, note: "For syrup, stir equal parts sugar and hot water until clear, then cool"}
+maple-syrup: {name: Maple syrup, shop: cupboard}
+vanilla-sugar: {name: Vanilla sugar, shop: cupboard}
+espresso: {name: Espresso coffee and beans, shop: cupboard}
+salt: {name: Salt, shop: cupboard}

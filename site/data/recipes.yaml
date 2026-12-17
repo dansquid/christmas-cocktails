@@ -1,0 +1,199 @@
+# One entry per cocktail. After editing, run: npm run check
+#
+# ingredients:
+#   use:    an ID from ingredients.yaml, or a list of IDs if any of them will do
+#   label:  optional text to show instead of the ingredient's name
+#   amount: a number, so the app can scale it. unit: ml, dash, shot, bar spoon...
+# garnish.use never stops a drink counting as "can make now".
+# glass:  rocks | martini | coupe | highball
+# colour: colour of the drink in its picture
+
+- id: negroni
+  name: Negroni
+  tagline: Bitter, strong and very easy
+  glass: rocks
+  colour: "#c23a1e"
+  ingredients:
+    - {use: gin, amount: 30, unit: ml}
+    - {use: campari, amount: 30, unit: ml}
+    - {use: sweet-vermouth, amount: 30, unit: ml}
+  garnish: {use: orange, text: Half an orange slice}
+  steps:
+    - Fill a chilled short glass with ice.
+    - Pour in the gin, Campari and vermouth.
+    - Stir gently and add the orange.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/negroni/"}
+
+- id: dry-martini
+  name: Dry Martini
+  tagline: Cold, clean and all about the gin
+  glass: martini
+  colour: "#e9e6c8"
+  ingredients:
+    - {use: gin, amount: 60, unit: ml}
+    - {use: dry-vermouth, amount: 10, unit: ml}
+  garnish: {use: lemon, text: A strip of lemon peel, or green olives if you prefer}
+  steps:
+    - Put the gin and vermouth in a mixing glass full of ice cubes.
+    - Stir well until very cold.
+    - Strain into a chilled martini glass.
+    - Squeeze the lemon peel over the top to release its oil.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/dry-martini/"}
+
+- id: espresso-martini
+  name: Espresso Martini
+  tagline: Pudding and coffee in one glass
+  glass: martini
+  colour: "#3b2115"
+  foam: "#d9b98c"
+  ingredients:
+    - {use: vodka, amount: 50, unit: ml}
+    - {use: coffee-liqueur, amount: 30, unit: ml}
+    - {use: sugar, label: Sugar syrup, amount: 10, unit: ml}
+    - {use: espresso, label: Strong espresso, amount: 1, unit: shot}
+  garnish: {use: espresso, text: 3 coffee beans}
+  steps:
+    - Make the espresso.
+    - Put everything in a shaker with plenty of ice.
+    - Shake hard, which is what makes the foam.
+    - Strain into a chilled glass and float the beans on top.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/espresso-martini/"}
+
+- id: pornstar-martini
+  name: Pornstar Martini
+  tagline: Passion fruit, vanilla and a shot of fizz
+  glass: coupe
+  colour: "#f0a02c"
+  foam: "#f8d88c"
+  ingredients:
+    - {use: vodka, amount: 50, unit: ml}
+    - {use: passion-fruit-liqueur, amount: 20, unit: ml}
+    - {use: passion-fruit-puree, amount: 50, unit: ml}
+    - {use: vanilla-sugar, amount: 2, unit: bar spoon}
+    - {use: prosecco, label: "Prosecco, served on the side", amount: 50, unit: ml}
+  garnish: {use: passion-fruit, text: Half a passion fruit}
+  steps:
+    - Put everything except the prosecco in a shaker with ice.
+    - Shake well.
+    - Strain through a fine sieve into a large chilled glass.
+    - Float the passion fruit on top and serve the prosecco in a shot glass alongside.
+  note: The official recipe uses vanilla vodka and champagne. This uses plain vodka and prosecco.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/porn-star-martini/"}
+
+- id: margarita
+  name: Margarita
+  tagline: Sharp, salty and refreshing
+  glass: coupe
+  colour: "#dbe3a0"
+  ingredients:
+    - {use: blanco-tequila, amount: 50, unit: ml}
+    - {use: triple-sec, amount: 20, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
+  garnish: {use: salt, text: Salt around half the rim (optional)}
+  steps:
+    - For a salt rim, wipe half the rim of a chilled glass with lime and dip it in salt.
+    - Shake the tequila, triple sec and lime juice with ice.
+    - Strain into the glass.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/margarita/"}
+
+- id: manhattan
+  name: Manhattan
+  tagline: Rich and warming, one for the fireside
+  glass: coupe
+  colour: "#a3431c"
+  ingredients:
+    - {use: whiskey, amount: 50, unit: ml}
+    - {use: sweet-vermouth, amount: 20, unit: ml}
+    - {use: aromatic-bitters, amount: 1, unit: dash}
+  garnish: {use: cocktail-cherry, text: A maraschino cherry}
+  steps:
+    - Put everything in a mixing glass full of ice cubes.
+    - Stir well until very cold.
+    - Strain into a chilled glass and drop in the cherry.
+  note: Traditionally made with rye. Bourbon makes it a little sweeter.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/manhattan/"}
+
+- id: hanky-panky
+  name: Hanky Panky
+  tagline: A gin Manhattan with a minty, herbal kick
+  glass: coupe
+  colour: "#8f2f1a"
+  ingredients:
+    - {use: gin, amount: 45, unit: ml}
+    - {use: sweet-vermouth, amount: 45, unit: ml}
+    - {use: fernet, amount: 7.5, unit: ml}
+  garnish: {use: orange, text: A strip of orange zest}
+  steps:
+    - Put everything in a mixing glass full of ice cubes.
+    - Stir well until very cold.
+    - Strain into a chilled glass and add the orange zest.
+  source: {name: IBA, url: "https://iba-world.com/iba-cocktail/hanky-panky/"}
+
+- id: toronto
+  name: Toronto
+  tagline: An Old Fashioned with a bitter streak
+  glass: coupe
+  colour: "#9a4a18"
+  ingredients:
+    - {use: whiskey, amount: 52.5, unit: ml}
+    - {use: fernet, amount: 7.5, unit: ml}
+    - {use: [sugar, maple-syrup], label: Maple syrup or sugar syrup, amount: 7.5, unit: ml}
+    - {use: aromatic-bitters, amount: 1, unit: dash}
+  garnish: {use: cocktail-cherry, text: "A squeeze of orange zest over the top, then a maraschino cherry"}
+  steps:
+    - Stir everything with ice until very cold.
+    - Strain into a chilled glass.
+    - Squeeze the orange zest over the drink, discard it, and add the cherry.
+  note: The original uses Canadian whisky and maple syrup. Bourbon and plain sugar syrup also work.
+  source: {name: "Difford's Guide", url: "https://www.diffordsguide.com/cocktails/recipe/3442/toronto-cocktail"}
+
+- id: rhubarb-negroni
+  name: Rhubarb Negroni
+  tagline: A Negroni with a smoky rhubarb twist
+  glass: rocks
+  colour: "#a8281c"
+  ingredients:
+    - {use: gin, amount: 30, unit: ml}
+    - {use: campari, amount: 30, unit: ml}
+    - {use: rabarbaro, amount: 15, unit: ml}
+    - {use: sweet-vermouth, amount: 15, unit: ml}
+  garnish: {use: orange, text: A strip of orange zest}
+  steps:
+    - Stir everything with ice until cold.
+    - Strain into a chilled short glass.
+    - Squeeze the orange zest over the top and drop it in.
+  source: {name: "Difford's Guide", url: "https://www.diffordsguide.com/cocktails/recipe/4229/rhubarb-negroni"}
+
+- id: rhubarb-ginger-fizz
+  name: Rhubarb & Ginger Fizz
+  tagline: Long, pink and fine for drivers
+  alcohol_free: true
+  glass: highball
+  colour: "#e58a9a"
+  ingredients:
+    - {use: alcohol-free-rhubarb-gin, amount: 50, unit: ml}
+    - {use: lemon, label: Fresh lemon juice, amount: 15, unit: ml}
+    - {use: lemonade, amount: 125, unit: ml}
+  garnish: {use: lemon, text: A slice of lemon}
+  steps:
+    - Fill a tall glass with ice.
+    - Pour in the alcohol-free gin and lemon juice.
+    - Top up with lemonade, stir once and add the lemon slice.
+  note: Our own recipe rather than a classic, so adjust it to taste.
+
+- id: passion-fruit-cooler
+  name: Passion Fruit Cooler
+  tagline: Sunny, fruity and good for all ages
+  alcohol_free: true
+  glass: highball
+  colour: "#f3b13e"
+  ingredients:
+    - {use: passion-fruit-puree, amount: 50, unit: ml}
+    - {use: lime, label: Fresh lime juice, amount: 10, unit: ml}
+    - {use: lemonade, amount: 125, unit: ml}
+  garnish: {use: passion-fruit, text: Half a passion fruit}
+  steps:
+    - Fill a tall glass with crushed ice.
+    - Add the passion fruit purée and lime juice.
+    - Top up with lemonade, stir gently and add the passion fruit.
+  note: Our own recipe rather than a classic, so adjust it to taste.
