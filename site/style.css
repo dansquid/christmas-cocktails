@@ -129,3 +129,5 @@ button.add.wide { width: 100%; margin-top: .45rem; }
 .shopping li { display: flex; align-items: flex-start; }
 .shopping li label { flex: 1; }
 button.remove { flex: none; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+.suggestions li { align-items: center; gap: .6rem; padding: .7rem 0; }
+.suggestion { flex: 1; }

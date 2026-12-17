@@ -76,7 +76,7 @@ function results() {
     .sort((a, b) => b.s - a.s || a.m - b.m || a.r.name.localeCompare(b.r.name))
     .map(({ r }) => r);
   return `<p class="count" aria-live="polite">${found.length} drink${found.length === 1 ? '' : 's'}</p>
-    ${found.length ? `<ul class="cards">${found.map(card).join('')}</ul>` : '<p class="muted">Nothing matches. Try taking off a filter.</p>'}`;
+    ${found.length ? `<ul class="cards">${found.map(card).join('')}</ul>` : (filters.stars && !data.recipes.some((r) => stars(r)) ? '<p class="muted">No drink has a star yet. Pick All, then open a drink and star it.</p>' : '<p class="muted">Nothing matches. Try taking off a filter.</p>')}`;
 }
 
 // Read the filter form after any change and redraw just the list.
@@ -135,33 +135,40 @@ function drink(recipe) {
     ${recipe.source ? `<p class="foot">Recipe from <a href="${esc(recipe.source.url)}" target="_blank" rel="noopener">${esc(recipe.source.name)}</a></p>` : ''}`;
 }
 
+// The list is only what someone has added, so everything on it can come off again.
+// What the starred drinks need is suggested underneath.
 function shopping() {
   const starred = data.recipes.filter((r) => stars(r) > 0);
-  const list = shoppingList(starred, stock, data.ingredients);
-  for (const [key, name] of Object.entries(live.extra)) {
-    const row = list.find((i) => i.id === key);
-    if (row) row.byHand = true;
-    else list.push({ id: key, name, shop: data.ingredients[key]?.shop ?? 'buy', drinks: [], low: [], byHand: true });
-  }
+  const needed = shoppingList(starred, stock, data.ingredients);
+  const list = Object.entries(live.extra).map(([key, name]) => ({
+    ...(needed.find((i) => i.id === key) ?? { drinks: [], low: [] }), id: key, name, shop: data.ingredients[key]?.shop ?? 'buy',
+  }));
+  const suggestions = needed.filter((i) => live.extra[i.id] === undefined);
   const why = (i) => [
     i.low.length ? `Top up: ${esc(join(i.low))} running low.` : '',
-    i.drinks.length ? `${i.essential ? 'For' : 'Garnish for'} ${esc(join(i.drinks))}.` : 'Added by hand.',
+    i.drinks.length ? `${i.essential ? 'For' : 'Garnish for'} ${esc(join(i.drinks))}.` : '',
     i.note ? esc(i.note) : '',
   ].filter(Boolean).join(' ');
   const row = (i) => `<li><label><input type="checkbox" data-tick="${i.id}" ${live.ticks[i.id] ? 'checked' : ''} ${live.user ? '' : 'disabled'}>
       <span><span class="item">${esc(i.name)}</span><small>${why(i)}</small></span></label>
-      ${i.byHand && !i.drinks.length && live.user ? `<button type="button" class="remove" data-remove="${i.id}" aria-label="Take ${esc(i.name)} off the list">×</button>` : ''}</li>`;
+      ${live.user ? `<button type="button" class="remove" data-remove="${i.id}" aria-label="Take ${esc(i.name)} off the list">×</button>` : ''}</li>`;
+  const suggestion = (i) => `<li><span class="suggestion"><span class="item">${esc(i.name)}</span><small>${why(i)}</small></span>
+      ${live.user ? `<button type="button" class="add" data-add="${i.id}" aria-label="Add ${esc(i.name)} to the list">+ Add</button>` : ''}</li>`;
   const group = (title, shop) => {
     const items = list.filter((i) => i.shop === shop);
     return items.length ? `<h2>${title}</h2><ul class="shopping">${items.map(row).join('')}</ul>` : '';
   };
-  const ticked = Object.keys(live.ticks).length;
+  const ticked = Object.keys(live.ticks).filter((k) => live.extra[k] !== undefined).length;
   return `<h1>Shopping</h1>
-    <p class="muted">For the drinks with a star, plus anything added by hand.</p>
-    ${list.length ? '' : '<p>We have everything we need.</p>'}
-    ${account(list.length ? 'tick things off' : 'make changes')}
-    ${group('Buy', 'buy')}${group('Check the cupboard', 'cupboard')}
+    ${account('change the list')}
+    ${list.length ? `${group('Buy', 'buy')}${group('Check the cupboard', 'cupboard')}`
+      : '<p class="muted">Nothing on the list. Add things from the suggestions below, from a drink, or from Our bar.</p>'}
     ${live.user && ticked ? `<p><button type="button" class="link" data-clear-ticked>Clear the ${ticked} ticked item${ticked === 1 ? '' : 's'}</button></p>` : ''}
+    ${suggestions.length ? `<h2>Suggestions</h2>
+      <p class="muted">What the starred drinks need, or are running low on.
+        ${live.user && suggestions.length > 1 ? '<button type="button" class="link" data-add-all>Add all of them</button>' : ''}</p>
+      <ul class="shopping suggestions">${suggestions.map(suggestion).join('')}</ul>`
+      : starred.length ? '' : '<p class="muted">Star some drinks and what they need will be suggested here.</p>'}
     <p class="foot">Got it home? Change its level on <a href="#/bar">Our bar</a>.</p>`;
 }
 
@@ -250,6 +257,11 @@ main.addEventListener('click', (e) => {
     return;
   }
   if (d.remove) { removeExtra(d.remove); return; }
+  if ('addAll' in d) {
+    const starred = data.recipes.filter((r) => stars(r) > 0);
+    for (const i of shoppingList(starred, stock, data.ingredients)) if (live.extra[i.id] === undefined) addExtra(i.id, i.name);
+    return;
+  }
   if ('clearTicked' in d) { clearTicked(); return; }
   if (d.unpick) { filters.ingredients = filters.ingredients.filter((id) => id !== d.unpick); saveFilters(); render(); return; }
   if ('reset' in d) { filters = { ...DEFAULT_FILTERS, avail: [...DEFAULT_FILTERS.avail], ingredients: [] }; saveFilters(); render(); return; }
