@@ -1,10 +1,10 @@
 // Network first, so stock changes show up; the saved copy is used offline or on slow wifi.
-const CACHE = 'cocktails-v1';
+const CACHE = 'cocktails-v2';
 const FILES = ['./', 'app.js', 'logic.js', 'art.js', 'store.js', 'style.css', 'manifest.webmanifest',
   'vendor/js-yaml.mjs', 'vendor/fraunces.woff2', 'icons/icon-192.png', 'icons/icon.svg',
   'data/ingredients.yaml', 'data/inventory.yaml', 'data/recipes.yaml', 'data/credits.yaml',
-  ...['angostura', 'aperol', 'baileys', 'barbeito', 'campari', 'cointreau', 'desperados', 'fernet', 'kahlua',
-    'kraken', 'martini-rosso', 'noilly-prat', 'passoa', 'st-germain'].map((n) => `img/bottles/${n}.webp`)];
+  ...['angostura', 'aperol', 'baileys', 'barbeito', 'campari', 'desperados', 'fernet', 'kahlua',
+    'martini-rosso', 'noilly-prat', 'passoa', 'st-germain'].map((n) => `img/bottles/${n}.webp`)];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

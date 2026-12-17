@@ -10,7 +10,6 @@
 
 - category: Fresh, fizz and basics
   items:
-    - {name: "Triple sec or Cointreau", use: triple-sec, level: out, colour: "#f0a24a", image: cointreau}
     - {name: "Prosecco", use: prosecco, level: out, colour: "#ecdf9c"}
     - {name: "Limes", use: lime, level: out, colour: "#7fb03a"}
     - {name: "Lemons", use: lemon, level: out, colour: "#f0d23c"}
@@ -25,43 +24,51 @@
 
 - category: "Spirits"
   items:
-    - {name: "Goat Scottish Oat Vodka", use: "vodka", kind: "vodka", level: "half", colour: "#e8eef0", size_ml: 700}
-    - {name: "Edinburgh Gin The Classic", use: "gin", kind: "gin", level: "unknown", colour: "#cfe3df"}
+    - {name: "Goat Scottish Oat Vodka", use: "vodka", kind: "vodka", level: "half", colour: "#e8eef0", abv: 40, size_ml: 700}
+    - {name: "Edinburgh Gin The Classic", use: "gin", kind: "gin", level: "low", colour: "#cfe3df"}
     - {name: "Newbold London Dry Gin", use: "gin", kind: "gin", level: "unknown", colour: "#cfe3df", abv: 40, size_ml: 700}
-    - {name: "Tarquin's Cornish Gin (blue wax)", use: "gin", kind: "gin", level: "unknown", colour: "#cfe3df"}
-    - {name: "Tarquin's pink/fruit gin (white wax)", use: "flavoured-gin", kind: "flavoured gin", level: "low", colour: "#cfe3df"}
-    - {name: "Olmeca Altos Plata", use: "blanco-tequila", kind: "blanco tequila", level: "unknown", colour: "#dfe9ea", abv: 38, size_ml: 700}
-    - {name: "Woodford Reserve Double Oaked", use: "whiskey", kind: "bourbon", level: "most", colour: "#9a4a18", abv: 43.2, size_ml: 700}
-    - {name: "Armagnac VSOP", use: "armagnac", kind: "armagnac", level: "low", colour: "#b5651d"}
-    - {name: "Old Hopking rum", use: "rum", kind: "rum", level: "most", colour: "#a85a20"}
+    - {name: "Tarquin's Dry Gin, Wild Blossom (Rick Stein edition)", use: "gin", kind: "gin", level: "half", colour: "#cfe3df"}
+    - {name: "Tarquin's Rhubarb and Raspberry Gin", use: "flavoured-gin", kind: "flavoured gin", level: "low", colour: "#f2d6c4"}
+    - {name: "Aquine berry gin liqueur", use: "flavoured-gin", kind: "gin liqueur", level: "low", colour: "#d9566b"}
+    - {name: "Olmeca Altos Plata", use: "blanco-tequila", kind: "blanco tequila", level: "full", colour: "#dfe9ea", abv: 38, size_ml: 700}
+    - {name: "Woodford Reserve Double Oaked", use: "whiskey", kind: "bourbon", level: "half", colour: "#9a4a18", abv: 43.2, size_ml: 700}
+    - {name: "Jura 10 Year Old", kind: "single malt Scotch", level: "full", colour: "#c98a2c", abv: 40, size_ml: 700}
+    - {name: "Jura Caribbean Rum Cask", kind: "single malt Scotch", level: "most", colour: "#c98a2c", abv: 40, size_ml: 700}
+    - {name: "Le Marque VSOP Armagnac, 6 years", use: "armagnac", kind: "armagnac", level: "half", colour: "#d6a24e", size_ml: 700}
+    - {name: "Grappa Nonino Riserva Antica Cuvée", kind: "grappa", level: "low", colour: "#e0b860"}
+    - {name: "Old Hopking Spiced Gold", use: "spiced-rum", kind: "spiced rum-style spirit", level: "most", colour: "#a85a20"}
     - {name: "Captain Morgan", use: "rum", kind: "rum", level: "unknown", colour: "#a85a20"}
-    - {name: "Kraken Black Spiced Rum (original)", use: "spiced-rum", kind: "spiced rum", level: "unknown", colour: "#4a2412", image: kraken}
+    - {name: "Kraken Roast Coffee", use: "spiced-rum", kind: "coffee spiced rum", level: "full", colour: "#2b1710", abv: 40, size_ml: 700}
     - {name: "Kraken Black Cherry & Madagascan Vanilla", use: "spiced-rum", kind: "flavoured spiced rum", level: "low", colour: "#4a2412", abv: 40, size_ml: 700}
-    - {name: "Kraken Dark Caramel & Cornish Sea Salt", use: "spiced-rum", kind: "flavoured spiced rum", level: "low", colour: "#4a2412", abv: 40, size_ml: 700}
+    - {name: "Kraken Dark Caramel & Cornish Sea Salt", use: "spiced-rum", kind: "flavoured spiced rum", level: "half", colour: "#4a2412", abv: 40, size_ml: 700}
 
 - category: "Liqueurs and amari"
   items:
     - {name: "Campari", use: "campari", kind: "bitter aperitivo", level: "most", colour: "#d0381f", size_ml: 700, image: campari}
     - {name: "Aperol", use: "aperol", kind: "bitter aperitivo", level: "low", colour: "#d0381f", image: aperol}
     - {name: "Fernet-Branca", use: "fernet", kind: "amaro", level: "most", colour: "#2a1a12", image: fernet}
-    - {name: "Bergia Rabarbaro", use: "rabarbaro", kind: "rhubarb amaro", level: "unknown", colour: "#2a1a12"}
+    - {name: "Bergia Rabarbaro", use: "rabarbaro", kind: "rhubarb amaro", level: "most", colour: "#2a1a12"}
+    - {name: "M&S Triple Sec", use: "triple-sec", kind: "orange liqueur", level: "low", colour: "#f0a24a", abv: 40, size_ml: 500}
     - {name: "St-Germain", use: "elderflower-liqueur", kind: "elderflower liqueur", level: "nearly_empty", colour: "#e9e2a8", abv: 20, size_ml: 500, image: st-germain}
-    - {name: "Kahlúa", use: "coffee-liqueur", kind: "coffee liqueur", level: "unknown", colour: "#2b1710", image: kahlua}
-    - {name: "Meukow Xpresso", use: "coffee-liqueur", kind: "coffee cognac liqueur", level: "unknown", colour: "#2b1710"}
-    - {name: "Passoã", use: "passion-fruit-liqueur", kind: "passion fruit liqueur", level: "unknown", colour: "#b3243f", image: passoa}
-    - {name: "Angels Peach Schnapps", use: "peach-schnapps", kind: "peach schnapps", level: "unknown", colour: "#f2c79a", abv: 15, size_ml: 700}
+    - {name: "Kahlúa", use: "coffee-liqueur", kind: "coffee liqueur", level: "full", colour: "#2b1710", image: kahlua}
+    - {name: "Meukow Xpresso", use: "coffee-liqueur", kind: "coffee cognac liqueur", level: "low", colour: "#2b1710"}
+    - {name: "Passoã", use: "passion-fruit-liqueur", kind: "passion fruit liqueur", level: "low", colour: "#b3243f", image: passoa}
+    - {name: "Angels Peach Schnapps", use: "peach-schnapps", kind: "peach schnapps", level: "nearly_empty", colour: "#f2c79a", abv: 15, size_ml: 700}
     - {name: "Sourz Apple", use: "apple-liqueur", kind: "sour apple liqueur", level: "low", colour: "#5aa532", size_ml: 700}
-    - {name: "Pastis de Marseille", use: "pastis", kind: "pastis", level: "unknown", colour: "#b9b04a", abv: 45, size_ml: 500}
-    - {name: "Baileys Original", use: "irish-cream", kind: "irish cream", level: "unknown", colour: "#c9a27e", note: "Check the best-before date", image: baileys}
+    - {name: "Canyero Salted Caramel", kind: "rum liqueur", level: "low", colour: "#e0b040", abv: 20, size_ml: 700}
+    - {name: "Sainte Espérance Mangue Ananas", kind: "mango and pineapple rum liqueur", level: "nearly_empty", colour: "#b86a2a", abv: 30, size_ml: 500}
+    - {name: "Skinos Mastiha", kind: "mastiha liqueur", level: "low", colour: "#eef0ea"}
+    - {name: "Pastis de Marseille", use: "pastis", kind: "pastis", level: "half", colour: "#b9b04a", abv: 45, size_ml: 500}
+    - {name: "Baileys Original", use: "irish-cream", kind: "irish cream", level: "full", colour: "#c9a27e", note: "Check the best-before date", image: baileys}
     - {name: "Baileys Chocolat Luxe", use: "irish-cream", kind: "chocolate irish cream", level: "unknown", colour: "#c9a27e", note: "Check the best-before date"}
     - {name: "Baileys Almande", use: "irish-cream", kind: "almond cream liqueur", level: "unknown", colour: "#c9a27e", note: "Check the best-before date"}
 
 - category: "Vermouth and fortified wine"
   items:
     - {name: "Martini Rosso", use: "sweet-vermouth", kind: "sweet vermouth", level: "most", colour: "#6e1f16", abv: 15, size_ml: 750, image: martini-rosso}
-    - {name: "Noilly Prat", use: "dry-vermouth", kind: "dry vermouth", level: "unknown", colour: "#dcd38f", image: noilly-prat}
-    - {name: "Barbeito Madeira", use: "madeira", kind: "madeira", level: "unknown", colour: "#8a3d17", image: barbeito}
-    - {name: "Chambers Rosemary Vineyards Muscat", use: "muscat", kind: "fortified muscat", level: "unknown", colour: "#7a3a1c"}
+    - {name: "Noilly Prat", use: "dry-vermouth", kind: "dry vermouth", level: "half", colour: "#dcd38f", size_ml: 750, image: noilly-prat}
+    - {name: "Barbeito Rainwater Reserva Madeira", use: "madeira", kind: "medium dry madeira", level: "nearly_empty", colour: "#8a3d17", image: barbeito}
+    - {name: "Chambers Rosewood Vineyards Rutherglen Muscat", use: "muscat", kind: "fortified muscat", level: "low", colour: "#7a3a1c", size_ml: 375}
 
 - category: "Bitters"
   items:
@@ -84,6 +91,7 @@
 
 - category: "Mixers"
   items:
+    - {name: "Fever-Tree Refreshingly Light Indian Tonic", kind: "tonic water", level: "full", colour: "#e4eef0"}
     - {name: "Lemonade 2L", use: "lemonade", kind: "lemonade", level: "unknown", colour: "#eef3d8"}
     - {name: "Tango", kind: "fizzy drink", level: "unknown", colour: "#f08a24"}
     - {name: "Coca-Cola Zero (multipack box)", use: "cola", kind: "cola", level: "unknown", colour: "#2d1611"}
