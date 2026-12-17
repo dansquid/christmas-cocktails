@@ -1,6 +1,6 @@
 # What is in the house. This is the file to edit when something runs out or gets bought.
 #
-# level: full | most | half | low | nearly_empty | unknown | out
+# level: unopened | full | most | half | low | nearly_empty | unknown | out
 #   out     = we don't have it. Drinks that need it drop off "Can make now",
 #             and it goes on the shopping list if a recipe uses it.
 #   unknown = we have it, but haven't checked how much is left.
@@ -57,7 +57,7 @@
     - {name: "Sainte Espérance Mangue Ananas", kind: "mango and pineapple rum liqueur", level: "nearly_empty", colour: "#b86a2a", abv: 30, size_ml: 500, image: sainte-esperance}
     - {name: "Skinos Mastiha", kind: "mastiha liqueur", level: "low", colour: "#eef0ea", image: skinos}
     - {name: "Pastis de Marseille", use: "pastis", kind: "pastis", level: "half", colour: "#b9b04a", abv: 45, size_ml: 500, image: pastis}
-    - {name: "Baileys Original", use: "irish-cream", kind: "irish cream", level: "full", colour: "#c9a27e", note: "Check the best-before date", image: baileys}
+    - {name: "Baileys Original", use: "irish-cream", kind: "irish cream", level: "unopened", colour: "#c9a27e", image: baileys}
 
 - category: "Vermouth and fortified wine"
   items:

@@ -1,5 +1,6 @@
 // Pure functions: what's in stock, what can be made, what to buy.
 export const LEVELS = {
+  unopened: { text: 'Unopened', fill: 1 },
   full: { text: 'Full', fill: 0.95 },
   most: { text: 'Plenty left', fill: 0.72 },
   half: { text: 'About half', fill: 0.5 },
