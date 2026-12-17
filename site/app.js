@@ -267,7 +267,7 @@ main.addEventListener('change', (e) => {
   if (tick) setTick(tick, e.target.checked);
   if (level) setLevel(level, e.target.value);
 });
-addEventListener('hashchange', () => { if (!data) return; servings = 1; render(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
+addEventListener('hashchange', () => { if (!data) return; servings = 1; live.error = ''; render(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
 
 async function start() {
   const names = ['ingredients', 'inventory', 'recipes', 'credits'];
