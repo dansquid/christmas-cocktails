@@ -1,29 +1,41 @@
 # Christmas Cocktails
 
-A small phone app showing which cocktails we can make, how to make them, and what to buy.
+A small phone app for the family: which cocktails we can make, how to make them, what's in the bar, and what to buy.
 
 **Live:** https://dansquid.github.io/christmas-cocktails/
 
-## Updating it
+## What's in it
 
-Everything lives in `site/data/`. Edit a file on GitHub and commit. The site updates a minute or two later, and a file with a mistake in it won't go live.
+- **Cocktails:** 131 drinks: the IBA official list, the 11 we started with, and 25 chosen to use what's in our bar. Filter by stars, by whether we can make it (can make, missing 1, missing 2+), by name, and by ingredient (a drink must contain every ingredient picked). It opens on starred drinks we can make.
+- **A drink's page:** ingredients scaled for 1, 2 or 4 drinks, which bottle to use, the method, a star button, and buttons to add what's missing, or any single ingredient, to the shopping list.
+- **Shopping:** what someone has added, with a tick box and a remove button for each. Below it, suggestions: what the starred drinks need or are running low on.
+- **Our bar:** every bottle with a picture and a ten-bar level gauge. Signed in, you can change a level or add a bottle to the shopping list.
 
-- `inventory.yaml`: what we have. Stock levels are normally changed in the app instead: sign in with Google on Our bar (see `firebase/README.md`). Add new bottles here.
+## Two kinds of data
+
+**Shared and live (Firebase):** stock levels, stars, the shopping list and ticks. Anyone can view; changing anything needs a Google sign-in (any Google account). Changes show on every phone within a second or two. See `firebase/README.md`.
+
+**In this repo (`site/data/`):** edit on GitHub and commit. The site updates a minute or two later, and a file with a mistake in it won't go live.
+
 - `recipes.yaml`: the cocktails.
-- `ingredients.yaml`: the list of ingredients that the other two refer to.
+- `ingredients.yaml`: every ingredient a recipe or bottle can refer to. `alcohol: true` puts it under the spirits filter; `shop: cupboard` lists it under "Check the cupboard".
+- `inventory.yaml`: the bottles we own, with names, pictures and starting levels. Levels changed in the app win over the levels here. Add new bottles here. A bottle's level in the app is keyed by its name, so renaming a bottle here loses the level set in the app.
+- `credits.yaml`: credits for any picture that needs one (none at the moment).
 
-The shopping list is worked out from the recipes and the inventory, so there's nothing to edit. Anything a drink needs where every bottle is `low` or `nearly_empty` goes on it as a top-up, so there's enough for three or four drinks.
+Bottle pictures go in `site/img/bottles/` as `.webp`, about 480 pixels tall. Point at one with `image: name` (without `.webp`) in `inventory.yaml`. Remove the location data from your own photos first.
 
-Bottle photos go in `site/img/bottles/` as `.webp`, about 480 pixels tall. Point at one with `image: name` (without `.webp`) in `inventory.yaml`. Remove the location data from your own photos before adding them.
+## Levels
+
+`unopened | full | most | half | low | nearly_empty | unknown | out`. `unknown` means we have it but haven't checked. `out` hides it from Our bar (unless you're signed in) and counts as missing. Anything a starred drink needs where every bottle is `low` or `nearly_empty` is suggested as a top-up, so there's enough for three or four drinks.
 
 ## Running it locally
 
     npm start        # http://localhost:8321
     npm run check    # look for mistakes in the data
-    npm test
+    npm test         # unit tests for the stock, filter and shopping logic
 
-There is no build step and nothing to install.
+There is no build step and nothing to install. Sign-in works locally on `localhost`.
 
 ## Credits
 
-Bottle pictures are mostly from shop websites; the pastis and the cherries are our own. Any photo that needs a credit goes in `site/data/credits.yaml`. Recipe sources are linked from each recipe.
+Bottle pictures are mostly product pictures from shop websites; the pastis and the cherries are our own photos. Recipes link to their sources (mostly the IBA and Difford's Guide).
