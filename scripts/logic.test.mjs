@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { alcoholicSection, assess, cleanItem, extraName, extraNote, filterRecipes, itemId, measure, ownId, shoppingList, starCount, stockByIngredient, validate, withLevels, withOwnItems } from '../site/logic.js';
+import { alcoholicSection, assess, whatToBuyNext, cleanItem, extraName, extraNote, filterRecipes, itemId, measure, ownId, shoppingList, starCount, stockByIngredient, validate, withLevels, withOwnItems } from '../site/logic.js';
 
 const ingredients = { gin: { name: 'Gin', shop: 'buy' }, lime: { name: 'Limes', shop: 'buy' }, sugar: { name: 'Sugar', shop: 'cupboard' }, maple: { name: 'Maple', shop: 'cupboard' } };
 const bar = (levels) => stockByIngredient([{ category: 'x', items: Object.entries(levels).map(([use, level]) => ({ name: use, use, level })) }]);
@@ -85,4 +85,12 @@ test('the add form is tidied and checked', () => {
   assert.equal(cleanItem({ name: 'X', use: 'limes' }, ingredients).item.use, 'lime');
   assert.equal(cleanItem({ name: 'Cola', abv: '5' }, ingredients).item.abv, undefined);
   assert.equal(cleanItem({ name: '', use: 'unicorn', alcohol: true, abv: '200' }, ingredients).problems.length, 3);
+});
+test('what to buy next: drinks each missing ingredient would let us make', () => {
+  const g = { ...r, id: 'g', name: 'G', ingredients: [{ use: 'gin', amount: 1, unit: 'ml' }] };
+  const gs = { ...r, id: 'gs', name: 'GS' }; // gin, and sugar or maple
+  const rows = whatToBuyNext([g, gs], bar({ lime: 'full' }));
+  const view = rows.map((x) => [x.id, x.enables.map((d) => d.id), x.partly.map((d) => d.id)]);
+  assert.deepEqual(view, [['gin', ['g'], ['gs']], ['maple', [], ['gs']], ['sugar', [], ['gs']]]);
+  assert.deepEqual(whatToBuyNext([gs], bar({ gin: 'full' })).map((x) => [x.id, x.enables.length]), [['maple', 1], ['sugar', 1]]);
 });

@@ -161,3 +161,16 @@ button.danger { color: var(--berry); }
 .shopping .row-actions .link { margin-right: .3rem; font-size: .9375rem; }
 .thumb { flex: none; width: 2.6rem; height: 2.6rem; object-fit: cover; border-radius: 8px; }
 .bottles .edit { margin-top: .4rem; font-size: .9375rem; }
+
+/* What to buy next */
+.onward { display: inline-block; margin-top: 1.2rem; }
+.onward::after { content: ' ›'; }
+.next-filter { margin: .8rem 0 .2rem; }
+.next-filter fieldset { border: 0; margin: 0; padding: 0; }
+.next-filter legend { padding: 0; margin-bottom: .35rem; color: var(--muted); font-size: .9375rem; }
+.next li { display: flex; align-items: flex-start; gap: .8rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+.next-count { flex: 0 0 2.6rem; font-family: Fraunces, Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1.2; color: var(--brass); text-align: right; font-variant-numeric: tabular-nums; }
+.next-text { flex: 1; min-width: 0; }
+.next .item { font-size: 1.125rem; }
+.next details summary { cursor: pointer; color: var(--muted); font-size: .875rem; margin-top: .2rem; }
+.next .stars { font-size: .8em; }

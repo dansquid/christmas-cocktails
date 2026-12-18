@@ -9,7 +9,7 @@ read `notes/session-notes.md` at the start of a session.
 ## How it's built
 
 - Static site in `site/`, no build step: plain HTML, CSS and ES modules. Hash routing
-  (`#/`, `#/drink/<id>`, `#/shopping`, `#/bar`, `#/credits`). Vendored `site/vendor/js-yaml.mjs`
+  (`#/`, `#/drink/<id>`, `#/shopping`, `#/shopping/next`, `#/bar`, `#/credits`). Vendored `site/vendor/js-yaml.mjs`
   and the Fraunces font. PWA manifest and a network-first service worker (`site/sw.js`).
 - `site/app.js`: all the screens and event handling. `site/add.js`: the "Add something" form
   (add to the bar or the list, edit, Got it). `site/logic.js`: pure functions (stock,

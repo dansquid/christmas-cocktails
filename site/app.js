@@ -1,5 +1,5 @@
 import { load } from './vendor/js-yaml.mjs';
-import { LEVELS, assess, availability, extraName, extraNote, filterRecipes, ingredientIds, itemId, measure, shoppingList, starCount, stockByIngredient, uses, validate, withLevels, withOwnItems } from './logic.js';
+import { LEVELS, assess, availability, extraName, extraNote, filterRecipes, ingredientIds, itemId, measure, shoppingList, starCount, stockByIngredient, uses, validate, whatToBuyNext, withLevels, withOwnItems } from './logic.js';
 import { GLASS_IDS, glass, glassName, stockPicture } from './art.js';
 import { addExtra, clearTicked, connect, live, photo, removeExtra, setLevel, setTick, signIn, signOut, toggleStar } from './live.js';
 import { openAdd } from './add.js';
@@ -175,7 +175,36 @@ function shopping() {
         ${live.user && suggestions.length > 1 ? '<button type="button" class="link" data-add-all>Add all of them</button>' : ''}</p>
       <ul class="shopping suggestions">${suggestions.map(suggestion).join('')}</ul>`
       : starred.length ? '' : '<p class="muted">Star some drinks and what they need will be suggested here.</p>'}
+    <p><a class="onward" href="#/shopping/next">What would one more thing let us make?</a></p>
     <p class="foot">Got it home? Tap Got it, or change its level on <a href="#/bar">Our bar</a>.</p>`;
+}
+
+// Everything we don't have, by how many more drinks it would let us make.
+let nextKind = 'all';
+function buyNext() {
+  const all = whatToBuyNext(data.recipes, stock).filter((x) => data.ingredients[x.id]);
+  const rows = all.filter((x) => nextKind === 'all' || !!data.ingredients[x.id].alcohol === (nextKind === 'alcohol'));
+  const drinkLink = (d) => `<a href="#/drink/${d.id}">${esc(d.name)}</a>${stars(d) ? ` ${starText(stars(d))}` : ''}`;
+  const byStars = (list) => [...list].sort((a, b) => stars(b) - stars(a) || a.name.localeCompare(b.name));
+  const row = (x) => {
+    const name = data.ingredients[x.id].name;
+    const n = x.enables.length;
+    return `<li><span class="next-count" aria-hidden="true">${n ? `+${n}` : '–'}</span>
+      <span class="next-text"><span class="item">${esc(name)}</span>
+        <small>${n ? `Lets us make ${n === 1 ? 'one more drink' : `${n} more drinks`}: ${byStars(x.enables).map(drinkLink).join(', ')}.` : "Doesn't make anything on its own."}</small>
+        ${x.partly.length ? `<details><summary>Also in ${x.partly.length} drink${x.partly.length === 1 ? '' : 's'} that need${x.partly.length === 1 ? 's' : ''} more</summary>
+          <small>${byStars(x.partly).map(drinkLink).join(', ')}.</small></details>` : ''}</span>
+      ${live.user ? (live.extra[x.id] !== undefined ? '<span class="added">On the list</span>'
+        : `<button type="button" class="add" data-add="${x.id}" aria-label="Add ${esc(name)} to the shopping list">+ List</button>`) : ''}</li>`;
+  };
+  const chip = (v, l) => `<label class="chip"><input type="radio" name="next-kind" value="${v}" ${nextKind === v ? 'checked' : ''}><span>${l}</span></label>`;
+  return `<a class="back" href="#/shopping">Shopping</a><h1>What to buy next</h1>
+    <p class="muted">Everything we don't have, by how many more drinks it would let us make on its own. Starred drinks come first.</p>
+    ${live.error ? `<p class="error" role="alert">${esc(live.error)}</p>` : ''}
+    <form class="next-filter"><fieldset><legend>Show</legend><div class="chips">
+      ${chip('all', 'Everything')}${chip('alcohol', 'Alcoholic')}${chip('other', 'Not alcoholic')}</div></fieldset></form>
+    <p class="count" aria-live="polite">${rows.length} ingredient${rows.length === 1 ? '' : 's'} we don't have</p>
+    ${rows.length ? `<ul class="next">${rows.map(row).join('')}</ul>` : '<p class="muted">We have everything.</p>'}`;
 }
 
 // Sign in, or who's signed in, plus any problem saving.
@@ -229,6 +258,7 @@ function route() {
   const [, page = '', id] = location.hash.split('/');
   const recipe = page === 'drink' && data.recipes.find((r) => r.id === id);
   if (recipe) return { tab: '', title: recipe.name, html: drink(recipe) };
+  if (page === 'shopping' && id === 'next') return { tab: 'shopping', title: 'What to buy next', html: buyNext() };
   if (page === 'shopping') return { tab: 'shopping', title: 'Shopping', html: shopping() };
   if (page === 'bar') return { tab: 'bar', title: 'Our bar', html: bar() };
   if (page === 'credits') return { tab: '', title: 'Credits', html: credits() };
@@ -287,6 +317,7 @@ main.addEventListener('submit', (e) => e.preventDefault());
 main.addEventListener('input', (e) => { if (e.target.name === 'text') updateFilters(e.target.form, e); });
 main.addEventListener('change', (e) => {
   if (e.target.form?.classList.contains('filters')) { updateFilters(e.target.form, e); return; }
+  if (e.target.name === 'next-kind') { nextKind = e.target.value; render(); main.querySelector(`[name="next-kind"][value="${nextKind}"]`)?.focus(); return; }
   const { tick, level } = e.target.dataset;
   if (tick) setTick(tick, e.target.checked);
   if (level) setLevel(level, e.target.value);

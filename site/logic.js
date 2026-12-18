@@ -128,6 +128,25 @@ export function shoppingList(recipes, stock, ingredients) {
   );
 }
 
+// Every ingredient we don't have, with the drinks getting it would let us make (those missing
+// nothing else) and the drinks that need it and something else too. Buying any one of a choice of
+// ingredients will do, so each choice counts. Garnishes don't count: drinks are fine without.
+export function whatToBuyNext(recipes, stock) {
+  const rows = new Map();
+  const row = (id) => rows.get(id) ?? rows.set(id, { id, enables: [], partly: [] }).get(id);
+  for (const r of recipes) {
+    const { missing } = assess(r, stock);
+    for (const entry of missing) {
+      for (const id of uses(entry)) {
+        const list = row(id)[missing.length === 1 ? 'enables' : 'partly'];
+        if (!list.includes(r)) list.push(r);
+      }
+    }
+  }
+  return [...rows.values()].sort((a, b) => b.enables.length - a.enables.length
+    || b.partly.length - a.partly.length || a.id.localeCompare(b.id));
+}
+
 // Stars: one from the recipes file for a house favourite, plus one per person who starred it. Five at most.
 export const starCount = (recipe, stars) => Math.min(5, (recipe.favourite ? 1 : 0) + Object.keys(stars?.[recipe.id] ?? {}).length);
 
