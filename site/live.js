@@ -12,7 +12,7 @@ const SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
 const CACHE_KEY = 'cocktails.live';
 const SIGNED_IN_KEY = 'cocktails.signedIn';
 
-// levels: bottle -> level. ticks: shopping item -> true. stars: drink -> person -> true.
+// levels: bottle -> level. ticks: shopping item -> true. stars: drink -> person -> true (likes; the old name is kept).
 // extra: shopping items added by hand -> what to call them (or { name, note, alcohol, use, photo }).
 // items: things added to the bar in the app -> { name, section, use, alcohol, note, abv, size_ml, photo }.
 // Photos are kept outside /public, at /photos/<id>, so the stream everyone opens stays small.
@@ -132,8 +132,8 @@ function change(path, value) {
   return save(path.join('/'), value, () => { if (before === undefined) delete node[key]; else node[key] = before; });
 }
 
-export const toggleStar = (drink) => {
-  if (!live.user) { live.error = 'Sign in to star drinks.'; changed(); return; }
+export const toggleLike = (drink) => {
+  if (!live.user) { live.error = 'Sign in to like drinks.'; changed(); return; }
   return change(['stars', drink, live.user.uid], live.stars[drink]?.[live.user.uid] ? null : true);
 };
 export const addExtra = (key, value) => change(['extra', key], value);

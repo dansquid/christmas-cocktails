@@ -1,7 +1,7 @@
 import { load } from './vendor/js-yaml.mjs';
-import { LEVELS, assess, availability, extraName, extraNote, filterRecipes, ingredientIds, itemId, measure, shoppingList, starCount, stockByIngredient, uses, validate, whatToBuyNext, withLevels, withOwnItems } from './logic.js';
+import { LEVELS, assess, availability, extraName, extraNote, filterRecipes, ingredientIds, itemId, measure, shoppingList, likeCount, stockByIngredient, uses, validate, whatToBuyNext, withLevels, withOwnItems } from './logic.js';
 import { GLASS_IDS, glass, glassName, stockPicture } from './art.js';
-import { addExtra, clearTicked, connect, live, photo, removeExtra, setLevel, setTick, signIn, signOut, toggleStar } from './live.js';
+import { addExtra, clearTicked, connect, live, photo, removeExtra, setLevel, setTick, signIn, signOut, toggleLike } from './live.js';
 import { openAdd } from './add.js';
 
 const main = document.querySelector('main');
@@ -11,21 +11,27 @@ const join = (names) => names.length < 2 ? names.join('') : `${names.slice(0, -1
 let data, stock, inventory;
 let servings = 1;
 
-// Home page filters, remembered for this visit. Default: favourites we can make now.
+// Home page filters, remembered for this visit. Default: liked drinks we can make now.
 const FILTER_KEY = 'cocktails.filters';
-const DEFAULT_FILTERS = { stars: 1, avail: ['can'], text: '', ingredients: [] };
+const DEFAULT_FILTERS = { likes: 1, avail: ['can'], text: '', ingredients: [] };
 let filters = (() => {
-  try { return { ...DEFAULT_FILTERS, ...JSON.parse(sessionStorage.getItem(FILTER_KEY)) }; } catch { return { ...DEFAULT_FILTERS }; }
+  try { const { stars, ...saved } = JSON.parse(sessionStorage.getItem(FILTER_KEY)) ?? {}; return { ...DEFAULT_FILTERS, ...saved }; } catch { return { ...DEFAULT_FILTERS }; }
 })();
-const isDefault = () => filters.stars === 1 && filters.avail.join() === 'can' && !filters.text && !filters.ingredients.length;
+const isDefault = () => filters.likes === 1 && filters.avail.join() === 'can' && !filters.text && !filters.ingredients.length;
 const saveFilters = () => { try { sessionStorage.setItem(FILTER_KEY, JSON.stringify(filters)); } catch { /* fine */ } };
-const stars = (recipe) => starCount(recipe, live.stars);
-const starText = (n) => (n ? `<span class="stars" aria-label="${n} star${n === 1 ? '' : 's'}">${'★'.repeat(n)}</span>` : '');
+const likes = (recipe) => likeCount(recipe, live.stars);
+const likeText = (n) => (n ? `<span class="likes" aria-label="${n} like${n === 1 ? '' : 's'}">👍 ${n}</span>` : '');
 
 // Name for use mid-sentence: lower-case first letter, unless it's a brand or place.
 const inSentence = (entry) => {
   const { name, proper } = data.ingredients[uses(entry)[0]];
   return proper ? name : name[0].toLowerCase() + name.slice(1);
+};
+// Who likes a drink, said in words, so a count can't be read as a rating.
+const likedBy = (n, mine) => {
+  if (!n) return 'No likes yet';
+  if (!mine) return `${n === 1 ? '1 person likes' : `${n} people like`} this`;
+  return n === 1 ? 'You like this' : `You and ${n - 1} other${n === 2 ? '' : 's'} like this`;
 };
 const ingredientName = (entry) => entry.label ?? data.ingredients[uses(entry)[0]].name;
 
@@ -34,7 +40,7 @@ function card(recipe) {
   return `<li><a class="card" href="#/drink/${recipe.id}">
     <span class="card-art">${glass(recipe)}</span>
     <span class="card-text">
-      <span class="card-name">${esc(recipe.name)} ${starText(stars(recipe))}</span>
+      <span class="card-name">${esc(recipe.name)} ${likeText(likes(recipe))}</span>
       <span class="muted">${esc(recipe.tagline)}</span>
       ${recipe.alcohol_free ? '<span class="tag">Alcohol-free</span>' : ''}
       ${canMake ? '' : `<span class="needs">Needs ${esc(join(missing.map(inSentence)))}</span>`}
@@ -52,8 +58,8 @@ function home() {
   const picked = filters.ingredients.filter((id) => data.ingredients[id]);
   return `<header class="hero"><h1>What are you having?</h1></header>
     <form class="filters" role="search">
-      <fieldset><legend>Stars (how many of us like it)</legend><div class="chips">
-        ${[[0, 'All'], [1, '★+'], [2, '★★+'], [3, '★★★+']].map(([v, l]) => chip('radio', 'stars', v, l, filters.stars === v)).join('')}
+      <fieldset><legend>Liked by</legend><div class="chips">
+        ${[[0, 'Anyone'], [1, '1+'], [2, '2+'], [3, '3+']].map(([v, l]) => chip('radio', 'likes', v, l, filters.likes === v)).join('')}
       </div></fieldset>
       <fieldset><legend>Can we make it?</legend><div class="chips">
         ${[['can', 'Can make'], ['one', 'Missing 1'], ['more', 'Missing 2+']].map(([v, l]) => chip('checkbox', 'avail', v, l, filters.avail.includes(v))).join('')}
@@ -65,7 +71,7 @@ function home() {
         <datalist id="alcohol-list">${options(true)}</datalist><datalist id="other-list">${options(false)}</datalist>
       </details>
       <div class="picked">${picked.map((id) => `<button type="button" class="chip on" data-unpick="${id}" aria-label="Remove ${esc(data.ingredients[id].name)}">${esc(data.ingredients[id].name)} ×</button>`).join('')}</div>
-      <button type="button" class="link" data-reset ${isDefault() ? 'hidden' : ''}>Back to favourites we can make</button>
+      <button type="button" class="link" data-reset ${isDefault() ? 'hidden' : ''}>Back to liked drinks we can make</button>
     </form>
     <div id="results">${results()}</div>
     <p class="foot">Please drink responsibly. <a href="#/credits">Credits</a></p>`;
@@ -73,17 +79,17 @@ function home() {
 
 function results() {
   const found = filterRecipes(data.recipes, stock, live.stars, { ...filters, avail: new Set(filters.avail) })
-    .map((r) => ({ r, s: stars(r), m: assess(r, stock).missing.length }))
+    .map((r) => ({ r, s: likes(r), m: assess(r, stock).missing.length }))
     .sort((a, b) => b.s - a.s || a.m - b.m || a.r.name.localeCompare(b.r.name))
     .map(({ r }) => r);
   return `<p class="count" aria-live="polite">${found.length} drink${found.length === 1 ? '' : 's'}</p>
-    ${found.length ? `<ul class="cards">${found.map(card).join('')}</ul>` : (filters.stars && !data.recipes.some((r) => stars(r)) ? '<p class="muted">No drink has a star yet. Pick All, then open a drink and star it.</p>' : '<p class="muted">Nothing matches. Try taking off a filter.</p>')}`;
+    ${found.length ? `<ul class="cards">${found.map(card).join('')}</ul>` : (filters.likes && !data.recipes.some((r) => likes(r)) ? '<p class="muted">No one has liked a drink yet. Pick Anyone, then open a drink and like it.</p>' : '<p class="muted">Nothing matches. Try taking off a filter.</p>')}`;
 }
 
 // Read the filter form after any change and redraw just the list.
 function updateFilters(form, e) {
   const f = new FormData(form);
-  filters.stars = Number(f.get('stars'));
+  filters.likes = Number(f.get('likes'));
   filters.avail = f.getAll('avail');
   filters.text = f.get('text');
   if (e && ['alcohol', 'other'].includes(e.target.name)) {
@@ -114,15 +120,15 @@ function drink(recipe) {
         <small>${i.have ? `${esc(i.bottles.map((b) => b.name).join(', or '))}${i.low ? ' <b>(running low)</b>' : ''}` : 'We need to get this'}</small>
       </span>${addButton(i)}</li>`).join('');
   const needed = a.ingredients.filter((i) => (!i.have || i.low) && !onList(i));
-  const n = stars(recipe);
+  const n = likes(recipe);
   const mine = live.user && live.stars[recipe.id]?.[live.user.uid];
   return `<a class="back" href="#/">All cocktails</a>
     <header class="drink-head"><div class="drink-art">${glass(recipe)}</div>
       <div><h1>${esc(recipe.name)}</h1><p class="muted">${esc(recipe.tagline)}</p>
       ${recipe.alcohol_free ? '<span class="tag">Alcohol-free</span>' : ''}
-      <p class="star-row">${starText(n) || '<span class="muted">No stars yet</span>'}
-        ${live.user ? `<button type="button" class="star" data-star="${recipe.id}" aria-pressed="${!!mine}">${mine ? '★ Starred' : '☆ Star it'}</button>` : ''}</p></div></header>
-    ${live.user ? (live.error ? `<p class="error" role="alert">${esc(live.error)}</p>` : '') : account('star it or add things to the shopping list')}
+      <p class="like-row"><span class="muted">${likedBy(n, mine)}</span>
+        ${live.user ? `<button type="button" class="like" data-like="${recipe.id}" aria-pressed="${!!mine}">👍 ${mine ? 'Liked' : 'Like'}</button>` : ''}</p></div></header>
+    ${live.user ? (live.error ? `<p class="error" role="alert">${esc(live.error)}</p>` : '') : account('like it or add things to the shopping list')}
     ${live.user && needed.length ? `<button type="button" class="primary" data-add-missing="${recipe.id}">Add what's missing to the shopping list</button>` : ''}
     <p class="status ${a.canMake ? 'ok' : 'no'}">${a.canMake ? 'We have everything for this' : `We still need ${esc(join(a.missing.map(inSentence)))}`}</p>
     <div class="servings" role="group" aria-label="Number of drinks"><span>How many?</span>
@@ -137,10 +143,10 @@ function drink(recipe) {
 }
 
 // The list is only what someone has added, so everything on it can come off again.
-// What the starred drinks need is suggested underneath.
+// What the liked drinks need is suggested underneath.
 function shopping() {
-  const starred = data.recipes.filter((r) => stars(r) > 0);
-  const needed = shoppingList(starred, stock, data.ingredients);
+  const liked = data.recipes.filter((r) => likes(r) > 0);
+  const needed = shoppingList(liked, stock, data.ingredients);
   const list = Object.entries(live.extra).map(([key, value]) => ({
     ...(needed.find((i) => i.id === key) ?? { drinks: [], low: [] }), id: key, name: extraName(value), note: extraNote(value) || data.ingredients[key]?.note,
     own: typeof value === 'object', photo: value?.photo && photo(key, value.photo), shop: data.ingredients[key]?.shop ?? 'buy',
@@ -171,10 +177,10 @@ function shopping() {
       : '<p class="muted">Nothing on the list. Add things from the suggestions below, from a drink, or from Our bar.</p>'}
     ${live.user && ticked ? `<p><button type="button" class="link" data-clear-ticked>Clear the ${ticked} ticked item${ticked === 1 ? '' : 's'}</button></p>` : ''}
     ${suggestions.length ? `<h2>Suggestions</h2>
-      <p class="muted">What the starred drinks need, or are running low on.
+      <p class="muted">What the liked drinks need, or are running low on.
         ${live.user && suggestions.length > 1 ? '<button type="button" class="link" data-add-all>Add all of them</button>' : ''}</p>
       <ul class="shopping suggestions">${suggestions.map(suggestion).join('')}</ul>`
-      : starred.length ? '' : '<p class="muted">Star some drinks and what they need will be suggested here.</p>'}
+      : liked.length ? '' : '<p class="muted">Like some drinks and what they need will be suggested here.</p>'}
     <p><a class="onward" href="#/shopping/next">What would one more thing let us make?</a></p>
     <p class="foot">Got it home? Tap Got it, or change its level on <a href="#/bar">Our bar</a>.</p>`;
 }
@@ -184,22 +190,22 @@ let nextKind = 'all';
 function buyNext() {
   const all = whatToBuyNext(data.recipes, stock).filter((x) => data.ingredients[x.id]);
   const rows = all.filter((x) => nextKind === 'all' || !!data.ingredients[x.id].alcohol === (nextKind === 'alcohol'));
-  const drinkLink = (d) => `<a href="#/drink/${d.id}">${esc(d.name)}</a>${stars(d) ? ` ${starText(stars(d))}` : ''}`;
-  const byStars = (list) => [...list].sort((a, b) => stars(b) - stars(a) || a.name.localeCompare(b.name));
+  const drinkLink = (d) => `<a href="#/drink/${d.id}">${esc(d.name)}</a>${likes(d) ? ` ${likeText(likes(d))}` : ''}`;
+  const byLikes = (list) => [...list].sort((a, b) => likes(b) - likes(a) || a.name.localeCompare(b.name));
   const row = (x) => {
     const name = data.ingredients[x.id].name;
     const n = x.enables.length;
     return `<li><span class="next-count" aria-hidden="true">${n ? `+${n}` : '–'}</span>
       <span class="next-text"><span class="item">${esc(name)}</span>
-        <small>${n ? `Lets us make ${n === 1 ? 'one more drink' : `${n} more drinks`}: ${byStars(x.enables).map(drinkLink).join(', ')}.` : "Doesn't make anything on its own."}</small>
+        <small>${n ? `Lets us make ${n === 1 ? 'one more drink' : `${n} more drinks`}: ${byLikes(x.enables).map(drinkLink).join(', ')}.` : "Doesn't make anything on its own."}</small>
         ${x.partly.length ? `<details><summary>Also in ${x.partly.length} drink${x.partly.length === 1 ? '' : 's'} that need${x.partly.length === 1 ? 's' : ''} more</summary>
-          <small>${byStars(x.partly).map(drinkLink).join(', ')}.</small></details>` : ''}</span>
+          <small>${byLikes(x.partly).map(drinkLink).join(', ')}.</small></details>` : ''}</span>
       ${live.user ? (live.extra[x.id] !== undefined ? '<span class="added">On the list</span>'
         : `<button type="button" class="add" data-add="${x.id}" aria-label="Add ${esc(name)} to the shopping list">+ List</button>`) : ''}</li>`;
   };
   const chip = (v, l) => `<label class="chip"><input type="radio" name="next-kind" value="${v}" ${nextKind === v ? 'checked' : ''}><span>${l}</span></label>`;
   return `<a class="back" href="#/shopping">Shopping</a><h1>What to buy next</h1>
-    <p class="muted">Everything we don't have, by how many more drinks it would let us make on its own. Starred drinks come first.</p>
+    <p class="muted">Everything we don't have, by how many more drinks it would let us make on its own. Liked drinks come first.</p>
     ${live.error ? `<p class="error" role="alert">${esc(live.error)}</p>` : ''}
     <form class="next-filter"><fieldset><legend>Show</legend><div class="chips">
       ${chip('all', 'Everything')}${chip('alcohol', 'Alcoholic')}${chip('other', 'Not alcoholic')}</div></fieldset></form>
@@ -282,7 +288,7 @@ main.addEventListener('click', (e) => {
   if (e.target.closest('[data-signout]')) { signOut(); return; }
   const t = e.target.closest('button');
   const d = t?.dataset ?? {};
-  if (d.star) { toggleStar(d.star); return; }
+  if (d.like) { toggleLike(d.like); return; }
   if (d.add) { addExtra(d.add, data.ingredients[d.add]?.name ?? d.add); return; }
   if (d.addMissing) {
     const a = assess(data.recipes.find((r) => r.id === d.addMissing), stock);
@@ -300,8 +306,8 @@ main.addEventListener('click', (e) => {
   if (d.editExtra) { openAdd({ where: 'list', edit: d.editExtra }, context); return; }
   if (d.got) { openAdd({ where: 'bar', from: d.got }, context); return; }
   if ('addAll' in d) {
-    const starred = data.recipes.filter((r) => stars(r) > 0);
-    for (const i of shoppingList(starred, stock, data.ingredients)) if (live.extra[i.id] === undefined) addExtra(i.id, i.name);
+    const liked = data.recipes.filter((r) => likes(r) > 0);
+    for (const i of shoppingList(liked, stock, data.ingredients)) if (live.extra[i.id] === undefined) addExtra(i.id, i.name);
     return;
   }
   if ('clearTicked' in d) { clearTicked(); return; }

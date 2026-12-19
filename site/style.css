@@ -115,12 +115,12 @@ button.link { padding: 0; border: 0; background: none; color: var(--brass); font
 .filters details .field + .field { margin-top: .6rem; }
 .filters .link { justify-self: start; }
 .count { color: var(--muted); margin: .2rem 0 .6rem; }
-.stars { color: var(--brass); letter-spacing: .05em; white-space: nowrap; font-size: .9em; }
+.likes { color: var(--brass); white-space: nowrap; font-size: .9em; }
 
-/* Stars and adding to the list */
-.star-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0 0; }
-button.star, button.add, button.primary { min-height: 2.5rem; padding: 0 .9rem; border: 1px solid var(--brass); border-radius: 12px; background: none; color: var(--brass); font: inherit; font-size: .9375rem; cursor: pointer; }
-button.star[aria-pressed=true] { background: var(--brass); color: #1d100e; font-weight: 700; }
+/* Likes and adding to the list */
+.like-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0 0; }
+button.like, button.add, button.primary { min-height: 2.5rem; padding: 0 .9rem; border: 1px solid var(--brass); border-radius: 12px; background: none; color: var(--brass); font: inherit; font-size: .9375rem; cursor: pointer; }
+button.like[aria-pressed=true] { background: var(--brass); color: #1d100e; font-weight: 700; }
 button.primary { width: 100%; min-height: 2.9rem; margin: .4rem 0 .2rem; background: var(--brass); color: #1d100e; font-weight: 700; font-size: 1rem; }
 .ingredients li { grid-template-columns: 6.6rem 1fr auto; align-items: start; }
 button.add { min-height: 2.25rem; padding: 0 .6rem; white-space: nowrap; }
@@ -173,4 +173,4 @@ button.danger { color: var(--berry); }
 .next-text { flex: 1; min-width: 0; }
 .next .item { font-size: 1.125rem; }
 .next details summary { cursor: pointer; color: var(--muted); font-size: .875rem; margin-top: .2rem; }
-.next .stars { font-size: .8em; }
+.next .likes { font-size: .8em; }

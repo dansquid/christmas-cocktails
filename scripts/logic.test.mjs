@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { alcoholicSection, assess, whatToBuyNext, cleanItem, extraName, extraNote, filterRecipes, itemId, measure, ownId, shoppingList, starCount, stockByIngredient, validate, withLevels, withOwnItems } from '../site/logic.js';
+import { alcoholicSection, assess, whatToBuyNext, cleanItem, extraName, extraNote, filterRecipes, itemId, measure, ownId, shoppingList, likeCount, stockByIngredient, validate, withLevels, withOwnItems } from '../site/logic.js';
 
 const ingredients = { gin: { name: 'Gin', shop: 'buy' }, lime: { name: 'Limes', shop: 'buy' }, sugar: { name: 'Sugar', shop: 'cupboard' }, maple: { name: 'Maple', shop: 'cupboard' } };
 const bar = (levels) => stockByIngredient([{ category: 'x', items: Object.entries(levels).map(([use, level]) => ({ name: use, use, level })) }]);
@@ -41,22 +41,22 @@ test('levels changed in the app win over the stock file', () => {
   const merged = withLevels(inventory, { kahlua: 'half', 'tarquin-s-gin': 'nonsense' });
   assert.deepEqual(merged[0].items.map((i) => i.level), ['half', 'low']);
 });
-test('stars: a house favourite starts on one, each person adds one, five at most', () => {
-  assert.equal(starCount({ id: 'a', favourite: true }, {}), 1);
-  assert.equal(starCount({ id: 'a', favourite: true }, { a: { p1: true, p2: true } }), 3);
-  assert.equal(starCount({ id: 'a' }, { a: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true } }), 5);
+test('likes: one per person, no cap', () => {
+  assert.equal(likeCount({ id: 'a' }, {}), 0);
+  assert.equal(likeCount({ id: 'a' }, { a: { p1: true, p2: true } }), 2);
+  assert.equal(likeCount({ id: 'a' }, { a: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true } }), 6);
 });
-test('filters: stars, what we can make, name, and every chosen ingredient', () => {
-  const g = { ...r, id: 'g', name: 'Gin Fizz', favourite: true, garnish: { use: 'lime', text: 'l' } };
+test('filters: likes, what we can make, name, and every chosen ingredient', () => {
+  const g = { ...r, id: 'g', name: 'Gin Fizz', garnish: { use: 'lime', text: 'l' } };
   const v = { ...r, id: 'v', name: 'Vodka thing', ingredients: [{ use: 'vodka', amount: 1, unit: 'ml' }] };
   const stock = bar({ gin: 'full', sugar: 'full' });
-  const ids = (f) => filterRecipes([g, v], stock, {}, f).map((x) => x.id);
-  assert.deepEqual(ids({ stars: 1 }), ['g']);
-  assert.deepEqual(ids({ stars: 0, avail: new Set(['can']) }), ['g']);
-  assert.deepEqual(ids({ stars: 0, avail: new Set(['one']) }), ['v']);
-  assert.deepEqual(ids({ stars: 0, text: 'fizz' }), ['g']);
-  assert.deepEqual(ids({ stars: 0, ingredients: ['gin', 'lime'] }), ['g']);
-  assert.deepEqual(ids({ stars: 0, ingredients: ['gin', 'vodka'] }), []);
+  const ids = (f) => filterRecipes([g, v], stock, { g: { p1: true } }, f).map((x) => x.id);
+  assert.deepEqual(ids({ likes: 1 }), ['g']);
+  assert.deepEqual(ids({ likes: 0, avail: new Set(['can']) }), ['g']);
+  assert.deepEqual(ids({ likes: 0, avail: new Set(['one']) }), ['v']);
+  assert.deepEqual(ids({ likes: 0, text: 'fizz' }), ['g']);
+  assert.deepEqual(ids({ likes: 0, ingredients: ['gin', 'lime'] }), ['g']);
+  assert.deepEqual(ids({ likes: 0, ingredients: ['gin', 'vodka'] }), []);
 });
 
 test('things added in the app join their section, count as stock and take app levels', () => {

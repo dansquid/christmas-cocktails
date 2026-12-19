@@ -147,8 +147,8 @@ export function whatToBuyNext(recipes, stock) {
     || b.partly.length - a.partly.length || a.id.localeCompare(b.id));
 }
 
-// Stars: one from the recipes file for a house favourite, plus one per person who starred it. Five at most.
-export const starCount = (recipe, stars) => Math.min(5, (recipe.favourite ? 1 : 0) + Object.keys(stars?.[recipe.id] ?? {}).length);
+// Likes: one per person who liked the drink. Stored under `stars` in the database, from before they were likes.
+export const likeCount = (recipe, stars) => Object.keys(stars?.[recipe.id] ?? {}).length;
 
 // How many essential ingredients a drink is missing: 0, 1 or more.
 export const availability = (missing) => (missing === 0 ? 'can' : missing === 1 ? 'one' : 'more');
@@ -156,11 +156,11 @@ export const availability = (missing) => (missing === 0 ? 'can' : missing === 1 
 // Ingredient IDs a drink uses, garnish included, for the ingredient filters.
 export const ingredientIds = (recipe) => new Set([...recipe.ingredients, recipe.garnish].flatMap(uses));
 
-// filters: { stars: minimum stars, avail: Set of 'can' | 'one' | 'more', text, ingredients: [ids] }
+// filters: { likes: minimum likes, avail: Set of 'can' | 'one' | 'more', text, ingredients: [ids] }
 export function filterRecipes(recipes, stock, stars, filters) {
   const text = filters.text?.trim().toLowerCase() ?? '';
   return recipes.filter((r) => {
-    if (starCount(r, stars) < (filters.stars ?? 0)) return false;
+    if (likeCount(r, stars) < (filters.likes ?? 0)) return false;
     if (filters.avail?.size && !filters.avail.has(availability(assess(r, stock).missing.length))) return false;
     if (text && !r.name.toLowerCase().includes(text)) return false;
     const has = ingredientIds(r);
