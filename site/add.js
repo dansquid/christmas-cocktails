@@ -1,13 +1,13 @@
 // "Add something": one form for adding anything to the bar or the shopping list, editing what
 // was added, and "Got it" (moving something from the list into the bar).
-import { LEVELS, OTHER_SECTION, alcoholicSection, cleanItem, extraName, extraNote, itemId, ownId } from './logic.js';
-import { addExtra, live, photoNow, removeExtra, removeItem, saveItem, savePhoto, setLevel } from './live.js';
+import { CUPBOARD_SECTION, LEVELS, OTHER_SECTION, alcoholicSection, cleanItem, currentSection, extraName, extraNote, freshSection as fresh, itemId, ownId } from './logic.js';
+import { addExtra, live, photoNow, removeExtra, removeItem, saveEdit, saveItem, savePhoto, setLevel } from './live.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const random = () => [...crypto.getRandomValues(new Uint8Array(4))].map((b) => (b % 36).toString(36)).join('');
 
 let dialog;
-let state; // { where, edit, from, photoUrl, photoChanged, alcoholTouched, ctx }
+let state; // { where, edit, from, file, photoUrl, photoChanged, alcoholTouched, ctx }
 
 // Shrink a photo on the phone: about 360px tall, WebP (JPEG where the browser can't), no EXIF.
 async function shrink(file) {
@@ -30,7 +30,6 @@ function bottlesFor(key, inventory) {
 }
 
 // Bought more: a new bottle is unopened; fruit and the like are just full.
-const fresh = (section) => /fresh|garnish/i.test(section ?? '');
 const refillLevel = (b) => (fresh(b.category) ? 'full' : 'unopened');
 
 // Where something probably goes in the bar: with other bottles of the same ingredient, if any.
@@ -40,15 +39,25 @@ function guessSection(use, alcohol, inventory) {
   return alcohol ? 'Spirits' : OTHER_SECTION;
 }
 
-// opts: { where: 'bar' | 'list', edit: an item ID or list key, from: a list key ("Got it") }
+// opts: { where: 'bar' | 'list', edit: an item ID (added in the app or from the stock file) or list key,
+//   from: a list key ("Got it") }
 // ctx: () => ({ data, inventory })
 export async function openAdd(opts, ctx) {
   const { data, inventory } = ctx();
   const ingredient = (id) => data.ingredients[id];
   let v = {};
   let photoFrom = null; // where the current photo is stored
-  if (opts.edit && opts.where === 'bar') {
-    v = { ...live.items[opts.edit] };
+  let file = false; // editing a bottle from the stock file, not one added in the app
+  if (opts.edit && opts.where === 'bar' && live.items[opts.edit]) {
+    v = { ...live.items[opts.edit], section: currentSection(live.items[opts.edit].section) };
+    photoFrom = opts.edit;
+  } else if (opts.edit && opts.where === 'bar') {
+    const c = inventory.find((s) => s.items.some((i) => itemId(i) === opts.edit));
+    const i = c?.items.find((x) => itemId(x) === opts.edit);
+    if (!i) return;
+    file = true;
+    v = { name: i.name, section: c.category, use: i.use, note: i.note, abv: i.abv, size_ml: i.size_ml, photo: live.edits[opts.edit]?.photo,
+      alcohol: i.alcohol ?? (i.use && ingredient(i.use) ? !!ingredient(i.use).alcohol : alcoholicSection(c.category)) };
     photoFrom = opts.edit;
   } else if (opts.edit || opts.from) {
     const key = opts.edit ?? opts.from;
@@ -61,7 +70,7 @@ export async function openAdd(opts, ctx) {
     const b = bottlesFor(opts.from, inventory)[0];
     v.section = b?.category ?? guessSection(v.use, v.alcohol, inventory);
   }
-  state = { ...opts, photoUrl: null, photoChanged: false, alcoholTouched: !!(opts.edit || opts.from), ctx, photoFrom, old: v };
+  state = { ...opts, file, photoUrl: null, photoChanged: false, alcoholTouched: !!(opts.edit || opts.from), ctx, photoFrom, old: v };
 
   dialog ??= Object.assign(document.body.appendChild(document.createElement('dialog')), { className: 'add-dialog' });
   dialog.innerHTML = form(v, data, inventory);
@@ -77,7 +86,8 @@ export async function openAdd(opts, ctx) {
 
 function form(v, data, inventory) {
   const s = state;
-  const sections = [...new Set([...data.inventory.map((c) => c.category), OTHER_SECTION])];
+  const named = data.inventory.map((c) => c.category).filter((c) => c !== CUPBOARD_SECTION);
+  const sections = [...new Set([...named, OTHER_SECTION, ...(named.length < data.inventory.length ? [CUPBOARD_SECTION] : [])])];
   const section = v.section ?? (s.where === 'bar' ? OTHER_SECTION : undefined);
   const title = s.edit ? `Change ${esc(v.name)}` : s.from ? `Got ${esc(v.name)}` : 'Add something';
   const usedFor = v.use ? data.ingredients[v.use].name : '';
@@ -97,7 +107,7 @@ function form(v, data, inventory) {
       <div class="photo-row"><img data-preview alt="The photo" hidden>
         <label class="button">Take or choose a photo<input type="file" name="photo" accept="image/*"></label>
         <button type="button" class="link" data-unphoto hidden>Take the photo off</button></div></div>
-    <label class="field" data-only="bar">Where in the bar
+    <label class="field" data-only="bar">Which part of the bar
       <select name="section">${sections.map((c) => `<option ${c === section ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
     <label class="check"><input type="checkbox" name="alcohol" ${v.alcohol ? 'checked' : ''}> Alcoholic</label>
     <label class="field" ${s.edit && s.where === 'list' ? 'hidden' : ''}>Counts as (optional)
@@ -199,7 +209,8 @@ function wire(data) {
     if ('delete' in d) {
       const b = e.target.closest('button');
       if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to remove it'; return; }
-      if (state.where === 'bar') removeItem(state.edit); else removeExtra(state.edit);
+      if (state.file) saveEdit(state.edit, { removed: true });
+      else if (state.where === 'bar') removeItem(state.edit); else removeExtra(state.edit);
       dialog.close();
     }
   });
@@ -241,7 +252,7 @@ async function save(data) {
       const id = state.edit ?? (reuse ? state.from : ownId(item.name, random()));
       const photo = await keepPhoto(id);
       if (photo) item.photo = photo;
-      saveItem(id, item);
+      if (state.file) saveEdit(id, item); else saveItem(id, item);
       if (!state.edit) setLevel(id, field('level').value);
       if (state.from) removeExtra(state.from);
     } else {

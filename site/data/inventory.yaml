@@ -7,20 +7,8 @@
 # use:   the ID from ingredients.yaml. Leave it off if no recipe could use it.
 #
 # Bought something? Change its level from out to full.
-
-- category: Fresh, fizz and basics
-  items:
-    - {name: "Prosecco", use: prosecco, level: out, colour: "#ecdf9c"}
-    - {name: "Limes", use: lime, level: out, colour: "#7fb03a"}
-    - {name: "Lemons", use: lemon, level: out, colour: "#f0d23c"}
-    - {name: "Oranges", use: orange, level: out, colour: "#ee8c22"}
-    - {name: "Passion fruit", use: passion-fruit, level: out, colour: "#7a2f55"}
-    - {name: "Passion fruit purée", use: passion-fruit-puree, level: out, colour: "#f0a02c"}
-    - {name: "White sugar", use: sugar, level: out, colour: "#f4f1ea"}
-    - {name: "Vanilla sugar", use: vanilla-sugar, level: out, colour: "#efe3c6"}
-    - {name: "Maple syrup", use: maple-syrup, level: out, colour: "#a3541a"}
-    - {name: "Espresso coffee and beans", use: espresso, level: out, colour: "#3b2115"}
-    - {name: "Salt", use: salt, level: out, colour: "#f4f4f4"}
+#
+# Categories run from the strong stuff down to the kitchen cupboard, which stays last.
 
 - category: "Spirits"
   items:
@@ -28,7 +16,6 @@
     - {name: "Edinburgh Gin The Classic", use: "gin", kind: "gin", level: "low", colour: "#cfe3df", image: edinburgh-gin}
     - {name: "Tarquin's Dry Gin, Wild Blossom (Rick Stein edition)", use: "gin", kind: "gin", level: "half", colour: "#cfe3df", image: tarquins-wild-blossom}
     - {name: "Tarquin's Rhubarb and Raspberry Gin", use: "flavoured-gin", kind: "flavoured gin", level: "low", colour: "#f2d6c4", image: tarquins-rhubarb}
-    - {name: "Aquine berry gin liqueur", use: "flavoured-gin", kind: "gin liqueur", level: "low", colour: "#d9566b", image: aquine}
     - {name: "Olmeca Altos Plata", use: "blanco-tequila", kind: "blanco tequila", level: "full", colour: "#dfe9ea", abv: 38, size_ml: 700, image: altos}
     - {name: "Woodford Reserve Double Oaked", use: "whiskey", kind: "bourbon", level: "half", colour: "#9a4a18", abv: 43.2, size_ml: 700, image: woodford}
     - {name: "Jura 10 Year Old", use: "scotch", kind: "single malt Scotch", level: "full", colour: "#c98a2c", abv: 40, size_ml: 700, image: jura-10}
@@ -40,12 +27,8 @@
     - {name: "Kraken Black Cherry & Madagascan Vanilla", use: "spiced-rum", kind: "flavoured spiced rum", level: "low", colour: "#4a2412", abv: 40, size_ml: 700, image: kraken-black-cherry}
     - {name: "Kraken Dark Caramel & Cornish Sea Salt", use: "spiced-rum", kind: "flavoured spiced rum", level: "half", colour: "#4a2412", abv: 40, size_ml: 700, image: kraken-dark-caramel}
 
-- category: "Liqueurs and amari"
+- category: "Liqueurs"
   items:
-    - {name: "Campari", use: "campari", kind: "bitter aperitivo", level: "most", colour: "#d0381f", size_ml: 700, image: campari}
-    - {name: "Aperol", use: "aperol", kind: "bitter aperitivo", level: "low", colour: "#d0381f", image: aperol}
-    - {name: "Fernet-Branca", use: "fernet", kind: "amaro", level: "most", colour: "#2a1a12", image: fernet}
-    - {name: "Bergia Rabarbaro", use: "rabarbaro", kind: "rhubarb amaro", level: "most", colour: "#2a1a12", image: bergia}
     - {name: "M&S Triple Sec", use: "triple-sec", kind: "orange liqueur", level: "nearly_empty", colour: "#f0a24a", abv: 40, size_ml: 500, image: triple-sec}
     - {name: "St-Germain", use: "elderflower-liqueur", kind: "elderflower liqueur", level: "nearly_empty", colour: "#e9e2a8", abv: 20, size_ml: 500, image: st-germain}
     - {name: "Kahlúa", use: "coffee-liqueur", kind: "coffee liqueur", level: "full", colour: "#2b1710", image: kahlua}
@@ -58,6 +41,14 @@
     - {name: "Skinos Mastiha", use: "mastiha", kind: "mastiha liqueur", level: "low", colour: "#eef0ea", image: skinos}
     - {name: "Pastis de Marseille", use: "pastis", kind: "pastis", level: "half", colour: "#b9b04a", abv: 45, size_ml: 500, image: pastis}
     - {name: "Baileys Original", use: "irish-cream", kind: "irish cream", level: "unopened", colour: "#c9a27e", image: baileys}
+    - {name: "Aquine berry gin liqueur", use: "flavoured-gin", kind: "gin liqueur", level: "low", colour: "#d9566b", image: aquine}
+
+- category: "Aperitivi and amari"
+  items:
+    - {name: "Campari", use: "campari", kind: "bitter aperitivo", level: "most", colour: "#d0381f", size_ml: 700, image: campari}
+    - {name: "Aperol", use: "aperol", kind: "bitter aperitivo", level: "low", colour: "#d0381f", image: aperol}
+    - {name: "Fernet-Branca", use: "fernet", kind: "amaro", level: "most", colour: "#2a1a12", image: fernet}
+    - {name: "Bergia Rabarbaro", use: "rabarbaro", kind: "rhubarb amaro", level: "most", colour: "#2a1a12", image: bergia}
 
 - category: "Vermouth and fortified wine"
   items:
@@ -66,23 +57,24 @@
     - {name: "Barbeito Rainwater Reserva Madeira", use: "madeira", kind: "medium dry madeira", level: "nearly_empty", colour: "#8a3d17", image: barbeito}
     - {name: "Chambers Rosewood Vineyards Rutherglen Muscat", use: "muscat", kind: "fortified muscat", level: "low", colour: "#7a3a1c", size_ml: 375, image: chambers}
 
+- category: "Wine, fizz and sangria"
+  items:
+    - {name: "Prosecco", use: prosecco, level: out, colour: "#ecdf9c"}
+    - {name: "Lolailo Sangria", kind: "sangria", level: "full", colour: "#7b1730", image: lolailo-sangria}
+
 - category: "Bitters"
   items:
     - {name: "Angostura Aromatic Bitters", use: "aromatic-bitters", kind: "aromatic bitters", level: "full", colour: "#5a2413", image: angostura}
     - {name: "Angostura Orange Bitters", use: "orange-bitters", kind: "orange bitters", level: "full", colour: "#5a2413", image: orange-bitters}
 
-- category: "Alcohol-free"
+- category: "Alcohol-free spirits and wine"
   items:
     - {name: "Gordon's 0.0", use: "alcohol-free-gin", kind: "alcohol-free gin", level: "full", colour: "#cfe3df", image: gordons-zero}
     - {name: "Captain Morgan alcohol-free", use: "alcohol-free-spirit", kind: "alcohol-free spiced spirit", level: "unknown", colour: "#a85a20", note: "Probably the 0.0 one, so check the label", image: captain-morgan-zero}
     - {name: "Whitley Neill Rhubarb & Ginger 0.0", use: "alcohol-free-rhubarb-gin", kind: "alcohol-free gin", level: "unknown", colour: "#cfe3df", size_ml: 700, image: whitley-neill}
     - {name: "Lindeman's Alcohol Free Semillon Chardonnay", kind: "alcohol-free wine", level: "unknown", colour: "#e6d98a", image: lindemans-af}
 
-- category: "Sangria"
-  items:
-    - {name: "Lolailo Sangria", kind: "sangria", level: "full", colour: "#7b1730", image: lolailo-sangria}
-
-- category: "Mixers"
+- category: "Mixers and soft drinks"
   items:
     - {name: "Fever-Tree Refreshingly Light Indian Tonic", use: "tonic", kind: "tonic water", level: "full", colour: "#e4eef0", image: fever-tree-tonic}
     - {name: "Lemonade 2L", use: "lemonade", kind: "lemonade", level: "unknown", colour: "#eef3d8", image: lemonade}
@@ -91,9 +83,25 @@
     - {name: "Morrisons Yorkshire Vale still water", kind: "water", level: "unknown", colour: "#d9ecf5", image: still-water}
     - {name: "Monster energy drink", kind: "energy drink", level: "unknown", colour: "#c9d0d3", image: monster}
 
+- category: "Fresh fruit and veg"
+  items:
+    - {name: "Limes", use: lime, level: out, colour: "#7fb03a"}
+    - {name: "Lemons", use: lemon, level: out, colour: "#f0d23c"}
+    - {name: "Oranges", use: orange, level: out, colour: "#ee8c22"}
+    - {name: "Passion fruit", use: passion-fruit, level: out, colour: "#7a2f55"}
+    - {name: "Passion fruit purée", use: passion-fruit-puree, level: out, colour: "#f0a02c"}
+
 - category: "Garnishes and jars"
   items:
     - {name: "Luxardo Maraschino Cherries", use: "cocktail-cherry", kind: "cocktail cherries", level: "unknown", colour: "#b3122a", image: maraschino-cherries}
     - {name: "Baxters Silverskin Onions", use: "pickled-onion", kind: "pickled onions", level: "most", colour: "#efe9d2", image: silverskin-onions}
     - {name: "Morrisons gherkins", kind: "gherkins", level: "unknown", colour: "#7f9440", image: gherkins}
     - {name: "Baxters Baby Beetroot", kind: "pickled beetroot", level: "half", colour: "#6d1238", image: baby-beetroot}
+
+- category: "Kitchen cupboard"
+  items:
+    - {name: "White sugar", use: sugar, level: out, colour: "#f4f1ea"}
+    - {name: "Vanilla sugar", use: vanilla-sugar, level: out, colour: "#efe3c6"}
+    - {name: "Maple syrup", use: maple-syrup, level: out, colour: "#a3541a"}
+    - {name: "Espresso coffee and beans", use: espresso, level: out, colour: "#3b2115"}
+    - {name: "Salt", use: salt, level: out, colour: "#f4f4f4"}

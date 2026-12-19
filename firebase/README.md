@@ -15,6 +15,7 @@ Everything is under `/public`:
 | `extra/<key>` | a name to show, or `{name, note, alcohol, use, photo}` | The shopping list. `<key>` is an ingredient ID, `bottle-<bottle>` for a bottle with no ingredient, or `own-<name>-<random>` for something added by hand. |
 | `ticks/<key>` | `true` | Ticked on the shopping list. |
 | `items/own-<name>-<random>` | `{name, section, use, alcohol, note, abv, size_ml, photo}` | Things added to the bar in the app. `section` is a category in `inventory.yaml` (or "Other things"); `use` an ingredient ID; `photo` the photo's version. Their level is in `levels/<id>` like any bottle. |
+| `edits/<bottle>` | the same as `items`, or `{removed: true}` | A bottle from `inventory.yaml` changed in the app (its details replace the file's) or taken out of the bar. `<bottle>` is its name in the file, lower-case and hyphenated, so a rename in the app keeps its level. Deleting the entry puts the file's version back. |
 
 Photos are at `/photos/<id>` (the same ID as the list entry or bar item), **outside** `/public`, so
 the stream every visitor opens stays small. Each is a data URL, shrunk on the phone to about 360px
@@ -26,7 +27,7 @@ needs a paid plan.
 
 `database.rules.json`: anyone can read `/public` and `/photos`. Writing needs a signed-in Google
 account with a verified email (any Google account), and each value is validated. A person can only
-add or remove their own likes. Anyone signed in can change or remove anything added in the app.
+add or remove their own likes. Anyone signed in can change or remove anything in the bar, and anything added in the app.
 
 The rules are not deployed automatically. To change them, paste `database.rules.json` into the
 Firebase console → Realtime Database → Rules → Publish.

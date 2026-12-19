@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { alcoholicSection, assess, whatToBuyNext, cleanItem, extraName, extraNote, filterRecipes, itemId, measure, ownId, shoppingList, likeCount, stockByIngredient, validate, withLevels, withOwnItems } from '../site/logic.js';
+import { alcoholicSection, assess, whatToBuyNext, cleanItem, extraName, extraNote, filterRecipes, itemId, measure, ownId, shoppingList, likeCount, stockByIngredient, validate, withLevels, arrangeBar, removedBottles, listAlcoholic, freshSection } from '../site/logic.js';
 
 const ingredients = { gin: { name: 'Gin', shop: 'buy' }, lime: { name: 'Limes', shop: 'buy' }, sugar: { name: 'Sugar', shop: 'cupboard' }, maple: { name: 'Maple', shop: 'cupboard' } };
 const bar = (levels) => stockByIngredient([{ category: 'x', items: Object.entries(levels).map(([use, level]) => ({ name: use, use, level })) }]);
@@ -63,7 +63,7 @@ test('things added in the app join their section, count as stock and take app le
   const inventory = [{ category: 'Spirits', items: [{ name: 'Gin', use: 'gin', level: 'out' }] }];
   const items = { 'own-sloe-gin-ab12': { name: 'Sloe gin', section: 'Spirits', use: 'gin', alcohol: true },
     'own-crisps-cd34': { name: 'Crisps', section: 'Snacks' } };
-  const merged = withLevels(withOwnItems(inventory, items), { 'own-sloe-gin-ab12': 'half' });
+  const merged = withLevels(arrangeBar(inventory, {}, items), { 'own-sloe-gin-ab12': 'half' });
   assert.deepEqual(merged.map((c) => [c.category, c.items.map((i) => i.name)]), [['Spirits', ['Gin', 'Sloe gin']], ['Other things', ['Crisps']]]);
   assert.equal(merged[0].items[1].level, 'half');
   assert.equal(merged[1].items[0].level, 'unknown');
@@ -75,9 +75,35 @@ test('own IDs and shopping entries', () => {
   assert.equal(ownId('!!!', 'x1'), 'own-item-x1');
   assert.equal(extraName('Gin'), 'Gin');
   assert.deepEqual([extraName({ name: 'Ice', note: 'two bags' }), extraNote({ name: 'Ice', note: 'two bags' }), extraNote('Gin')], ['Ice', 'two bags', '']);
-  assert.equal(alcoholicSection('Liqueurs and amari'), true);
-  assert.equal(alcoholicSection('Alcohol-free'), false);
-  assert.equal(alcoholicSection('Mixers'), false);
+  assert.equal(alcoholicSection('Liqueurs'), true);
+  assert.equal(alcoholicSection('Aperitivi and amari'), true);
+  assert.equal(alcoholicSection('Wine, fizz and sangria'), true);
+  assert.equal(alcoholicSection('Alcohol-free spirits and wine'), false);
+  assert.equal(alcoholicSection('Mixers and soft drinks'), false);
+  assert.deepEqual(['Fresh fruit and veg', 'Garnishes and jars', 'Kitchen cupboard', 'Spirits'].map(freshSection), [true, true, true, false]);
+});
+test('the bar: edits to file bottles, things taken out, old section names, cupboard last', () => {
+  const inventory = [
+    { category: 'Spirits', items: [{ name: 'Gin', use: 'gin', level: 'half', image: 'gin' }, { name: 'Drambuie', level: 'full' }] },
+    { category: 'Liqueurs', items: [{ name: 'Kahlua', use: 'coffee-liqueur', level: 'low' }] },
+    { category: 'Kitchen cupboard', items: [{ name: 'Salt', use: 'salt', level: 'full' }] },
+  ];
+  const edits = { drambuie: { name: 'Drambuie 15', section: 'Liqueurs', alcohol: true, note: 'Top shelf' }, kahlua: { removed: true } };
+  const items = { 'own-mure-ab12': { name: 'Creme de mure', section: 'Liqueurs and amari', alcohol: true },
+    'own-pepper-cd34': { name: 'Pepper', section: 'Other things' } };
+  const bar = withLevels(arrangeBar(inventory, edits, items), { drambuie: 'low' });
+  assert.deepEqual(bar.map((c) => [c.category, c.items.map((i) => i.name)]),
+    [['Spirits', ['Gin']], ['Liqueurs', ['Drambuie 15', 'Creme de mure']], ['Other things', ['Pepper']], ['Kitchen cupboard', ['Salt']]]);
+  const d = bar[1].items[0];
+  assert.deepEqual([itemId(d), d.level, d.note, d.edited], ['drambuie', 'low', 'Top shelf', true]);
+  assert.deepEqual(removedBottles(inventory, edits), [{ id: 'kahlua', name: 'Kahlua' }]);
+});
+test('shopping list: alcoholic or not', () => {
+  const ingredients = { gin: { name: 'Gin', alcohol: true }, lime: { name: 'Limes' } };
+  const inventory = [{ category: 'Liqueurs', items: [{ name: 'Canyero' }] }, { category: 'Mixers and soft drinks', items: [{ name: 'Tango' }] }];
+  const is = (key, value) => listAlcoholic(key, value, ingredients, inventory);
+  assert.deepEqual([is('gin', 'Gin'), is('lime', 'Limes'), is('bottle-canyero', 'Canyero'), is('bottle-tango', 'Tango')], [true, false, true, false]);
+  assert.deepEqual([is('own-x-1', { name: 'Sloe gin', alcohol: true }), is('own-y-1', { name: 'Ice', alcohol: false }), is('own-z-1', { name: 'Thing', use: 'gin' })], [true, false, true]);
 });
 test('the add form is tidied and checked', () => {
   const ok = cleanItem({ name: '  Sloe   gin ', use: 'gin', alcohol: true, abv: '26', size_ml: '700', note: '', section: 'Spirits' }, ingredients);

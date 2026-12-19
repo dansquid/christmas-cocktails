@@ -15,10 +15,11 @@ const SIGNED_IN_KEY = 'cocktails.signedIn';
 // levels: bottle -> level. ticks: shopping item -> true. stars: drink -> person -> true (likes; the old name is kept).
 // extra: shopping items added by hand -> what to call them (or { name, note, alcohol, use, photo }).
 // items: things added to the bar in the app -> { name, section, use, alcohol, note, abv, size_ml, photo }.
+// edits: a bottle from the stock file, changed in the app -> the same details as items, or { removed: true }.
 // Photos are kept outside /public, at /photos/<id>, so the stream everyone opens stays small.
-const PARTS = ['levels', 'ticks', 'stars', 'extra', 'items'];
+const PARTS = ['levels', 'ticks', 'stars', 'extra', 'items', 'edits'];
 export const live = {
-  levels: {}, ticks: {}, stars: {}, extra: {}, items: {},
+  levels: {}, ticks: {}, stars: {}, extra: {}, items: {}, edits: {},
   user: null, // { email, uid } once signed in
   error: '',
 };
@@ -149,6 +150,9 @@ export const saveItem = (id, item) => change(['items', id], item);
 export const removeItem = (id) => Promise.all([
   live.items[id]?.photo && !live.extra[id] ? savePhoto(id, null) : null,
   change(['items', id], null), live.levels[id] !== undefined ? change(['levels', id], null) : null]);
+
+// Bottles from the stock file, changed or taken out in the app (null puts the file's version back).
+export const saveEdit = (id, edit) => change(['edits', id], edit);
 
 // Photos: a small data URL each, fetched when first shown and kept on this phone.
 const PHOTO_KEY = 'cocktails.photo.';

@@ -174,3 +174,14 @@ button.danger { color: var(--berry); }
 .next .item { font-size: 1.125rem; }
 .next details summary { cursor: pointer; color: var(--muted); font-size: .875rem; margin-top: .2rem; }
 .next .likes { font-size: .8em; }
+
+/* Our bar: contents at the top, and a way back up from each section */
+.contents { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.2rem 0 .2rem; }
+.chip-link { min-height: 2.25rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); color: var(--text); font: inherit; font-size: .875rem; cursor: pointer; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; scroll-margin-top: 1rem; }
+.section-head .link { font-size: .875rem; white-space: nowrap; }
+#bar-top { scroll-margin-top: 2rem; }
+.removed li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--line); }
+/* Shopping: alcoholic and not, inside the suggestions */
+h3 { margin: 1.2rem 0 .4rem; font-size: 1rem; font-weight: 600; color: var(--text); }
+.shopping .tag { margin: 0 0 .1rem; border-color: var(--line); color: var(--muted); font-size: .75rem; }

@@ -26,18 +26,64 @@ export const ownId = (name, random) => `own-${slug(name).slice(0, 40) || 'item'}
 
 // Sections that are alcoholic unless you say otherwise, when adding something by hand.
 export const OTHER_SECTION = 'Other things';
-const ALCOHOLIC_SECTIONS = /spirit|liqueur|vermouth|bitters|sangria|wine|beer/i;
+export const CUPBOARD_SECTION = 'Kitchen cupboard';
+const ALCOHOLIC_SECTIONS = /spirit|liqueur|aperitiv|amari|vermouth|bitters|sangria|wine|beer/i;
 export const alcoholicSection = (section) => ALCOHOLIC_SECTIONS.test(section) && !/alcohol-free/i.test(section);
+// Bought more of it: fruit, jars and cupboard things are just full, not unopened.
+export const freshSection = (section) => /fresh|fruit|garnish|cupboard/i.test(section ?? '');
 
-// Things added in the app go at the end of their section of the stock file (or a new one).
-export function withOwnItems(inventory, items) {
-  const own = Object.entries(items ?? {}).filter(([, i]) => i?.name).map(([id, i]) => ({
-    ...i, id, own: true, level: i.level ?? 'unknown', colour: i.colour ?? (i.alcohol ? '#c98a3c' : '#9cc7d6'),
-  }));
-  const result = inventory.map((c) => ({ ...c, items: [...c.items, ...own.filter((i) => i.section === c.category)] }));
-  const known = new Set(inventory.map((c) => c.category));
-  const rest = own.filter((i) => !known.has(i.section));
-  return rest.length ? [...result, { category: OTHER_SECTION, items: rest }] : result;
+// Sections things were saved under before the bar was rearranged (19 December 2026).
+const OLD_SECTIONS = {
+  'Fresh, fizz and basics': 'Fresh fruit and veg', 'Liqueurs and amari': 'Liqueurs', Sangria: 'Wine, fizz and sangria',
+  'Alcohol-free': 'Alcohol-free spirits and wine', Mixers: 'Mixers and soft drinks',
+};
+export const currentSection = (section) => OLD_SECTIONS[section] ?? section;
+
+// The bar as shown: the stock file with changes made in the app on top (edits: a bottle's ID ->
+// its new details, or { removed: true }), then things added in the app (items). Each goes at the
+// end of its section. Anything in a section we don't know goes in Other things, just above the cupboard.
+export function arrangeBar(inventory, edits = {}, items = {}) {
+  const placed = new Map(inventory.map((c) => [c.category, []]));
+  const put = (section, item) => {
+    const s = placed.has(currentSection(section)) ? currentSection(section) : OTHER_SECTION;
+    if (!placed.has(s)) placed.set(s, []);
+    placed.get(s).push(item);
+  };
+  for (const c of inventory) {
+    for (const i of c.items) {
+      const id = itemId(i);
+      const e = edits?.[id];
+      if (e?.removed) continue;
+      if (!e?.name) { put(c.category, i); continue; }
+      const { section, ...changes } = e;
+      const { use, note, abv, size_ml, ...kept } = i;
+      put(section ?? c.category, { ...kept, ...changes, id, edited: true });
+    }
+  }
+  for (const [id, i] of Object.entries(items ?? {})) {
+    if (!i?.name) continue;
+    put(i.section, { ...i, id, own: true, level: i.level ?? 'unknown', colour: i.colour ?? (i.alcohol ? '#c98a3c' : '#9cc7d6') });
+  }
+  const order = [...placed.keys()].filter((k) => k !== OTHER_SECTION && k !== CUPBOARD_SECTION);
+  if (placed.has(OTHER_SECTION)) order.push(OTHER_SECTION);
+  if (placed.has(CUPBOARD_SECTION)) order.push(CUPBOARD_SECTION);
+  return order.map((category) => ({ category, items: placed.get(category) })).filter((c) => c.items.length);
+}
+// Bottles from the stock file taken out of the bar in the app, so they can be put back.
+export const removedBottles = (inventory, edits = {}) =>
+  inventory.flatMap((c) => c.items).filter((i) => edits?.[itemId(i)]?.removed).map((i) => ({ id: itemId(i), name: i.name }));
+
+// Is something on the shopping list alcoholic? What it was saved as, else its ingredient, else
+// the bottle it is, else no.
+export function listAlcoholic(key, value, ingredients, inventory) {
+  if (typeof value === 'object' && value && typeof value.alcohol === 'boolean') return value.alcohol;
+  const use = (typeof value === 'object' && value?.use) || key;
+  if (ingredients[use]) return !!ingredients[use].alcohol;
+  for (const c of inventory) {
+    const b = c.items.find((i) => `bottle-${itemId(i)}` === key);
+    if (b) return b.use && ingredients[b.use] ? !!ingredients[b.use].alcohol : (b.alcohol ?? alcoholicSection(c.category));
+  }
+  return false;
 }
 
 // A shopping-list entry is a name, or { name, note, alcohol, use, photo } when added by hand.

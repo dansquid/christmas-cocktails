@@ -41,6 +41,22 @@
           "$other": { ".validate": false }
         }
       },
+      "edits": {
+        "$item": {
+          ".write": "auth != null && auth.token.email_verified === true",
+          ".validate": "$item.matches(/^[a-z0-9-]{1,80}$/) && !$item.beginsWith('own-') && (newData.hasChildren(['name', 'section']) || (newData.child('removed').val() === true && !newData.hasChild('name')))",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+          "section": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+          "use": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9-]{1,60}$/)" },
+          "note": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "alcohol": { ".validate": "newData.isBoolean()" },
+          "abv": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+          "size_ml": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 10000" },
+          "photo": { ".validate": "newData.isNumber()" },
+          "removed": { ".validate": "newData.val() === true" },
+          "$other": { ".validate": false }
+        }
+      },
       "stars": {
         "$drink": {
           "$person": {

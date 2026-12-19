@@ -17,8 +17,8 @@ read `notes/session-notes.md` at the start of a session.
   `site/art.js`: drawn glasses (rocks, martini, coupe, highball, flute, wine, mug, shot), bottles,
   jars and fruit for anything without a photo. `site/live.js`: Firebase (see `firebase/README.md`).
 - Data: `site/data/{recipes,ingredients,inventory,credits}.yaml`. Live overrides in Firebase:
-  levels, likes (stored as `stars`), shopping list (`extra`), ticks, things added in the app (`items`), and their
-  photos (`/photos`, outside `/public`).
+  levels, likes (stored as `stars`), shopping list (`extra`), ticks, things added in the app (`items`),
+  changes to the file's bottles (`edits`), and photos (`/photos`, outside `/public`).
 - Deploy: `.github/workflows/deploy.yml` runs `npm run check && npm test`, then deploys `site/` to
   Pages. Build and deploy are separate jobs (see history). A data mistake fails the check and
   doesn't go live.
@@ -79,6 +79,12 @@ read `notes/session-notes.md` at the start of a session.
 - **Save errors** show on the page where they happened and clear when you move to another page.
 - **Add something** (17 December 2026): one form for adding anything to the bar or the list, with a
   photo shrunk on the phone and stored as a data URL in the database (Firebase Storage needs a paid
-  plan). Anyone signed in can edit or remove. Kept out on purpose: editing or hiding the file's
-  bottles from the app (a level of "None" already hides one), and a script copying hand-added
+  plan). Anyone signed in can edit or remove. Kept out on purpose: a script copying hand-added
   things into `inventory.yaml`. Browser test with Firebase faked: `notes/test-scripts/add-test.mjs`.
+- **Bar rearranged** (19 December 2026): "Fresh, fizz and basics" mixed Prosecco with salt, so the bar
+  now runs Spirits → Liqueurs → Aperitivi and amari → Vermouth → Wine, fizz and sangria → Bitters →
+  Alcohol-free → Mixers → Fresh fruit and veg → Garnishes → Kitchen cupboard (always last, with
+  Other things just above). Old section names saved in Firebase are mapped (`currentSection`).
+  Every bottle is now editable in the app, the file's ones through `edits` overrides (owner asked:
+  this reverses the earlier "kept out"). Section buttons at the top of Our bar. The shopping list
+  and suggestions are split alcoholic / non-alcoholic, cupboard things last.
