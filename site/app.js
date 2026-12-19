@@ -1,5 +1,5 @@
 import { load } from './vendor/js-yaml.mjs';
-import { LEVELS, assess, availability, extraName, extraNote, filterRecipes, ingredientIds, itemId, measure, shoppingList, likeCount, stockByIngredient, uses, validate, whatToBuyNext, withLevels, arrangeBar, removedBottles, listAlcoholic } from './logic.js';
+import { LEVELS, assess, availability, extraName, extraNote, filterRecipes, ingredientIds, itemId, measure, shoppingList, likeCount, stockByIngredient, uses, validate, whatToBuyNext, withLevels, arrangeBar, COLLECTIONS, removedBottles, listAlcoholic } from './logic.js';
 import { GLASS_IDS, glass, glassName, stockPicture } from './art.js';
 import { addExtra, clearTicked, connect, live, photo, removeExtra, saveEdit, setLevel, setTick, signIn, signOut, toggleLike } from './live.js';
 import { openAdd } from './add.js';
@@ -11,13 +11,13 @@ const join = (names) => names.length < 2 ? names.join('') : `${names.slice(0, -1
 let data, stock, inventory;
 let servings = 1;
 
-// Home page filters, remembered for this visit. Default: liked drinks we can make now.
+// Home page filters, remembered for this visit. Default: liked core drinks we can make now.
 const FILTER_KEY = 'cocktails.filters';
-const DEFAULT_FILTERS = { likes: 1, avail: ['can'], text: '', ingredients: [] };
+const DEFAULT_FILTERS = { collection: 'core', likes: 1, avail: ['can'], text: '', ingredients: [] };
 let filters = (() => {
   try { const { stars, ...saved } = JSON.parse(sessionStorage.getItem(FILTER_KEY)) ?? {}; return { ...DEFAULT_FILTERS, ...saved }; } catch { return { ...DEFAULT_FILTERS }; }
 })();
-const isDefault = () => filters.likes === 1 && filters.avail.join() === 'can' && !filters.text && !filters.ingredients.length;
+const isDefault = () => filters.collection === 'core' && filters.likes === 1 && filters.avail.join() === 'can' && !filters.text && !filters.ingredients.length;
 const saveFilters = () => { try { sessionStorage.setItem(FILTER_KEY, JSON.stringify(filters)); } catch { /* fine */ } };
 const likes = (recipe) => likeCount(recipe, live.stars);
 const likeText = (n) => (n ? `<span class="likes" aria-label="${n} like${n === 1 ? '' : 's'}">👍 ${n}</span>` : '');
@@ -63,6 +63,11 @@ function home() {
   const picked = filters.ingredients.filter((id) => data.ingredients[id]);
   return `<header class="hero"><h1>What are you having?</h1></header>
     <form class="filters" role="search">
+      <label class="field">Which drinks <select name="collection">
+        ${[['core', 'Core: IBA official and picked for our bar'], ['all', `All ${data.recipes.length} drinks`],
+          ...Object.entries(COLLECTIONS).map(([id, c]) => [id, `${c.name} (${data.recipes.filter((r) => r.collection === id).length})`])]
+          .map(([v, l]) => `<option value="${v}" ${filters.collection === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}
+      </select></label>
       <fieldset><legend>Liked by</legend><div class="chips">
         ${[[0, 'Anyone'], [1, '1+'], [2, '2+'], [3, '3+']].map(([v, l]) => chip('radio', 'likes', v, l, filters.likes === v)).join('')}
       </div></fieldset>
@@ -76,7 +81,7 @@ function home() {
         <datalist id="alcohol-list">${options(true)}</datalist><datalist id="other-list">${options(false)}</datalist>
       </details>
       <div class="picked">${picked.map((id) => `<button type="button" class="chip on" data-unpick="${id}" aria-label="Remove ${esc(data.ingredients[id].name)}">${esc(data.ingredients[id].name)} ×</button>`).join('')}</div>
-      <button type="button" class="link" data-reset ${isDefault() ? 'hidden' : ''}>Back to liked drinks we can make</button>
+      <button type="button" class="link" data-reset ${isDefault() ? 'hidden' : ''}>Back to liked core drinks we can make</button>
     </form>
     <div id="results">${results()}</div>
     <p class="foot">Please drink responsibly. <a href="#/credits">Credits</a></p>`;
@@ -94,6 +99,7 @@ function results() {
 // Read the filter form after any change and redraw just the list.
 function updateFilters(form, e) {
   const f = new FormData(form);
+  filters.collection = f.get('collection');
   filters.likes = Number(f.get('likes'));
   filters.avail = f.getAll('avail');
   filters.text = f.get('text');
@@ -131,6 +137,7 @@ function drink(recipe) {
     <header class="drink-head"><div class="drink-art">${glass(recipe)}</div>
       <div><h1>${esc(recipe.name)}</h1><p class="muted">${esc(recipe.tagline)}</p>
       ${recipe.alcohol_free ? '<span class="tag">Alcohol-free</span>' : ''}
+      <p class="collection">${esc(COLLECTIONS[recipe.collection].name)}${COLLECTIONS[recipe.collection].about ? `: ${esc(COLLECTIONS[recipe.collection].about)}` : ''}</p>
       <p class="like-row"><span class="muted">${likedBy(n, mine)}</span>
         ${live.user ? `<button type="button" class="like" data-like="${recipe.id}" aria-pressed="${!!mine}">👍 ${mine ? 'Liked' : 'Like'}</button>` : ''}</p></div></header>
     ${live.user ? (live.error ? `<p class="error" role="alert">${esc(live.error)}</p>` : '') : account('like it or add things to the shopping list')}

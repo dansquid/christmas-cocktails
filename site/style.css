@@ -108,7 +108,7 @@ button.link { padding: 0; border: 0; background: none; color: var(--brass); font
 .chip input:checked + span, button.chip.on { background: var(--brass); border-color: var(--brass); color: #1d100e; font-weight: 700; }
 .chip input:focus-visible + span { outline: 3px solid var(--brass); outline-offset: 2px; }
 .field { display: grid; gap: .3rem; color: var(--muted); font-size: .9375rem; }
-.field input, .filters details input { width: 100%; box-sizing: border-box; min-height: 2.75rem; padding: 0 .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; }
+.field input, .filters details input, .filters select { width: 100%; box-sizing: border-box; min-height: 2.75rem; padding: 0 .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; }
 .filters details { display: grid; gap: .6rem; }
 .filters details > summary { cursor: pointer; color: var(--brass); min-height: 2.25rem; }
 .filters details[open] > summary { margin-bottom: .5rem; }
@@ -185,3 +185,4 @@ button.danger { color: var(--berry); }
 /* Shopping: alcoholic and not, inside the suggestions */
 h3 { margin: 1.2rem 0 .4rem; font-size: 1rem; font-weight: 600; color: var(--text); }
 .shopping .tag { margin: 0 0 .1rem; border-color: var(--line); color: var(--muted); font-size: .75rem; }
+.drink-head .collection { margin: .3rem 0 0; color: var(--muted); font-size: .875rem; }

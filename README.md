@@ -6,7 +6,7 @@ A small phone app for the family: which cocktails we can make, how to make them,
 
 ## What's in it
 
-- **Cocktails:** 131 drinks: the IBA official list, the 11 we started with, and 25 chosen to use what's in our bar. Filter by likes, by whether we can make it (can make, missing 1, missing 2+), by name, and by ingredient (a drink must contain every ingredient picked). It opens on liked drinks we can make.
+- **Cocktails:** 353 drinks in ten collections. The core is the IBA official list (102) and what we picked for our bar (29). The rest: Golden Age classics, Prohibition and Savoy era, Tiki and tropical, Modern classics, Christmas and winter warmers, Spritzes and aperitivo, 80s and 90s party drinks, and Mocktails. Filter by collection (core, all, or one), by likes, by whether we can make it (can make, missing 1, missing 2+), by name, and by ingredient (a drink must contain every ingredient picked). It opens on liked core drinks we can make.
 - **A drink's page:** ingredients scaled for 1, 2 or 4 drinks, which bottle to use, the method, a 👍 Like button and who likes it, and buttons to add what's missing, or any single ingredient, to the shopping list.
 - **Shopping:** what someone has added, split into alcoholic and non-alcoholic, with a tick box and a remove button for each. Cupboard things (sugar, salt) come last, tagged "Check the cupboard first". Below it, suggestions, split the same way: what the liked drinks need or are running low on. **Got it** on any item either marks the bottle we already have as full again, or puts it in the bar as something new, and takes it off the list.
 - **What to buy next** (linked from the bottom of Shopping): every ingredient we don't have, by how many more drinks it would let us make on its own, with the drinks named (liked ones first) and how many others it's part of. Filter to alcoholic or not.
@@ -19,7 +19,7 @@ A small phone app for the family: which cocktails we can make, how to make them,
 
 **In this repo (`site/data/`):** edit on GitHub and commit. The site updates a minute or two later, and a file with a mistake in it won't go live.
 
-- `recipes.yaml`: the cocktails.
+- `recipes.yaml`: the cocktails. Each has a `collection` (the list is `COLLECTIONS` in `site/logic.js`) and a `source` link.
 - `ingredients.yaml`: every ingredient a recipe or bottle can refer to. `alcohol: true` puts it under the spirits filter; `shop: cupboard` puts it at the bottom of the shopping list, tagged "Check the cupboard first".
 - `inventory.yaml`: the bottles we own, by section, with names, pictures and starting levels. Levels and edits made in the app win over what's here. Add new bottles here, or in the app. A bottle's level and edits in the app are keyed by its name in this file, so renaming a bottle here loses them (renaming it in the app is fine). "Kitchen cupboard" is always shown last, with "Other things" (anything in a section the file doesn't have) just above it.
 - `credits.yaml`: credits for any picture that needs one (none at the moment).

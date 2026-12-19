@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { alcoholicSection, assess, whatToBuyNext, cleanItem, extraName, extraNote, filterRecipes, itemId, measure, ownId, shoppingList, likeCount, stockByIngredient, validate, withLevels, arrangeBar, removedBottles, listAlcoholic, freshSection } from '../site/logic.js';
+import { alcoholicSection, assess, whatToBuyNext, cleanItem, extraName, extraNote, filterRecipes, itemId, measure, ownId, shoppingList, likeCount, inCollection, stockByIngredient, validate, withLevels, arrangeBar, removedBottles, listAlcoholic, freshSection } from '../site/logic.js';
 
 const ingredients = { gin: { name: 'Gin', shop: 'buy' }, lime: { name: 'Limes', shop: 'buy' }, sugar: { name: 'Sugar', shop: 'cupboard' }, maple: { name: 'Maple', shop: 'cupboard' } };
 const bar = (levels) => stockByIngredient([{ category: 'x', items: Object.entries(levels).map(([use, level]) => ({ name: use, use, level })) }]);
-const r = { id: 'a', name: 'A', tagline: 't', glass: 'rocks', steps: ['x'], garnish: { use: 'lime', text: 'l' },
+const r = { id: 'a', name: 'A', tagline: 't', collection: 'iba', glass: 'rocks', steps: ['x'], garnish: { use: 'lime', text: 'l' },
   ingredients: [{ use: 'gin', amount: 50, unit: 'ml' }, { use: ['sugar', 'maple'], amount: 1, unit: 'dash' }] };
 
 test('a missing garnish does not stop a drink, but is on the shopping list', () => {
@@ -30,6 +30,7 @@ test('measures scale and pluralise', () => {
   assert.equal(measure(7.5, 'ml', 4), '30ml');
   assert.equal(measure(1, 'dash'), '1 dash');
   assert.equal(measure(1, 'dash', 2), '2 dashes');
+  assert.deepEqual([measure(0.25, 'teaspoon'), measure(0.5, 'piece', 2), measure(1.5, 'tablespoon'), measure(0.25, 'teaspoon', 4), measure(22.5, 'ml')], ['¼ teaspoon', '1 piece', '1½ tablespoons', '1 teaspoon', '22.5ml']);
 });
 test('validate reports typos', () => {
   const inventory = [{ category: 'x', items: [{ name: 'Gin', use: 'ginn', level: 'ful' }] }];
@@ -97,6 +98,16 @@ test('the bar: edits to file bottles, things taken out, old section names, cupbo
   const d = bar[1].items[0];
   assert.deepEqual([itemId(d), d.level, d.note, d.edited], ['drambuie', 'low', 'Top shelf', true]);
   assert.deepEqual(removedBottles(inventory, edits), [{ id: 'kahlua', name: 'Kahlua' }]);
+});
+test('water and hot water are always there', () => {
+  const toddy = { id: 't', ingredients: [{ use: 'hot-water', amount: 100, unit: 'ml' }, { use: 'water', amount: 10, unit: 'ml' }] };
+  assert.equal(assess(toddy, bar({})).canMake, true);
+});
+test('collections: core is the IBA list and our picks', () => {
+  const [a, b, c] = [{ collection: 'iba' }, { collection: 'ours' }, { collection: 'tiki' }];
+  assert.deepEqual([a, b, c].map((x) => inCollection(x, 'core')), [true, true, false]);
+  assert.deepEqual([a, b, c].map((x) => inCollection(x, 'all')), [true, true, true]);
+  assert.deepEqual([a, b, c].map((x) => inCollection(x, 'tiki')), [false, false, true]);
 });
 test('rums: gold and dark stand in for each other where a recipe says so', () => {
   const zombie = { id: 'z', ingredients: [{ use: ['dark-rum', 'gold-rum'], amount: 45, unit: 'ml' }, { use: ['dark-rum', 'gold-rum'], amount: 30, unit: 'ml' }] };

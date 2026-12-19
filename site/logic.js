@@ -124,8 +124,10 @@ export const withLevels = (inventory, levels) => inventory.map((c) => ({
   ...c, items: c.items.map((i) => (levels[itemId(i)] in LEVELS ? { ...i, level: levels[itemId(i)] } : i)),
 }));
 
+// Always in the house, so never on the shopping list.
+const ON_TAP = { water: 'From the tap', 'hot-water': 'From the kettle' };
 export function stockByIngredient(inventory) {
-  const stock = new Map();
+  const stock = new Map(Object.entries(ON_TAP).map(([use, name]) => [use, [{ name, use, level: 'full' }]]));
   for (const item of inventory.flatMap((c) => c.items)) {
     if (!item.use || item.level === 'out') continue;
     stock.set(item.use, [...(stock.get(item.use) ?? []), item]);
@@ -202,10 +204,28 @@ export const availability = (missing) => (missing === 0 ? 'can' : missing === 1 
 // Ingredient IDs a drink uses, garnish included, for the ingredient filters.
 export const ingredientIds = (recipe) => new Set([...recipe.ingredients, recipe.garnish].flatMap(uses));
 
-// filters: { likes: minimum likes, avail: Set of 'can' | 'one' | 'more', text, ingredients: [ids] }
+// Collections a drink can belong to. The first two are the core: the IBA list and what we picked for our bar.
+export const COLLECTIONS = {
+  iba: { name: 'IBA official', core: true },
+  ours: { name: 'Picked for our bar', core: true },
+  'golden-age': { name: 'Golden Age classics', about: '1860 to 1919, mostly American bars' },
+  prohibition: { name: 'Prohibition and Savoy era', about: '1920s to 1950s: Paris, London and Havana' },
+  tiki: { name: 'Tiki and tropical', about: '1934 to the 1970s' },
+  modern: { name: 'Modern classics', about: 'the 1990s to 2010s revival in New York and London' },
+  christmas: { name: 'Christmas and winter warmers', about: 'mostly British and European' },
+  aperitivo: { name: 'Spritzes and aperitivo', about: 'European long drinks, easy and low in alcohol' },
+  party: { name: '80s and 90s party drinks', about: 'the bar menus we grew up with' },
+  mocktails: { name: 'Mocktails', about: 'alcohol-free' },
+};
+// 'core', 'all', or one collection's ID.
+export const inCollection = (recipe, which) =>
+  which === 'all' || (which === 'core' ? !!COLLECTIONS[recipe.collection]?.core : recipe.collection === which);
+
+// filters: { collection: 'core' | 'all' | a collection, likes: minimum likes, avail: Set of 'can' | 'one' | 'more', text, ingredients: [ids] }
 export function filterRecipes(recipes, stock, stars, filters) {
   const text = filters.text?.trim().toLowerCase() ?? '';
   return recipes.filter((r) => {
+    if (!inCollection(r, filters.collection ?? 'all')) return false;
     if (likeCount(r, stars) < (filters.likes ?? 0)) return false;
     if (filters.avail?.size && !filters.avail.has(availability(assess(r, stock).missing.length))) return false;
     if (text && !r.name.toLowerCase().includes(text)) return false;
@@ -214,9 +234,19 @@ export function filterRecipes(recipes, stock, stars, filters) {
   });
 }
 
+// Spoons, dashes and the like read better as fractions: ¼ teaspoon, 1½ tablespoons.
+const QUARTERS = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
+function quarters(n) {
+  let whole = Math.floor(n);
+  let part = Math.round((n - whole) * 4) / 4;
+  if (part === 1) { whole += 1; part = 0; }
+  if (!whole && !part) return '¼';
+  return `${whole || ''}${QUARTERS[part] ?? ''}`;
+}
 export function measure(amount, unit, servings = 1) {
-  const n = Math.round(amount * servings * 10) / 10;
-  return unit === 'ml' ? `${n}ml` : `${n} ${n === 1 ? unit : (UNITS[unit] ?? unit)}`;
+  const n = amount * servings;
+  if (unit === 'ml') return `${Math.round(n * 10) / 10}ml`;
+  return `${quarters(n)} ${n <= 1 ? unit : (UNITS[unit] ?? unit)}`;
 }
 
 // Returns a list of problems in the data files; empty means all good.
@@ -243,6 +273,7 @@ export function validate({ ingredients, inventory, recipes }, glasses) {
   for (const r of recipes) {
     const where = `recipes: ${r.name ?? r.id}`;
     check(r.id && r.name && r.tagline, `${where}: needs id, name and tagline`);
+    check(r.collection in COLLECTIONS, `${where}: unknown collection "${r.collection}"`);
     check(!ids.has(r.id), `${where}: duplicate id`);
     ids.add(r.id);
     check(glasses.includes(r.glass), `${where}: unknown glass "${r.glass}"`);

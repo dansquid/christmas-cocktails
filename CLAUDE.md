@@ -32,7 +32,8 @@ read `notes/session-notes.md` at the start of a session.
 - Every new ingredient ID needs an entry in `ingredients.yaml` with `name`, `shop: buy|cupboard`,
   and `alcohol: true` if alcoholic (drives the two ingredient filters). `proper: true` keeps the
   capital mid-sentence.
-- Recipes need a real `source` URL. IBA drinks use their `iba-world.com/iba-cocktail/<slug>/` page.
+- Recipes need a `collection` (see `COLLECTIONS` in `site/logic.js`; `iba` and `ours` are the core)
+  and a real `source` URL. IBA drinks use their `iba-world.com/iba-cocktail/<slug>/` page.
   Two alcohol-free drinks (Rhubarb & Ginger Fizz, Passion Fruit Cooler) are our own, untested.
 - Bottle pictures: `site/img/bottles/<name>.webp`, about 480px tall, no EXIF. The owner prefers a
   real picture for every bottle: online product shots of the exact same bottle first, own photos
@@ -92,3 +93,10 @@ read `notes/session-notes.md` at the start of a session.
   aged are the same shelf). Now white, gold (aged and amber included), dark, spiced, plus coconut and
   agricole. Where it hardly matters (Zombie, Mai Tai, tiki drinks) a line takes gold or dark rum;
   Dark 'n' Stormy stays dark only, and spiced rum never stands in. "We still need" lists each thing once.
+- **Collections, 353 drinks** (19 December 2026): owner asked for many more drinks, sorted by origin or
+  source rather than spirit. Core = `iba` (102) and `ours` (29, picked for our bar). Added 222 by eight
+  helper agents against `notes/test-scripts/recipe-spec-2.md`, merged by `merge2.py`: golden-age 36,
+  prohibition 38, tiki 25, modern 35, christmas 23, aperitivo 25, party 25, mocktails 15. 211 cite
+  Difford's. A few mocktails cite weaker sites (a calorie site, a drinks blog, Wikipedia): worth
+  replacing if better ones turn up. Batch drinks are scaled to one serving. Water and hot water count
+  as always in stock. The home filter "Which drinks" opens on Core.

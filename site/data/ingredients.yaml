@@ -155,3 +155,57 @@ vanilla-ice-cream: {name: Vanilla ice cream, shop: buy}
 lime-cordial: {name: Lime cordial, shop: buy}
 mastiha: {name: Mastiha liqueur, shop: buy, alcohol: true}
 celery: {name: Celery, shop: buy}
+
+# Added for the collections
+amer-picon: {name: Amer Picon, shop: buy, alcohol: true, proper: true}
+sherry-oloroso: {name: Oloroso sherry, shop: buy, alcohol: true}
+bianco-vermouth: {name: Bianco vermouth, shop: buy, alcohol: true}
+dubonnet: {name: Dubonnet Rouge, shop: buy, alcohol: true, proper: true}
+banana: {name: Banana, shop: buy}
+chocolate-bitters: {name: Chocolate or mole bitters, shop: buy, alcohol: true}
+marmalade: {name: Orange marmalade, shop: cupboard}
+ginger-liqueur: {name: Ginger liqueur, shop: buy, alcohol: true}
+gentian-liqueur: {name: Suze (gentian liqueur), shop: buy, proper: true, alcohol: true}
+grapes: {name: Green seedless grapes, shop: buy}
+rose-water: {name: Rose water, shop: cupboard}
+averna: {name: Averna amaro, shop: buy, proper: true, alcohol: true}
+apricot-eau-de-vie: {name: Apricot eau-de-vie, shop: buy, alcohol: true}
+amber-vermouth: {name: Amber vermouth (ambrato), shop: buy, alcohol: true}
+aquavit: {name: Aquavit, shop: buy, alcohol: true}
+peach-bitters: {name: Peach bitters, shop: buy, alcohol: true}
+apple-ginger-tea: {name: Apple and ginger tea bags, shop: cupboard}
+apple: {name: Apples, shop: buy}
+oat-milk: {name: Oat milk, shop: buy}
+vanilla-syrup: {name: Vanilla syrup, shop: buy}
+mandarin: {name: Mandarins, shop: buy}
+mandarin-liqueur: {name: Mandarin liqueur, shop: buy, alcohol: true}
+strawberry-liqueur: {name: Strawberry liqueur, shop: buy, alcohol: true}
+alcohol-free-sparkling-wine: {name: Alcohol-free sparkling wine, shop: buy}
+bitter-lemon: {name: Bitter lemon, shop: buy}
+advocaat: {name: Advocaat, shop: buy, alcohol: true}
+banana-liqueur: {name: Banana liqueur, shop: buy, alcohol: true}
+blue-curacao: {name: Blue curaçao, shop: buy, alcohol: true}
+melon-liqueur: {name: Midori (melon liqueur), shop: buy, alcohol: true, proper: true}
+southern-comfort: {name: Southern Comfort, shop: buy, alcohol: true, proper: true}
+sloe-gin: {name: Sloe gin, shop: buy, alcohol: true}
+limoncello: {name: Limoncello, shop: buy, alcohol: true}
+jagermeister: {name: Jägermeister, shop: buy, alcohol: true, proper: true}
+sambuca: {name: Sambuca, shop: buy, alcohol: true}
+lychee-liqueur: {name: Lychee liqueur, shop: buy, alcohol: true}
+white-port: {name: White port, shop: buy, alcohol: true}
+pimms: {name: Pimm's No. 1, shop: buy, alcohol: true, proper: true}
+lambrusco: {name: Lambrusco, shop: buy, alcohol: true, proper: true}
+cider: {name: Cider, shop: buy, alcohol: true}
+stout: {name: Stout (Guinness), shop: buy, alcohol: true}
+ginger-wine: {name: Ginger wine (Stone's), shop: buy, alcohol: true}
+energy-drink: {name: Energy drink, shop: buy}
+lychee: {name: Lychees, shop: buy}
+watermelon: {name: Watermelon, shop: buy}
+lemon-sorbet: {name: Lemon sorbet, shop: buy}
+hot-chocolate: {name: Hot chocolate, shop: cupboard}
+egg: {name: Eggs, shop: buy}
+butter: {name: Butter, shop: buy}
+brown-sugar: {name: Brown sugar, shop: cupboard}
+black-tea: {name: Black tea bags, shop: cupboard}
+earl-grey-tea: {name: Earl Grey tea, shop: cupboard, proper: true}
+cardamom: {name: Cardamom pods, shop: cupboard}
