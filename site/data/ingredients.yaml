@@ -9,7 +9,7 @@ vodka: {name: Vodka, shop: buy, alcohol: true}
 blanco-tequila: {name: Blanco tequila, shop: buy, alcohol: true}
 whiskey: {name: Bourbon or rye whiskey, shop: buy, alcohol: true}
 armagnac: {name: Armagnac or brandy, shop: buy, proper: true, alcohol: true}
-rum: {name: Rum, shop: buy, alcohol: true}
+gold-rum: {name: Gold rum, shop: buy, alcohol: true, note: "Also sold as aged or amber rum"}
 spiced-rum: {name: Spiced rum, shop: buy, alcohol: true}
 campari: {name: Campari, shop: buy, proper: true, alcohol: true}
 aperol: {name: Aperol, shop: buy, proper: true, alcohol: true}
@@ -50,7 +50,6 @@ salt: {name: Salt, shop: cupboard}
 # Added for the bigger cocktail list
 white-rum: {name: White rum, shop: buy, alcohol: true}
 dark-rum: {name: Dark rum, shop: buy, alcohol: true}
-aged-rum: {name: Aged rum, shop: buy, alcohol: true}
 cachaca: {name: Cachaça, shop: buy, alcohol: true}
 pisco: {name: Pisco, shop: buy, alcohol: true}
 cognac: {name: Cognac, shop: buy, alcohol: true, proper: true}

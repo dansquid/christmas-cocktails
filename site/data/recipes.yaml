@@ -531,7 +531,7 @@
   glass: rocks
   colour: "#c9802e"
   ingredients:
-    - {use: dark-rum, label: Jamaican rum, amount: 45, unit: ml}
+    - {use: [dark-rum, gold-rum], label: Jamaican rum, amount: 45, unit: ml}
     - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
     - {use: sugar-cane-juice, label: Sugar cane juice, amount: 30, unit: ml}
   garnish: {use: orange, text: A twist of orange peel}
@@ -974,7 +974,7 @@
   glass: coupe
   colour: "#f2e6c4"
   ingredients:
-    - {use: white-rum, label: Rum, amount: 60, unit: ml}
+    - {use: white-rum, label: White rum, amount: 60, unit: ml}
     - {use: grapefruit-juice, amount: 40, unit: ml}
     - {use: maraschino-liqueur, label: Maraschino liqueur, amount: 15, unit: ml}
     - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
@@ -1077,8 +1077,8 @@
   glass: rocks
   colour: "#d98a3a"
   ingredients:
-    - {use: aged-rum, label: Amber Jamaican rum, amount: 30, unit: ml}
-    - {use: [rum, dark-rum], label: Martinique molasses rum (or another gold rum), amount: 30, unit: ml}
+    - {use: [gold-rum, dark-rum], label: Amber Jamaican rum, amount: 30, unit: ml}
+    - {use: [gold-rum, dark-rum], label: Martinique molasses rum (or another gold rum), amount: 30, unit: ml}
     - {use: triple-sec, label: Orange curaçao (or triple sec), amount: 15, unit: ml}
     - {use: orgeat, label: Orgeat (almond syrup), amount: 15, unit: ml}
     - {use: lime, label: Fresh lime juice, amount: 30, unit: ml}
@@ -1309,9 +1309,9 @@
   glass: highball
   colour: "#c9632b"
   ingredients:
-    - {use: dark-rum, label: Jamaican dark rum, amount: 45, unit: ml}
-    - {use: rum, label: Gold Puerto Rican rum, amount: 45, unit: ml}
-    - {use: dark-rum, label: Demerara rum, amount: 30, unit: ml}
+    - {use: [dark-rum, gold-rum], label: Jamaican dark rum, amount: 45, unit: ml}
+    - {use: [dark-rum, gold-rum], label: Gold Puerto Rican rum, amount: 45, unit: ml}
+    - {use: [dark-rum, gold-rum], label: Demerara rum, amount: 30, unit: ml}
     - {use: lime, label: Fresh lime juice, amount: 20, unit: ml}
     - {use: falernum, amount: 15, unit: ml}
     - {use: grapefruit-juice, label: Grapefruit juice (for Donn's mix), amount: 10, unit: ml}
@@ -1424,7 +1424,7 @@
   glass: wine
   colour: "#f0c35a"
   ingredients:
-    - {use: rum, label: Gold Jamaican rum, amount: 30, unit: ml}
+    - {use: [gold-rum, dark-rum], label: Gold Jamaican rum, amount: 30, unit: ml}
     - {use: white-rum, label: Cuban white rum, amount: 15, unit: ml}
     - {use: passion-fruit-syrup, amount: 15, unit: ml}
     - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
@@ -1510,8 +1510,8 @@
   glass: highball
   colour: "#eeb34c"
   ingredients:
-    - {use: aged-rum, label: Aged rum (Havana Club Profundo), amount: 30, unit: ml}
-    - {use: aged-rum, label: Smoky aged rum (Havana Club Smoky), amount: 30, unit: ml}
+    - {use: [gold-rum, dark-rum], label: Aged rum (Havana Club Profundo), amount: 30, unit: ml}
+    - {use: [gold-rum, dark-rum], label: Smoky aged rum (Havana Club Smoky), amount: 30, unit: ml}
     - {use: amaretto, amount: 15, unit: ml}
     - {use: hazelnut-liqueur, label: Hazelnut liqueur (Frangelico), amount: 5, unit: ml}
     - {use: maraschino-liqueur, amount: 5, unit: drop}
@@ -1554,7 +1554,7 @@
   glass: rocks
   colour: "#c0482f"
   ingredients:
-    - {use: dark-rum, label: Blackstrap or dark rum, amount: 45, unit: ml}
+    - {use: [dark-rum, gold-rum], label: Blackstrap or dark rum, amount: 45, unit: ml}
     - {use: campari, amount: 22.5, unit: ml}
     - {use: pineapple-juice, amount: 45, unit: ml}
     - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}
@@ -1631,7 +1631,7 @@
   colour: "#e6d28c"
   ingredients:
     - {use: mint, label: Mint leaves, amount: 7, unit: leaf}
-    - {use: aged-rum, amount: 45, unit: ml}
+    - {use: [gold-rum, dark-rum], label: Aged rum, amount: 45, unit: ml}
     - {use: lime, label: Fresh lime juice, amount: 22.5, unit: ml}
     - {use: sugar, label: Sugar syrup, amount: 30, unit: ml}
     - {use: aromatic-bitters, amount: 2, unit: dash}
@@ -1836,7 +1836,7 @@
   colour: "#e9a647"
   ingredients:
     - {use: agricole-rum, amount: 45, unit: ml}
-    - {use: aged-rum, label: Blended aged rum, amount: 15, unit: ml}
+    - {use: [gold-rum, dark-rum], label: Blended aged rum, amount: 15, unit: ml}
     - {use: falernum, amount: 7.5, unit: ml}
     - {use: allspice-dram, amount: 7.5, unit: ml}
     - {use: lime, label: Fresh lime juice, amount: 15, unit: ml}

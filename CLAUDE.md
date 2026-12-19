@@ -88,3 +88,7 @@ read `notes/session-notes.md` at the start of a session.
   Every bottle is now editable in the app, the file's ones through `edits` overrides (owner asked:
   this reverses the earlier "kept out"). Section buttons at the top of Our bar. The shopping list
   and suggestions are split alcoholic / non-alcoholic, cupboard things last.
+- **Rums** (19 December 2026): five overlapping kinds confused people (plain "Rum" meant gold; gold and
+  aged are the same shelf). Now white, gold (aged and amber included), dark, spiced, plus coconut and
+  agricole. Where it hardly matters (Zombie, Mai Tai, tiki drinks) a line takes gold or dark rum;
+  Dark 'n' Stormy stays dark only, and spiced rum never stands in. "We still need" lists each thing once.

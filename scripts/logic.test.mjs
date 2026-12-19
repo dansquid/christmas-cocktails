@@ -98,6 +98,13 @@ test('the bar: edits to file bottles, things taken out, old section names, cupbo
   assert.deepEqual([itemId(d), d.level, d.note, d.edited], ['drambuie', 'low', 'Top shelf', true]);
   assert.deepEqual(removedBottles(inventory, edits), [{ id: 'kahlua', name: 'Kahlua' }]);
 });
+test('rums: gold and dark stand in for each other where a recipe says so', () => {
+  const zombie = { id: 'z', ingredients: [{ use: ['dark-rum', 'gold-rum'], amount: 45, unit: 'ml' }, { use: ['dark-rum', 'gold-rum'], amount: 30, unit: 'ml' }] };
+  const stormy = { id: 's', ingredients: [{ use: 'dark-rum', amount: 60, unit: 'ml' }] };
+  assert.equal(assess(zombie, bar({ 'gold-rum': 'full' })).canMake, true);
+  assert.equal(assess(stormy, bar({ 'gold-rum': 'full' })).canMake, false);
+  assert.equal(assess(zombie, bar({ 'spiced-rum': 'full' })).canMake, false);
+});
 test('shopping list: alcoholic or not', () => {
   const ingredients = { gin: { name: 'Gin', alcohol: true }, lime: { name: 'Limes' } };
   const inventory = [{ category: 'Liqueurs', items: [{ name: 'Canyero' }] }, { category: 'Mixers and soft drinks', items: [{ name: 'Tango' }] }];

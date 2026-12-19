@@ -23,9 +23,14 @@ const likes = (recipe) => likeCount(recipe, live.stars);
 const likeText = (n) => (n ? `<span class="likes" aria-label="${n} like${n === 1 ? '' : 's'}">👍 ${n}</span>` : '');
 
 // Name for use mid-sentence: lower-case first letter, unless it's a brand or place.
-const inSentence = (entry) => {
-  const { name, proper } = data.ingredients[uses(entry)[0]];
+const inSentence = (entry) => uses(entry).map((id) => {
+  const { name, proper } = data.ingredients[id];
   return proper ? name : name[0].toLowerCase() + name.slice(1);
+}).join(' or ');
+// What a drink is missing, each thing once: the Zombie's three rums are all "dark rum or gold rum".
+const missingText = (missing) => {
+  const seen = new Map(missing.map((e) => [[...uses(e)].sort().join(), e]));
+  return join([...seen.values()].map(inSentence));
 };
 // Who likes a drink, said in words, so a count can't be read as a rating.
 const likedBy = (n, mine) => {
@@ -43,7 +48,7 @@ function card(recipe) {
       <span class="card-name">${esc(recipe.name)} ${likeText(likes(recipe))}</span>
       <span class="muted">${esc(recipe.tagline)}</span>
       ${recipe.alcohol_free ? '<span class="tag">Alcohol-free</span>' : ''}
-      ${canMake ? '' : `<span class="needs">Needs ${esc(join(missing.map(inSentence)))}</span>`}
+      ${canMake ? '' : `<span class="needs">Needs ${esc(missingText(missing))}</span>`}
     </span></a></li>`;
 }
 
@@ -130,7 +135,7 @@ function drink(recipe) {
         ${live.user ? `<button type="button" class="like" data-like="${recipe.id}" aria-pressed="${!!mine}">👍 ${mine ? 'Liked' : 'Like'}</button>` : ''}</p></div></header>
     ${live.user ? (live.error ? `<p class="error" role="alert">${esc(live.error)}</p>` : '') : account('like it or add things to the shopping list')}
     ${live.user && needed.length ? `<button type="button" class="primary" data-add-missing="${recipe.id}">Add what's missing to the shopping list</button>` : ''}
-    <p class="status ${a.canMake ? 'ok' : 'no'}">${a.canMake ? 'We have everything for this' : `We still need ${esc(join(a.missing.map(inSentence)))}`}</p>
+    <p class="status ${a.canMake ? 'ok' : 'no'}">${a.canMake ? 'We have everything for this' : `We still need ${esc(missingText(a.missing))}`}</p>
     <div class="servings" role="group" aria-label="Number of drinks"><span>How many?</span>
       ${[1, 2, 4].map((s) => `<button type="button" data-servings="${s}" aria-pressed="${s === servings}">${s}</button>`).join('')}</div>
     <h2>Ingredients</h2><ul class="ingredients">${rows}</ul>
